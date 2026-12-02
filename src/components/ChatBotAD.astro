@@ -174,7 +174,7 @@
     const ok = await ensureSession();
     if (!ok) {
       hideTyping();
-      addMessage("Désolé, je ne peux pas répondre pour le moment. Contactez-nous à contact@alliance-digitale.fr ou au 02 43 00 00 00.", false);
+      addMessage("Désolé, je ne peux pas répondre pour le moment. Contactez-nous à contact@alliance-digitale.fr.", false);
       return;
     }
 
@@ -193,7 +193,7 @@
       addMessage(data.reply || "Désolé, je n'ai pas compris. Pouvez-vous reformuler ?", false);
     } catch(e) {
       hideTyping();
-      addMessage("Le serveur ne répond pas pour le moment. Contactez-nous à contact@alliance-digitale.fr ou au 02 43 00 00 00.", false);
+      addMessage("Le serveur ne répond pas pour le moment. Contactez-nous à contact@alliance-digitale.fr.", false);
     }
   }
 
