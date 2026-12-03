@@ -27,47 +27,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 
 const organizationLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["ProfessionalService", "Organization"],
+  "@id": `${siteUrl}/#organization`,
   "name": "Alliance Digitale",
-  "url": siteUrl,
-  "logo": `${siteUrl}/LOGO%20alliance-Digitale%20blanc.png`,
-  "description": "Accompagnement IA et automatisation pour PME avec salariés en Sarthe.",
-  "areaServed": { "@type": "AdministrativeArea", "name": "Sarthe" },
-  "address": { "@type": "PostalAddress", "addressCountry": "FR", "addressRegion": "Pays de la Loire" }
-};
-
-const localBusinessLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${siteUrl}/#business`,
-  "name": "Alliance Digitale",
-  "description": "Accompagnement IA, automatisation et formations pour PME avec salariés en Sarthe. Audit IA, formation littératie IA, mise en place d'automatisations concrètes.",
-  "url": siteUrl,
+  "url": `${siteUrl}/`,
   "logo": `${siteUrl}/LOGO%20alliance-Digitale%20blanc.png`,
   "image": `${siteUrl}/og-image.png`,
+  "description": "Accompagnement IA, automatisation et formations pour PME avec salariés en Sarthe. Audit IA, formation littératie IA, mise en place d'automatisations concrètes.",
   "telephone": "+33-6-86-94-34-89",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Le Mans",
-    "addressRegion": "Sarthe",
-    "addressCountry": "FR",
-    "postalCode": "72000"
+    "addressLocality": "Écommoy",
+    "postalCode": "72220",
+    "addressRegion": "Pays de la Loire",
+    "addressCountry": "FR"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 48.0061,
-    "longitude": 0.1996
-  },
-  "areaServed": [
-    { "@type": "AdministrativeArea", "name": "Sarthe" },
-    { "@type": "AdministrativeArea", "name": "Pays de la Loire" }
-  ],
-  "priceRange": "€€",
-  "openingHours": "Mo-Fr 09:00-18:00",
-  "sameAs": [
-    "https://www.linkedin.com/company/alliance-digitale-sarthe"
-  ],
+  "areaServed": { "@type": "AdministrativeArea", "name": "Sarthe" },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services Alliance Digitale",
@@ -101,14 +76,16 @@ const localBusinessLd = {
 };
 
 const websiteLd = {
-  "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   "name": "Alliance Digitale",
-  "url": siteUrl
+  "url": `${siteUrl}/`,
+  "inLanguage": "fr-FR",
+  "publisher": { "@id": `${siteUrl}/#organization` }
 };
 
-const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const allLd = [organizationLd, localBusinessLd, websiteLd, ...extraLd];
+const extraLd = (jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []).map(({ "@context": _c, ...node }: any) => node);
+const graphLd = { "@context": "https://schema.org", "@graph": [organizationLd, websiteLd, ...extraLd] };
 
 // Analytics + SEO verification (env-driven so no rebuild on token change).
 const gscToken = import.meta.env.GSC_VERIFICATION;
@@ -142,9 +119,7 @@ const plausibleDomain = import.meta.env.PLAUSIBLE_DOMAIN;
   {plausibleDomain && (
     <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.outbound-links.js"></script>
   )}
-  {allLd.map((ld) => (
-    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  ))}
+  <script type="application/ld+json" set:html={JSON.stringify(graphLd)} />
   <slot name="head" />
 </head>
 <body class="min-h-screen flex flex-col bg-alliance-dark text-white">

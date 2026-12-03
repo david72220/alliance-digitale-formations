@@ -12,10 +12,9 @@ const personLd = {
   '@type': 'Person',
   name: 'David Ollivier',
   jobTitle: 'Fondateur, Alliance Digitale',
-  worksFor: { '@type': 'Organization', name: 'Alliance Digitale', url: siteUrl },
+  worksFor: { '@id': `${siteUrl}/#organization` },
   url: `${siteUrl}/equipe/`,
   image: `${siteUrl}${photo.src}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Le Mans', addressRegion: 'Sarthe', addressCountry: 'FR' },
 };
 ---
 

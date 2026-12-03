@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getResources, type Resource } from '../../lib/notion.ts';
 import { estimateReadTime } from '../../lib/markdown.ts';
+import resourceDates from '../../data/ressources-dates.json';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -84,28 +85,31 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const orgRef = { '@id': new URL('/#organization', SITE).toString(), name: 'Alliance Digitale' };
+const dates = (resourceDates as Record<string, { datePublished: string; dateModified: string }>)[resource.slug];
+
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
   name: title,
   description,
+  author: orgRef,
+  publisher: orgRef,
+  datePublished: dates?.datePublished,
+  dateModified: dates?.dateModified,
   learningResourceType: 'article',
   educationalLevel: 'Beginner to intermediate',
   inLanguage: 'fr-FR',
   isPartOf: {
     '@type': 'Course',
     name: `Module ${moduleName}`,
-    provider: { '@type': 'Organization', name: 'Alliance Digitale' },
+    provider: orgRef,
     image: photoUrl ? { '@type': 'ImageObject', url: photoUrl } : undefined,
   },
 };
 ---
 
-<Layout title={`${title} — Alliance Digitale`} description={description}>
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(courseJsonLd)} />
-  </Fragment>
+<Layout title={`${title} — Alliance Digitale`} description={description} jsonLd={[breadcrumbJsonLd, courseJsonLd]}>
 
   <Header />
 

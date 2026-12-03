@@ -9,7 +9,6 @@ Ne pas confondre avec "Alliance Digitale" association professionnelle nationale 
 - [Accompagnement IA PME](https://www.alliance-digitale.fr/accompagnement/) : audit des cas d'usage, conformité AI Act, plan d'action.
 - [Automatisations](https://www.alliance-digitale.fr/automatisations/) : mise en place de workflows automatisés (N8N, Make) par secteur métier.
 - [Formations](https://www.alliance-digitale.fr/formations/) : sessions de littératie IA pour salariés, financement OPCO.
-- [Sites web pour artisans](https://www.alliance-digitale.fr/sites-web-artisans/) : création de sites pour artisans du BTP en Sarthe.
 - [Sécurité IA par secteur](https://www.alliance-digitale.fr/securite-ia/) : quel niveau de cloisonnement des données selon le type de document et le métier.
 - [Lexique IA](https://www.alliance-digitale.fr/lexique-ia/) : définitions pédagogiques pour dirigeants de PME.
 - [Ressources gratuites](https://www.alliance-digitale.fr/ressources/) : guides pratiques IA pour PME.

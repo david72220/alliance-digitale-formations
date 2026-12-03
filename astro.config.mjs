@@ -11,7 +11,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Exclut les pages document fines (noindex) du silo sécurité IA — garde les 21 hubs secteur.
-      filter: (page) => !/\/securite-ia\/secteur\/[^/]+\/[^/]+\/?$/.test(new URL(page).pathname),
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return !/\/securite-ia\/secteur\/[^/]+\/[^/]+\/?$/.test(path) && !/^\/sites-web-artisans\/?$/.test(path);
+      },
       serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
     }),
     react(),
