@@ -65,6 +65,15 @@ for (const page of ['accompagnement', 'contact', 'equipe']) {
   }
 }
 
+// Chatbot sur Ollama cloud (États-Unis, sans DPA) : politique exacte (avertissement du chat vérifié plus bas sur l'accueil).
+const privacy = join(DIST, 'politique-de-confidentialite/index.html');
+if (existsSync(privacy)) {
+  const p = readFileSync(privacy, 'utf8');
+  if (/exploité par Alliance Digitale/.test(p)) fail('confidentialité : « serveur exploité par Alliance Digitale » inexact (Ollama cloud)');
+  if (!/Ollama Inc\.[^<]{0,40}États-Unis/.test(p)) fail('confidentialité : Ollama Inc. (États-Unis) non nommé');
+  if (!/ni garanties de transfert/.test(p)) fail('confidentialité : absence de garanties de transfert Ollama non indiquée');
+} else fail('page manquante : politique-de-confidentialite/index.html');
+
 for (const page of ['ia-privee/index.html', 'offres/index.html']) {
   if (!existsSync(join(DIST, page))) fail(`page manquante : ${page}`);
 }
@@ -81,6 +90,7 @@ const sections = (main.match(/<section[\s>]/g) || []).length;
 if (sections > 6) fail(`accueil : ${sections} sections (attendu ≤ 6)`);
 if (!/pas un (?:avis|conseil) juridique/i.test(home)) fail('accueil : mention « pas un conseil juridique » absente');
 if (!/href="\/offres\/"/.test(home)) fail('accueil : aucun lien vers /offres/');
+if (!/Ne saisissez aucune donnée personnelle/.test(home)) fail('chatbot : avertissement « aucune donnée personnelle » absent');
 // Les compteurs 23 / 168 / 95 % étaient des chiffres KMC : aucun compteur sur l'accueil sans source Alliance.
 if (/data-count=|apprenants formés|sessions animées|de satisfaction/i.test(home)) fail('accueil : compteur chiffré non sourcé (chiffres KMC)');
 
