@@ -56,6 +56,15 @@ else {
   for (const [re, label] of RULES) if (re.test(html)) fail(`accompagnement : ${label}`);
 }
 
+// Pas de promesse de conformité sur les pages de présentation (l'outil /securite-ia/ reste libre de citer celle des éditeurs).
+for (const page of ['accompagnement', 'contact', 'equipe']) {
+  const f = join(DIST, page, 'index.html');
+  if (!existsSync(f)) { fail(`page manquante : ${page}/index.html`); continue; }
+  if (/conformit[ée] AI Act|mise en conformit[ée]|conseil en conformit[ée]/i.test(readFileSync(f, 'utf8'))) {
+    fail(`${page} : promesse de conformité (« conformité AI Act », « mise en conformité »…)`);
+  }
+}
+
 for (const page of ['ia-privee/index.html', 'offres/index.html']) {
   if (!existsSync(join(DIST, page))) fail(`page manquante : ${page}`);
 }
