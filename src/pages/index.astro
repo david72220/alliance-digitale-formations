@@ -5,12 +5,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FiberFrame from '../components/FiberFrame.astro';
 import heroImage from '../assets/hero-formation-ia.png';
-import { getCaseStudies, getResources } from '../lib/notion.ts';
+import { getResources } from '../lib/notion.ts';
 
-const studies = await getCaseStudies();
 const resources = await getResources();
 
-const heroStudies = studies.slice(0, 3);
 const heroResources = resources.slice(0, 6);
 
 // Sites démo TPE
@@ -95,10 +93,10 @@ const faqLd = {
     },
     {
       "@type": "Question",
-      "name": "Qu'est-ce que l'AI Act et pourquoi c'est important pour ma PME ?",
+      "name": "Qu'est-ce que l'AI Act change pour ma PME ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "L'AI Act est le règlement européen sur l'IA, applicable à partir d'août 2026. Il impose des obligations aux entreprises qui utilisent des systèmes d'IA, même via ChatGPT. Nous vous aidons à identifier vos risques et à vous mettre en conformité avant l'échéance."
+        "text": "L'AI Act est le règlement européen sur l'IA. Former les personnes qui utilisent l'IA est une obligation depuis le 2 février 2025. Indiquer qu'on parle à une IA devient obligatoire à partir du 2 août 2026. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages."
       }
     },
     {
@@ -106,7 +104,7 @@ const faqLd = {
       "name": "Combien ça coûte ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "L'audit initial est gratuit (30 min). Un financement OPCO est possible selon votre branche. L'accompagnement complet est sur devis après l'audit. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits."
+        "text": "Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits."
       }
     }
   ]
@@ -130,7 +128,7 @@ const faqLd = {
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-alliance-orange/30 bg-alliance-orange/10 text-alliance-orange text-xs font-semibold uppercase tracking-wider mb-6" data-hero-anim="badge">
-              AI Act · Conformité dès août 2026
+              IA privée · Données propres · Sarthe
             </div>
 
             <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight" data-hero-anim="title">
@@ -139,8 +137,7 @@ const faqLd = {
             </h1>
 
             <p class="text-lg sm:text-xl text-white/70 max-w-2xl mb-10 leading-relaxed" data-hero-anim="lead">
-              Alliance Digitale accompagne les PME avec salariés en Sarthe dans la conformité AI Act,
-              l'adoption de l'IA générative et l'automatisation des tâches du quotidien.
+              Alliance Digitale accompagne les PME avec salariés en Sarthe : mettre vos documents au propre, déployer un assistant IA qui répond depuis vos données, former vos équipes et automatiser le quotidien.
             </p>
 
             <div class="flex flex-col sm:flex-row items-start gap-4" data-hero-anim="cta">
@@ -267,7 +264,7 @@ const faqLd = {
     <!-- ============================================================ -->
 
     <!-- ============================================================ -->
-    <!-- 3 · PROFILS — PME renvoie au parcours · TPE conservé -->
+    <!-- 2 · PROFILS — PME renvoie au parcours · TPE conservé -->
     <!-- ============================================================ -->
     <section data-cv class="pb-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
@@ -328,7 +325,7 @@ const faqLd = {
                     </div>
                   </div>
                 ))}
-                <p class="text-xs text-white/50">
+                <p class="text-xs text-white/65">
                   Déjà convaincu ? <a href="/accompagnement/" class="text-sky-400 hover:text-white transition-colors">Voir l'offre d'accompagnement</a>.
                 </p>
               </div>
@@ -397,7 +394,7 @@ const faqLd = {
                     >
                       <span class="text-3xl">{demo.emoji}</span>
                       <span class="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">{demo.label}</span>
-                      <span class="text-xs text-white/50">{demo.desc}</span>
+                      <span class="text-xs text-white/65">{demo.desc}</span>
                       <span class="text-[10px] text-emerald-400/70 flex items-center gap-1">
                         Voir la démo
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
@@ -415,6 +412,52 @@ const faqLd = {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3 · NOS OFFRES (remplace Nos services) -->
+    <!-- ============================================================ -->
+    <section data-cv class="pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8" data-reveal>
+          <p class="text-red-400 text-sm font-bold uppercase tracking-widest mb-2">Offres</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Nos offres pour les PME de Sarthe</h2>
+          <p class="text-white/70 leading-relaxed">Trois offres concrètes, à choisir selon votre situation. Chacune démarre par un diagnostic offert de 30 min.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="/ia-privee/" class="relief-panel relief-1 fiber-pulse fiber-pulse--slow group block relative overflow-hidden rounded-2xl p-6 transition-all duration-300" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-alliance-blue transition-colors">IA privée et données propres</h3>
+              <p class="text-white/70 leading-relaxed mb-5">Vos documents mis au propre, puis un assistant qui répond à partir d'eux, sources citées.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 group-hover:text-white transition-colors">
+                Découvrir l'IA privée
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+          <a href="/offres/#relances" class="relief-panel relief-1 fiber-pulse fiber-pulse--slow group block relative overflow-hidden rounded-2xl p-6 transition-all duration-300" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-alliance-blue transition-colors">Relances de devis intelligentes</h3>
+              <p class="text-white/70 leading-relaxed mb-5">Un message adapté, envoyé au bon moment, aux devis restés sans réponse et aux clients qui ne reviennent plus.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 group-hover:text-white transition-colors">
+                Voir l'offre relances
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+          <a href="/offres/#suivi" class="relief-panel relief-1 fiber-pulse fiber-pulse--slow group block relative overflow-hidden rounded-2xl p-6 transition-all duration-300" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-alliance-blue transition-colors">Suivi mensuel de votre IA</h3>
+              <p class="text-white/70 leading-relaxed mb-5">Nous surveillons, testons et mettons à jour vos automatisations, puis faisons le point avec vos équipes chaque mois.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 group-hover:text-white transition-colors">
+                Voir le suivi mensuel
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+        <p class="text-center mt-6"><a href="/offres/" class="text-sm font-semibold text-sky-400 hover:text-white transition-colors">Voir toutes les offres →</a></p>
       </div>
     </section>
 
@@ -506,132 +549,7 @@ const faqLd = {
     </section>
 
     <!-- ============================================================ -->
-    <!-- 5 · SERVICES (conservé) -->
-    <!-- ============================================================ -->
-    <section data-cv class="pb-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <!-- Titre du groupe -->
-        <div class="text-center mb-6">
-          <p class="text-red-400 text-sm font-bold uppercase tracking-widest mb-2">Services</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Nos services</h2>
-        </div>
-
-        <!-- Barre d'onglets -->
-        <div class="tab-buttons" id="tabs-services">
-          <button class="tab-btn active" data-group="services" data-tab="automatisations" onclick="switchTabGroup('services', 'automatisations')">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Automatisations
-          </button>
-          <button class="tab-btn" data-group="services" data-tab="challenge" onclick="switchTabGroup('services', 'challenge')">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.248m9.324 0a8.25 8.25 0 00-6.038-2.014A8.25 8.25 0 0118.362 5.214m-3.324 0l.076.278a2.25 2.25 0 01-1.357 2.714 2.25 2.25 0 01-2.714-1.357l-.076-.278m3.324 0l-.278.076a2.25 2.25 0 01-2.714-1.357 2.25 2.25 0 011.357-2.714l.278-.076m-3.324 0l-.076-.278a2.25 2.25 0 012.714-1.357 2.25 2.25 0 011.357 2.714l.076.278"/></svg>
-            Challenge
-          </button>
-        </div>
-
-        <!-- Contenu Automatisations -->
-        <div class="tab-content active" data-group="services" id="tab-services-automatisations">
-          <div class="tab-panel tab-panel--services">
-            <div class="flex items-center gap-2 mb-6">
-              <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
-                Automatisations
-              </h3>
-            </div>
-
-            <p class="text-white/80 text-base mb-8 leading-relaxed max-w-3xl">
-              10 secteurs, 50+ automatisations concrètes. De la relance client à la facturation, en passant par le suivi de chantier et la gestion des devis.
-              Sélectionnez votre métier et calculez votre gain mensuel.
-            </p>
-
-            <!-- Secteurs automatisations -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
-              {[
-                { emoji: "🔧", label: "Artisans BTP", hours: "18h/mois" },
-                { emoji: "🩺", label: "Santé", hours: "21h/mois" },
-                { emoji: "🛍️", label: "Commerces", hours: "24h/mois" },
-                { emoji: "🏠", label: "Immobilier", hours: "24h/mois" },
-                { emoji: "⚖️", label: "Libérales", hours: "23h/mois" },
-              ].map((sec) => (
-                <a href="/automatisations/" class="group flex flex-col items-center gap-1.5 p-4 rounded-xl border border-orange-500/15 bg-orange-900/15 hover:bg-orange-900/30 hover:border-orange-500/30 transition text-center">
-                  <span class="text-2xl">{sec.emoji}</span>
-                  <span class="text-sm font-semibold text-white/80 group-hover:text-white transition-colors">{sec.label}</span>
-                  <span class="text-xs text-orange-400 font-bold">{sec.hours} économisés</span>
-                </a>
-              ))}
-            </div>
-
-            <!-- Études de cas -->
-            {heroStudies.length > 0 && (
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-orange-400/80 mb-4">Réalisations</p>
-                <div class="grid md:grid-cols-2 gap-4">
-                  {heroStudies.slice(0, 2).map((study) => (
-                    <a href="/automatisations/" class="block p-5 rounded-xl border border-orange-500/20 bg-orange-900/20 hover:bg-orange-900/30 transition">
-                      <h4 class="font-semibold text-white text-base mb-2">{study.title}</h4>
-                      <p class="text-sm text-white/60">{study.sector}</p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div class="text-center mt-6">
-              <a href="/automatisations/" class="btn-primary inline-flex items-center gap-2" style="background: linear-gradient(135deg, #ea580c, #c2410c);">
-                Voir toutes les automatisations
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Contenu Challenge -->
-        <div class="tab-content" data-group="services" id="tab-services-challenge">
-          <div class="tab-panel tab-panel--services">
-            <div class="flex items-center gap-2 mb-6">
-              <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.248m9.324 0a8.25 8.25 0 00-6.038-2.014A8.25 8.25 0 0118.362 5.214m-3.324 0l.076.278a2.25 2.25 0 01-1.357 2.714 2.25 2.25 0 01-2.714-1.357l-.076-.278m3.324 0l-.278.076a2.25 2.25 0 01-2.714-1.357 2.25 2.25 0 011.357-2.714l.278-.076m-3.324 0l-.076-.278a2.25 2.25 0 012.714-1.357 2.25 2.25 0 011.357 2.714l.076.278"/></svg>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
-                Challenge 5 jours
-              </h3>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">Gratuit</span>
-            </div>
-
-            <p class="text-white/80 text-base mb-8 leading-relaxed max-w-3xl">
-              Un email par jour pendant 5 jours, 30 minutes par jour. Chaque jour, une action concrète avec un outil gratuit.
-              À la fin de la semaine, vous avez automatisé votre première tâche. <strong class="text-white">100% gratuit.</strong>
-            </p>
-
-            <div class="grid sm:grid-cols-5 gap-4 mb-8">
-              {[
-                { day: 'J1', title: 'Diagnostic', desc: 'Identifiez vos tâches répétitives' },
-                { day: 'J2', title: 'Outils', desc: 'Découvrez les IA gratuites adaptées' },
-                { day: 'J3', title: 'Première automatisation', desc: 'Créez votre premier workflow' },
-                { day: 'J4', title: 'Optimisation', desc: 'Affinez et connectez vos outils' },
-                { day: 'J5', title: 'Bilan & prochaines étapes', desc: 'Planifiez votre routine automatisée' },
-              ].map((step) => (
-                <div class="p-4 rounded-xl border border-amber-500/20 bg-amber-950/30 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">{step.day}</span>
-                  <h4 class="text-white font-semibold text-sm mb-1">{step.title}</h4>
-                  <p class="text-white/60 text-xs">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div class="text-center">
-              <a href="/challenge/" class="btn-primary inline-flex items-center gap-2" style="background: linear-gradient(135deg, #d97706, #b45309);">
-                Je m'inscris gratuitement
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-              <p class="mt-4 text-sm text-white/60">
-                Déjà à l'aise avec les outils gratuits ? <a href="#parcours" class="text-sky-400 hover:text-white font-semibold transition-colors">Le parcours C1→C4 prend le relais</a> avec un cas d'usage réel de votre entreprise.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- 6 · OUTILS & CONTENUS GRATUITS (conservé) -->
+    <!-- 5 · OUTILS & CONTENUS GRATUITS (conservé) -->
     <!-- ============================================================ -->
     <section data-cv class="pb-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
@@ -682,7 +600,7 @@ const faqLd = {
                   </li>
                   <li class="flex items-center gap-2">
                     <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    Conseils RGPD et conformité AI Act
+                    Conseils RGPD et repères sur l'AI Act
                   </li>
                   <li class="flex items-center gap-2">
                     <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -755,7 +673,7 @@ const faqLd = {
     </section>
 
     <!-- ============================================================ -->
-    <!-- 7 · FAQ (+2 questions parcours) -->
+    <!-- 6 · FAQ + CTA FINAL -->
     <!-- ============================================================ -->
     <section data-cv class="py-20 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto">
@@ -809,10 +727,11 @@ const faqLd = {
 
           <details class="group relief-panel p-6 cursor-pointer">
             <summary class="flex items-center justify-between text-white font-semibold text-lg list-none">
-              Qu'est-ce que l'AI Act et pourquoi c'est important pour ma PME ?
+              Qu'est-ce que l'AI Act change pour ma PME ?
               <svg class="w-5 h-5 text-alliance-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="mt-4 text-white/70 leading-relaxed">L'AI Act est le règlement européen sur l'IA, applicable à partir d'août 2026. Il impose des obligations aux entreprises qui utilisent des systèmes d'IA, même via ChatGPT. Nous vous aidons à identifier vos risques et à vous mettre en conformité avant l'échéance.</p>
+            <p class="mt-4 text-white/70 leading-relaxed">L'AI Act est le règlement européen sur l'IA. Former les personnes qui utilisent l'IA est une obligation depuis le 2 février 2025. Indiquer qu'on parle à une IA devient obligatoire à partir du 2 août 2026. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages.</p>
+            <p class="mt-2 text-sm text-white/65">Information générale, pas un conseil juridique.</p>
           </details>
 
           <details class="group relief-panel p-6 cursor-pointer">
@@ -820,28 +739,24 @@ const faqLd = {
               Combien ça coûte ?
               <svg class="w-5 h-5 text-alliance-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="mt-4 text-white/70 leading-relaxed">L'audit initial est gratuit (30 min). Un financement OPCO est possible selon votre branche. L'accompagnement complet est sur devis après l'audit. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits.</p>
+            <p class="mt-4 text-white/70 leading-relaxed">Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits.</p>
           </details>
+        </div>
+
+        <div class="mt-20 text-center" data-reveal>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">
+            Prêt à faire de l'IA un levier concret pour votre PME ?
+          </h2>
+
+          <p class="text-white/70 text-lg mb-8">
+            Échangeons 30 minutes pour repérer vos premiers cas d'usage et faire le point sur vos usages de l'IA.
+          </p>
+
+          <a href="/contact/" class="btn-primary text-base px-8 py-4">Prendre rendez-vous</a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- 8 · CTA FINAL (conservé) -->
-    <!-- ============================================================ -->
-    <section data-cv class="py-20 px-4 sm:px-6 lg:px-8 bg-alliance-dark-2">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">
-          Prêt à faire de l'IA un levier concret pour votre PME ?
-        </h2>
-
-        <p class="text-white/70 text-lg mb-8">
-          Échangeons 30 minutes pour identifier vos premiers cas d'usage et évaluer la conformité AI Act de votre entreprise.
-        </p>
-
-        <a href="/contact/" class="btn-primary text-base px-8 py-4">Prendre rendez-vous</a>
-      </div>
-    </section>
   </main>
 
   <Footer />

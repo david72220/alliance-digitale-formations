@@ -1,0 +1,412 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const pageUrl = new URL('/ia-privee/', Astro.site).toString();
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "IA privée pour PME",
+    "description": "Mise au propre des documents puis déploiement d'un assistant IA qui cite ses sources et respecte les droits d'accès. Diagnostic offert de 30 min.",
+    "url": pageUrl,
+    "provider": { "@id": `${new URL('/', Astro.site).toString().replace(/\/$/, '')}/#organization` },
+    "areaServed": { "@type": "AdministrativeArea", "name": "Sarthe" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": new URL('/', Astro.site).toString() },
+      { "@type": "ListItem", "position": 2, "name": "Offres", "item": new URL('/offres/', Astro.site).toString() },
+      { "@type": "ListItem", "position": 3, "name": "IA privée", "item": pageUrl },
+    ],
+  },
+];
+
+const icons: Record<string, string> = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  eyeoff: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/>',
+  filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',
+  key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+  server: '<rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.500 1.500A3.500 3.500 0 0 1 17.500 18z"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+};
+
+const scenes = [
+  {
+    badge: 'Constat', title: "L'IA est peut-être déjà chez vous", sub: 'Sans cadre, les usages se font à l\'aveugle',
+    steps: [
+      ['Des copier-coller discrets', 'Contrats, devis, fiches de paie collés dans un outil public.'],
+      ['Aucune trace côté entreprise', 'Vous ne savez pas qui envoie quoi, ni où.'],
+      ['Interdire ne suffit pas', 'Mieux vaut offrir un outil sûr, simple et utile.'],
+    ],
+    nodes: [
+      ['user', 'Salarié', 'pressé par le temps'],
+      ['globe', 'IA grand public', 'compte personnel'],
+      ['doc', 'Document client', 'collé tel quel'],
+      ['folder', 'Devis et contrats', 'informations sensibles'],
+      ['eyeoff', 'Aucune trace', 'vous ne voyez rien'],
+      ['alert', 'Risque', 'fuite, mauvaise réponse'],
+    ],
+    final: "Mieux vaut encadrer qu'interdire.",
+  },
+  {
+    badge: 'Données', title: 'Mettre vos documents au propre', sub: 'Avant l\'IA, une base unique et fiable',
+    steps: [
+      ["Faire l'inventaire", 'Où sont vos devis, contrats, procédures, mails utiles ?'],
+      ['Trier et nettoyer', 'Doublons, brouillons et versions périmées sont écartés.'],
+      ['Une seule base propre', 'Chaque document a une version de référence et un responsable.'],
+    ],
+    nodes: [
+      ['folder', 'Dossiers partagés', 'serveur, cloud, messagerie'],
+      ['doc', 'Devis et contrats', 'documents du quotidien'],
+      ['copy', 'Doublons', 'versions périmées'],
+      ['filter', 'Tri', 'garder, corriger, écarter'],
+      ['db', 'Base unique', 'une version de référence'],
+      ['user', 'Responsable', 'valide chaque lot'],
+      ['key', "Droits d'accès", 'posés dès le départ'],
+    ],
+    final: "Des données propres, puis l'IA.",
+  },
+  {
+    badge: 'Contrôle', title: 'Un assistant qui cite ses sources', sub: 'Chacun accède à ses documents, pas aux autres',
+    steps: [
+      ['Vous posez une question', 'En langage courant, comme à un collègue.'],
+      ['Les droits sont vérifiés', "L'assistant cherche seulement dans les documents autorisés."],
+      ['La réponse cite ses sources', "Vous ouvrez le document d'origine pour vérifier."],
+    ],
+    nodes: [
+      ['user', 'Salarié', 'pose sa question'],
+      ['key', 'Droits', 'qui voit quoi'],
+      ['shield', 'Documents autorisés', 'selon les droits configurés'],
+      ['chat', 'Réponse', 'claire et courte'],
+      ['link', 'Sources citées', 'lien vers le document'],
+      ['clock', 'Historique', 'qui a demandé quoi'],
+      ['flag', 'Retour', 'signaler une erreur'],
+    ],
+    final: 'Une réponse, ses sources, sa trace.',
+  },
+  {
+    badge: 'Hébergement', title: "Choisir où tourne l'IA", sub: 'Selon la sensibilité de chaque document',
+    steps: [
+      ['Trier par sensibilité', 'Courant, interne ou très sensible : trois familles.'],
+      ['Modèle local pour le sensible', 'Il tourne sur votre propre matériel.'],
+      ['Cloud européen pour le reste', 'Un hébergeur européen, sous contrat avec vous.'],
+    ],
+    nodes: [
+      ['doc', 'Document courant', 'cloud européen'],
+      ['folder', 'Document interne', 'hébergeur sous contrat'],
+      ['shield', 'Très sensible', 'modèle local'],
+      ['server', 'Vos serveurs', 'matériel dans vos locaux'],
+      ['cloud', 'Hébergeur européen', 'contrat signé'],
+      ['chip', 'Modèle', 'choisi par usage'],
+    ],
+    final: 'Chaque donnée à sa place.',
+  },
+];
+
+const missionSteps = [
+  ['Diagnostic offert (30 min).', 'Vos usages actuels, vos documents, vos besoins.'],
+  ['Préparation des données.', 'Inventaire, tri, nettoyage, une base unique et propre.'],
+  ["Déploiement de l'assistant.", "Droits d'accès, sources citées, historique des questions, choix de l'hébergement."],
+  ['Prise en main.', 'Vos équipes sont formées à l\'utiliser, avec des règles d\'usage claires.'],
+];
+const livrables = [
+  'Une base de documents propre et organisée.',
+  'Un assistant IA prêt à l\'emploi, qui cite ses sources.',
+  "Des règles d'usage de l'IA pour vos équipes.",
+  "Vos équipes formées à l'utiliser.",
+];
+---
+
+<Layout
+  title="IA privée pour PME en Sarthe | Alliance Digitale"
+  description="Mettez vos documents au propre, puis déployez un assistant IA qui cite ses sources et respecte les droits d'accès. Diagnostic offert de 30 min."
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <main class="flex-1">
+    <section class="pt-36 pb-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight" data-reveal>
+          Une IA qui répond depuis vos documents, sous votre contrôle
+        </h1>
+        <p class="text-lg text-white/70 max-w-2xl mx-auto" data-reveal>
+          Vos salariés utilisent peut-être déjà des IA grand public. Nous préparons d'abord vos documents, puis nous déployons un assistant qui répond depuis eux, sources citées.
+        </p>
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="iap-titre-anim">
+      <h2 id="iap-titre-anim" class="sr-only">Présentation animée en 4 scènes</h2>
+      <div class="max-w-6xl mx-auto">
+        <div class="iap" id="iap" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Présentation en 4 scènes">
+          <div class="iap-stage" aria-live="polite">
+            {scenes.map((s, i) => (
+              <article class={`iap-scene${i === 0 ? ' is-active' : ''}`} data-scene={i} aria-labelledby={`iap-t-${i}`}>
+                <div class="iap-head">
+                  <p class="iap-badge"><span class="iap-num">{i + 1}</span> {s.badge}</p>
+                  <h3 id={`iap-t-${i}`} class="iap-title font-serif">{s.title}</h3>
+                  <p class="iap-sub">{s.sub}</p>
+                </div>
+                <div class="iap-body">
+                  <ol class="iap-steps">
+                    {s.steps.map(([t, d], k) => (
+                      <li class="iap-step" data-step={k}>
+                        <span class="iap-step-n" aria-hidden="true">{k + 1}</span>
+                        <span><strong>{t}</strong><span class="iap-step-d">{d}</span></span>
+                      </li>
+                    ))}
+                  </ol>
+                  <ul class="iap-nodes">
+                    {s.nodes.map(([ic, l, sub], k) => (
+                      <li class="iap-node" data-node={k}>
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[ic]} />
+                        <span><strong>{l}</strong><span class="iap-node-s">{sub}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p class="iap-final font-serif">{s.final}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="iap-nav">
+            <button type="button" class="iap-btn" data-prev aria-label="Scène précédente">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="iap-dots">
+              {scenes.map((s, i) => (
+                <button type="button" class={`iap-dot${i === 0 ? ' is-active' : ''}`} data-dot={i} aria-label={`Scène ${i + 1} : ${s.badge}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <span class="iap-dot-i" aria-hidden="true">{i + 1}</span><span class="iap-dot-l">{s.badge}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" class="iap-btn" data-next aria-label="Scène suivante">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="iap-btn iap-play" data-play aria-label="Mettre la lecture automatique en pause" hidden>
+              <svg class="iap-ic-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              <svg class="iap-ic-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="text-sm text-white/65 text-center mt-5 max-w-3xl mx-auto">
+          Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat).
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-alliance-dark-2 px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-8" data-reveal>La mission, en 4 étapes</h2>
+        <ol class="grid gap-4 mb-12">
+          {missionSteps.map(([t, d], i) => (
+            <li class="relief-panel relief-1 flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5" data-reveal>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-alliance-blue/20 text-alliance-blue font-bold" aria-hidden="true">{i + 1}</span>
+              <p class="text-white/80"><strong class="text-white">{t}</strong> {d}</p>
+            </li>
+          ))}
+        </ol>
+
+        <h3 class="font-serif text-2xl font-bold text-white mb-4" data-reveal>Livrables</h3>
+        <ul class="grid gap-3 mb-10 sm:grid-cols-2">
+          {livrables.map((l) => (
+            <li class="flex gap-3 text-white/80" data-reveal>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3b97d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span>{l}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="text-white/80 mb-8" data-reveal><strong class="text-white">Prix :</strong> Sur devis, après un diagnostic offert de 30 min</p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5" data-reveal>
+          <a href="/contact/" class="btn-primary inline-flex items-center justify-center min-h-[44px]">Réserver mon diagnostic de 30 min →</a>
+          <p class="text-white/70">Après la mise en place, le <a href="/offres/#suivi" class="text-alliance-blue underline underline-offset-4 hover:text-white">suivi mensuel</a> garde vos outils à jour.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .iap { border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem; background: linear-gradient(180deg,#070d18 0%,#0B1120 60%,#0e2540 100%); padding: 1.25rem; color: #fff; outline-offset: 4px; }
+  .iap:focus-visible { outline: 2px solid #3b97d3; }
+  .iap-scene { padding: .5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .iap-scene + .iap-scene { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1rem; padding-top: 1.5rem; }
+  .iap-badge { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6bb6e6; margin-bottom: .5rem; }
+  .iap-num { display: inline-flex; width: 1.6rem; height: 1.6rem; align-items: center; justify-content: center; border-radius: 9999px; background: #9E2114; color: #fff; }
+  .iap-title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.15; margin: 0; }
+  .iap-sub { color: rgba(255,255,255,.7); margin-top: .35rem; }
+  .iap-body { display: grid; gap: 1.25rem; }
+  .iap-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; align-content: start; }
+  .iap-step { display: flex; gap: .75rem; padding: .75rem .9rem; border-radius: .75rem; border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); transition: border-color .4s, background .4s, color .4s; }
+  .iap-step strong { display: block; color: #fff; }
+  .iap-step-d { display: block; font-size: .92rem; }
+  .iap-step-n { flex: none; display: inline-flex; width: 1.7rem; height: 1.7rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #3b97d3; color: #6bb6e6; font-weight: 700; font-size: .85rem; transition: background .4s, color .4s; }
+  .iap-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; position: relative; align-content: start; }
+  .iap-node { position: relative; display: flex; gap: .65rem; align-items: flex-start; padding: .7rem .8rem; border-radius: .75rem; background: rgba(7,13,24,.78); border: 1px solid rgba(59,151,211,.45); transition: opacity .5s, transform .5s; }
+  .iap-node svg { flex: none; color: #6bb6e6; margin-top: 2px; }
+  .iap-node strong { display: block; font-size: .95rem; }
+  .iap-node-s { display: block; font-size: .85rem; color: rgba(255,255,255,.7); }
+  .iap-node:not(:last-child)::after { content: ""; position: absolute; left: 1.4rem; bottom: -.75rem; width: 2px; height: .75rem; background: linear-gradient(#3b97d3, rgba(59,151,211,.2)); }
+  .iap-final { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; text-align: center; color: #fff; padding: .75rem; border-top: 1px solid rgba(255,255,255,.12); margin: 0; transition: opacity .6s; }
+  .iap-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: 1rem; }
+  .iap-nav > [hidden] { display: none; }
+  .iap-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+  .iap-btn:hover { background: rgba(59,151,211,.3); }
+  .iap-btn:focus-visible, .iap-dot:focus-visible { outline: 2px solid #6bb6e6; outline-offset: 2px; }
+  .iap-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .iap-dot { min-height: 44px; min-width: 44px; padding: 0 .9rem; display: inline-flex; align-items: center; gap: .45rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: rgba(255,255,255,.8); font-size: .85rem; cursor: pointer; }
+  .iap-dot.is-active { background: #3b97d3; border-color: #3b97d3; color: #04101c; font-weight: 700; }
+  .iap-ic-play { display: none; }
+  .iap-play[data-paused="true"] .iap-ic-play { display: block; }
+  .iap-play[data-paused="true"] .iap-ic-pause { display: none; }
+
+  /* Mode JS : une scène à la fois, éléments allumés progressivement */
+  .iap.iap-js .iap-scene { display: none; }
+  .iap.iap-js .iap-scene.is-active { display: flex; }
+  .iap.iap-js .iap-scene + .iap-scene { border-top: 0; margin-top: 0; padding-top: .5rem; }
+  .iap.iap-js.iap-anim .iap-node { opacity: 0; transform: translateY(8px); }
+  .iap.iap-js.iap-anim .iap-node.is-on { opacity: 1; transform: none; }
+  .iap.iap-js.iap-anim .iap-final { opacity: 0; }
+  .iap.iap-js.iap-anim .iap-final.is-on { opacity: 1; }
+  .iap.iap-js.iap-anim .iap-step-n { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.75); }
+  .iap.iap-js.iap-anim .iap-step.is-on { border-color: #3b97d3; background: rgba(59,151,211,.14); color: #fff; }
+  .iap.iap-js.iap-anim .iap-step.is-on .iap-step-n { background: #3b97d3; color: #04101c; }
+
+  @media (min-width: 1024px) {
+    .iap { padding: 2rem; }
+    .iap-stage { display: block; }
+    .iap.iap-js .iap-stage { aspect-ratio: 16 / 9; display: flex; }
+    .iap.iap-js .iap-scene.is-active { flex: 1; justify-content: space-between; }
+    .iap-body { grid-template-columns: 5fr 7fr; align-items: start; }
+    .iap-nodes { grid-template-columns: repeat(3, 1fr); }
+    .iap-node:not(:last-child)::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .iap *, .iap *::before, .iap *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('iap');
+  if (root) {
+    const scenes = Array.from(root.querySelectorAll<HTMLElement>('.iap-scene'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('.iap-dot'));
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timers: number[] = [];
+    let paused = reduced;
+    let started = false;
+    let hovering = false;
+
+    root.classList.add('iap-js');
+    if (!reduced) {
+      root.classList.add('iap-anim');
+      playBtn.hidden = false;
+    }
+
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
+
+    const lightAll = (sc: HTMLElement) => {
+      sc.querySelectorAll('.iap-step, .iap-node, .iap-final').forEach((e) => e.classList.add('is-on'));
+    };
+
+    const play = (sc: HTMLElement) => {
+      clear();
+      const steps = sc.querySelectorAll('.iap-step');
+      const nodes = sc.querySelectorAll('.iap-node');
+      const fin = sc.querySelector('.iap-final')!;
+      [...steps, ...nodes, fin].forEach((e) => e.classList.remove('is-on'));
+      if (reduced) { lightAll(sc); return; }
+      let t = 300;
+      steps.forEach((s, k) => {
+        later(() => {
+          steps.forEach((x) => x.classList.remove('is-on'));
+          s.classList.add('is-on');
+          const per = Math.ceil(nodes.length / steps.length);
+          nodes.forEach((n, j) => { if (Math.floor(j / per) === k) later(() => n.classList.add('is-on'), (j % per) * 150); });
+        }, t);
+        t += 1900;
+      });
+      later(() => { steps.forEach((x) => x.classList.add('is-on')); fin.classList.add('is-on'); }, t);
+      t += 4200;
+      const next = () => { if (hovering) later(next, 1000); else go(current + 1, false); };
+      if (!paused) later(next, t);
+    };
+
+    const go = (i: number, user: boolean) => {
+      current = (i + scenes.length) % scenes.length;
+      scenes.forEach((s, k) => s.classList.toggle('is-active', k === current));
+      dots.forEach((d, k) => {
+        d.classList.toggle('is-active', k === current);
+        if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (user && !reduced) setPaused(true);
+      play(scenes[current]);
+    };
+
+    const setPaused = (p: boolean) => {
+      paused = p;
+      playBtn.dataset.paused = String(p);
+      playBtn.setAttribute('aria-label', p ? 'Reprendre la lecture automatique' : 'Mettre la lecture automatique en pause');
+    };
+
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(current - 1, true));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(current + 1, true));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k, true)));
+    playBtn.addEventListener('click', () => {
+      setPaused(!paused);
+      go(current, false);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.target !== root) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1, true); }
+    });
+    const hold = (v: boolean) => () => { hovering = v; };
+    root.addEventListener('mouseenter', hold(true));
+    root.addEventListener('mouseleave', hold(false));
+    root.addEventListener('focusin', hold(true));
+    root.addEventListener('focusout', hold(false));
+
+    if (reduced) {
+      scenes.forEach(lightAll);
+    } else if ('IntersectionObserver' in window) {
+      scenes.forEach((s) => s.querySelectorAll('.iap-step').forEach((e) => e.classList.add('is-on')));
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting) && !started) {
+          started = true;
+          io.disconnect();
+          go(0, false);
+        }
+      }, { threshold: 0.35 });
+      scenes[0].querySelectorAll('.iap-step').forEach((e) => e.classList.remove('is-on'));
+      io.observe(root);
+    } else {
+      scenes.forEach(lightAll);
+    }
+  }
+</script>
