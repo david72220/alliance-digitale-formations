@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   let localResources: Resource[] = [];
   try {
     const localModule = await import('../../../public/ressources/resources.json', {
-      assert: { type: 'json' },
+      with: { type: 'json' },
     });
     localResources = Array.isArray(localModule.default) ? localModule.default : [];
   } catch (err) {
