@@ -42,6 +42,20 @@ for (const f of htmlFiles) {
   }
 }
 
+const accompagnement = join(DIST, 'accompagnement/index.html');
+if (!existsSync(accompagnement)) fail('page manquante : accompagnement/index.html');
+else {
+  // JSON-LD global de Layout.astro (description de service) hors de ce contrôle : on vérifie le texte de la page.
+  const html = readFileSync(accompagnement, 'utf8').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  const RULES = [
+    [/\b\d+\s?(?:&nbsp;)?%(?=\s|<)/, 'pourcentage non sourcé'],
+    [/data-count=/, 'compteur chiffré non sourcé'],
+    [/conformit[ée] AI Act/i, 'évaluation de « conformité AI Act »'],
+    [/projets r[ée]els/i, '« gains observés sur des projets réels » sans source'],
+  ];
+  for (const [re, label] of RULES) if (re.test(html)) fail(`accompagnement : ${label}`);
+}
+
 for (const page of ['ia-privee/index.html', 'offres/index.html']) {
   if (!existsSync(join(DIST, page))) fail(`page manquante : ${page}`);
 }
