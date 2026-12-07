@@ -72,6 +72,8 @@ const sections = (main.match(/<section[\s>]/g) || []).length;
 if (sections > 6) fail(`accueil : ${sections} sections (attendu ≤ 6)`);
 if (!/pas un (?:avis|conseil) juridique/i.test(home)) fail('accueil : mention « pas un conseil juridique » absente');
 if (!/href="\/offres\/"/.test(home)) fail('accueil : aucun lien vers /offres/');
+// Les compteurs 23 / 168 / 95 % étaient des chiffres KMC : aucun compteur sur l'accueil sans source Alliance.
+if (/data-count=|apprenants formés|sessions animées|de satisfaction/i.test(home)) fail('accueil : compteur chiffré non sourcé (chiffres KMC)');
 
 const baseline = JSON.parse(readFileSync('scripts/check_offres_pages.json', 'utf8'));
 for (const p of baseline) if (!existsSync(join(DIST, p))) fail(`page disparue : ${p}`);
