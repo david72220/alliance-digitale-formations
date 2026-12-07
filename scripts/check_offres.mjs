@@ -1,0 +1,70 @@
+// Contrôle du chantier offres + ergonomie + conformité (à lancer après `npm run build`).
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DIST = 'dist';
+const errors = [];
+const fail = (m) => errors.push(m);
+
+const htmlFiles = [];
+const walk = (d) => {
+  for (const f of readdirSync(d)) {
+    const p = join(d, f);
+    if (statSync(p).isDirectory()) walk(p);
+    else if (p.endsWith('.html') || p.endsWith('.txt')) htmlFiles.push(p);
+  }
+};
+if (!existsSync(DIST)) {
+  console.error('dist/ absent : lancer npm run build');
+  process.exit(1);
+}
+walk(DIST);
+
+const FORBIDDEN = [
+  [/OPCO/i, 'mention OPCO (pas de certification Qualiopi)'],
+  [/Qualiopi/i, 'mention Qualiopi'],
+  [/Conformit[ée] d[èe]s ao[uû]t 2026/i, 'badge AI Act périmé'],
+  [/conforme[s]? (?:à|a) l['’]AI Act/i, 'promesse de conformité AI Act'],
+  [/ne quittent jamais/i, 'promesse absolue sur les données'],
+];
+// L'outil /securite-ia/ décrit factuellement les offres ZDR des éditeurs : ces deux règles ne visent que les pages commerciales.
+const COMMERCIAL = [/^dist\/index\.html$/, /^dist\/offres\//, /^dist\/ia-privee\//, /^dist\/formations\//];
+const FORBIDDEN_COMMERCIAL = [
+  [/\b22\s?(?:%|&nbsp;%| %)/, 'chiffre 22 % non sourcé'],
+  [/\bZDR\b|Zero Data Retention/i, 'promesse ZDR'],
+  [/et eux seuls|seulement ceux-l[àa]|ne voit que ce qui/i, 'absolu sur l\'accès aux données'],
+];
+for (const f of htmlFiles) {
+  const html = readFileSync(f, 'utf8');
+  for (const [re, label] of FORBIDDEN) if (re.test(html)) fail(`${f} : ${label}`);
+  if (COMMERCIAL.some((r) => r.test(f))) {
+    for (const [re, label] of FORBIDDEN_COMMERCIAL) if (re.test(html)) fail(`${f} : ${label}`);
+  }
+}
+
+for (const page of ['ia-privee/index.html', 'offres/index.html']) {
+  if (!existsSync(join(DIST, page))) fail(`page manquante : ${page}`);
+}
+const iaPrivee = join(DIST, 'ia-privee/index.html');
+if (existsSync(iaPrivee) && /KMC|Abidjan|CONSULT-?EQ/i.test(readFileSync(iaPrivee, 'utf8'))) {
+  fail('ia-privee : mention interne (KMC/Abidjan)');
+}
+
+const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+const navTop = (home.match(/data-nav-top/g) || []).length;
+if (navTop === 0 || navTop > 6) fail(`menu de 1er niveau : ${navTop} entrées (attendu 1 à 6, attribut data-nav-top)`);
+const main = home.split(/<main[\s>]/)[1]?.split('</main>')[0] ?? home;
+const sections = (main.match(/<section[\s>]/g) || []).length;
+if (sections > 6) fail(`accueil : ${sections} sections (attendu ≤ 6)`);
+if (!/pas un (?:avis|conseil) juridique/i.test(home)) fail('accueil : mention « pas un conseil juridique » absente');
+if (!/href="\/offres\/"/.test(home)) fail('accueil : aucun lien vers /offres/');
+
+const baseline = JSON.parse(readFileSync('scripts/check_offres_pages.json', 'utf8'));
+for (const p of baseline) if (!existsSync(join(DIST, p))) fail(`page disparue : ${p}`);
+
+if (errors.length) {
+  console.error(`ÉCHEC (${errors.length})`);
+  for (const e of errors.slice(0, 40)) console.error(' - ' + e);
+  process.exit(1);
+}
+console.log(`OK : ${htmlFiles.length} pages, menu ${navTop} entrées, accueil ${sections} sections`);

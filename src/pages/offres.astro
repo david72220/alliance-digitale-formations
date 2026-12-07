@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const PRIX = 'Sur devis, après un diagnostic offert de 30 min';
+
+const offres = [
+  {
+    id: 'ia-privee',
+    nom: 'IA privée et données propres',
+    accroche: 'Un assistant qui répond à partir de vos documents.',
+    pourQui: 'Pour les PME dont les salariés cherchent des réponses dans des dossiers, des devis ou des procédures dispersés, ou qui utilisent des IA grand public sans cadre.',
+    faisons: [
+      'Nous faisons l\'inventaire de vos documents, puis nous les nettoyons et les structurons en une base unique.',
+      'Nous déployons un assistant qui répond à partir de vos documents, en citant ses sources.',
+      'Nous reprenons vos droits d\'accès : chacun consulte les documents qui lui sont ouverts.',
+      'Nous choisissons où tourne l\'IA : modèle local pour le plus sensible, hébergeur européen sous contrat pour le reste.',
+    ],
+    obtenez: 'Un assistant utilisable par vos équipes, une base de documents propre, et vos données sous votre contrôle, selon l\'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat).',
+    bouton: 'Réserver mon diagnostic de 30 min',
+    secondaire: { href: '/ia-privee/', label: 'En savoir plus' },
+  },
+  {
+    id: 'relances',
+    nom: 'Relances de devis : l\'IA qui rapporte du CA',
+    accroche: 'Relancer au bon moment les clients qui n\'ont pas dit non.',
+    pourQui: 'Pour les artisans, entreprises du bâtiment et services qui ont un historique de devis ou un fichier clients (CRM, tableur, logiciel de devis).',
+    faisons: [
+      'Nous lisons votre historique de devis et de clients.',
+      'Nous repérons les devis restés sans réponse et les clients qui ne sont plus revenus depuis longtemps.',
+      'Nous rédigeons pour chacun un message adapté : le chantier, le devis, le bon moment.',
+      'Avant tout envoi, nous vérifions avec vous la base légale de chaque relance (RGPD) ; chaque message permet de s\'opposer à la suite.',
+    ],
+    obtenez: 'Une liste de relances prêtes à partir, et la vue de qui répond, pour décider de la suite.',
+    bouton: 'Parler de mes devis en attente',
+  },
+  {
+    id: 'suivi',
+    nom: 'Suivi mensuel',
+    accroche: 'Une IA mise en place, c\'est bien. Une IA qui tient dans la durée, c\'est mieux.',
+    pourQui: 'Pour les entreprises qui ont déjà des automatisations ou des assistants IA, installés par nos soins ou non.',
+    faisons: [
+      'Nous surveillons et testons régulièrement vos automatisations et vos assistants IA.',
+      'Nous suivons la facture de vos fournisseurs d\'IA pour éviter les mauvaises surprises.',
+      'Nous mettons à jour les modèles sans casser vos processus.',
+      'Nous faisons un point mensuel d\'adoption avec vos équipes : lever les blocages, mesurer l\'usage réel.',
+    ],
+    obtenez: 'Des outils qui continuent de fonctionner, une facture maîtrisée et des équipes qui s\'en servent vraiment.',
+    bouton: 'Parler du suivi',
+  },
+];
+
+const etapes = [
+  { titre: 'Diagnostic offert (30 min).', texte: 'Nous parlons de votre activité et de vos usages. Vous repartez avec des pistes, sans engagement.' },
+  { titre: 'Mise en place.', texte: 'Nous réalisons l\'offre choisie avec vos équipes, étape par étape.' },
+  { titre: 'Suivi.', texte: 'Nous restons à vos côtés, chaque mois, pour que l\'IA continue de servir.' },
+];
+
+const title = 'Offres IA pour PME en Sarthe | Alliance Digitale';
+const description = 'IA privée sur vos documents, relances de devis automatiques et suivi mensuel. Trois offres pour PME de Sarthe, sur devis après un diagnostic offert.';
+
+const pageUrl = new URL('/offres/', Astro.site).href;
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Offres Alliance Digitale',
+  itemListElement: offres.map((o, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: o.nom,
+      description: o.accroche,
+      url: `${pageUrl}#${o.id}`,
+      areaServed: 'Sarthe',
+      provider: { '@type': 'Organization', name: 'Alliance Digitale', url: new URL('/', Astro.site).href },
+    },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Offres', item: pageUrl },
+  ],
+};
+---
+
+<Layout title={title} description={description} jsonLd={[itemListLd, breadcrumbLd]}>
+  <Header />
+
+  <main class="flex-1">
+    <section class="pt-36 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-alliance-blue text-sm font-bold uppercase tracking-widest mb-3">Offres</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6">
+          Trois offres pour une IA utile à votre PME
+        </h1>
+        <p class="text-lg text-white/70 max-w-2xl mx-auto">
+          Chaque offre répond à un besoin précis : protéger vos données, retrouver des clients, tenir dans la durée. Vous pouvez en choisir une seule ou les enchaîner.
+        </p>
+      </div>
+    </section>
+
+    <section class="pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto space-y-10">
+        {offres.map((o, i) => (
+          <article id={o.id} class="relief-panel p-8 sm:p-10 scroll-mt-32" data-reveal>
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 shrink-0 rounded-full bg-alliance-blue/20 text-alliance-blue flex items-center justify-center text-xl font-bold">{i + 1}</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">{o.nom}</h2>
+            </div>
+            <p class="text-lg text-white font-medium mb-3">{o.accroche}</p>
+            <p class="text-white/70 mb-6"><strong class="text-white">Pour qui :</strong> {o.pourQui}</p>
+
+            <h3 class="text-sm font-bold uppercase tracking-widest text-alliance-blue mb-3">Ce que nous faisons</h3>
+            <ul class="space-y-2 text-white/75 mb-6 list-disc pl-5">
+              {o.faisons.map((f) => <li>{f}</li>)}
+            </ul>
+
+            <h3 class="text-sm font-bold uppercase tracking-widest text-alliance-blue mb-3">Ce que vous obtenez</h3>
+            <p class="text-white/75 mb-6">{o.obtenez}</p>
+
+            <p class="text-white font-semibold mb-6">{PRIX}</p>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <a href="/contact/" class="btn-primary text-base px-8 py-4">{o.bouton}</a>
+              {o.secondaire && (
+                <a href={o.secondaire.href} class="text-sm font-semibold text-sky-400 hover:text-white transition-colors">{o.secondaire.label} →</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-alliance-dark-2">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="font-display text-3xl font-bold text-white text-center mb-10">Comment ça se passe</h2>
+        <ol class="grid md:grid-cols-3 gap-6">
+          {etapes.map((e, i) => (
+            <li class="relief-panel p-6" data-reveal data-reveal-delay={String(i * 0.1)}>
+              <div class="w-10 h-10 rounded-full bg-alliance-blue/20 text-alliance-blue flex items-center justify-center font-bold mb-4">{i + 1}</div>
+              <p class="text-white/75"><strong class="text-white">{e.titre}</strong> {e.texte}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="text-center text-white/70 mt-10">
+          Voir aussi <a href="/pilotai/" class="text-sky-400 hover:text-white font-semibold transition-colors">PilotAI</a>,
+          <a href="/nos-solutions/" class="text-sky-400 hover:text-white font-semibold transition-colors">Nos solutions</a> et
+          l'<a href="/accompagnement/" class="text-sky-400 hover:text-white font-semibold transition-colors">Accompagnement</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

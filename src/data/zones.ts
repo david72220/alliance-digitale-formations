@@ -85,10 +85,6 @@ export const ZONES: Zone[] = [
         question: "Le BTP a-t-il des besoins spécifiques en automatisation ?",
         reponse: "Oui : suivi de chantier, relances devis/factures, et centralisation des documents sont les cas les plus fréquents que nous traitons pour les entreprises du bâtiment de la région sabolienne.",
       },
-      {
-        question: "Proposez-vous un financement OPCO pour les PME de Sablé ?",
-        reponse: "Un financement OPCO est possible : comme pour l'ensemble de nos formations, une prise en charge peut être étudiée — contactez-nous pour vérifier votre éligibilité.",
-      },
     ],
     published: true,
   },
