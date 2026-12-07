@@ -45,8 +45,8 @@ for (const f of htmlFiles) {
 const accompagnement = join(DIST, 'accompagnement/index.html');
 if (!existsSync(accompagnement)) fail('page manquante : accompagnement/index.html');
 else {
-  // JSON-LD global de Layout.astro (description de service) hors de ce contrôle : on vérifie le texte de la page.
-  const html = readFileSync(accompagnement, 'utf8').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  // Contrôle le texte visible ET le JSON-LD global de Layout.astro (présent sur toutes les pages).
+  const html = readFileSync(accompagnement, 'utf8');
   const RULES = [
     [/\b\d+\s?(?:&nbsp;)?%(?=\s|<)/, 'pourcentage non sourcé'],
     [/data-count=/, 'compteur chiffré non sourcé'],
