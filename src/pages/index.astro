@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Scene from '../components/accueil/Scene.astro';
+import FilConducteur from '../components/accueil/FilConducteur.astro';
 import posterParcours from '../assets/accueil/poster-parcours.jpg';
 import { getResources } from '../lib/notion.ts';
 
@@ -23,7 +24,7 @@ const scenesData = [
     titre: 'Encore au bureau à 19 h ?',
     texte: "Devis, factures, relances, mails : la paperasse mange vos soirées. Et si l'IA reprenait ce qui peut l'être, sur vos propres documents ?",
     cta: { label: 'Voir le parcours', href: '#parcours' },
-    fichier: '02-hero.png',
+    fichier: '02-hero.jpg',
     alt: 'Illustration : Claire, dirigeante de PME, encore à son bureau à 19 h devant des piles de devis',
   },
   {
@@ -31,7 +32,7 @@ const scenesData = [
     titre: 'Vos documents, enfin au propre.',
     texte: 'On commence par un diagnostic sur un cas réel de votre entreprise : ce qui traîne, ce qui se répète, ce qui peut être rangé et retrouvé.',
     cta: { label: 'Démarrer C1 — l\'audit express', href: '/accompagnement/' },
-    fichier: '03-tri.png',
+    fichier: '03-tri.jpg',
     alt: 'Illustration : Claire trie ses dossiers et ses documents avec un conseiller, le matin au bureau',
   },
   {
@@ -39,7 +40,7 @@ const scenesData = [
     titre: 'Une question ? Votre assistant répond depuis vos dossiers.',
     texte: 'Un assistant IA privé, branché sur vos documents, qui retrouve la bonne réponse au lieu de vous la faire chercher.',
     cta: { label: "Découvrir l'IA privée", href: '/ia-privee/' },
-    fichier: '04-assistant.png',
+    fichier: '04-assistant.jpg',
     alt: 'Illustration : Claire pose une question à son assistant IA sur son ordinateur et obtient la réponse tirée de ses documents',
   },
   {
@@ -47,7 +48,7 @@ const scenesData = [
     titre: 'Les relances partent. Les clients rappellent.',
     texte: 'Devis en attente, factures oubliées : les relances sont préparées et envoyées au bon moment, et vous gardez la main.',
     cta: { label: "L'IA qui rapporte du CA", href: '/offres/#relances' },
-    fichier: '05-relances.png',
+    fichier: '05-relances.jpg',
     alt: 'Illustration : Claire au téléphone avec un client qui rappelle après une relance de devis',
   },
   {
@@ -55,7 +56,7 @@ const scenesData = [
     titre: 'Un point par mois, pour garder le cap.',
     texte: 'Suivi mensuel : on ajuste, on forme, on ajoute ce qui sert. Chaque phase se décide, rien n\'est imposé.',
     cta: { label: 'Le suivi mensuel', href: '/offres/#suivi' },
-    fichier: '06-suivi.png',
+    fichier: '06-suivi.jpg',
     alt: 'Illustration : Claire et son équipe font le point mensuel avec leur accompagnateur autour d\'une table',
   },
   {
@@ -63,7 +64,7 @@ const scenesData = [
     titre: 'Et ce soir, Claire rentre tôt.',
     texte: 'Parlons de votre cas, avec vos vrais dossiers.',
     cta: { label: 'Prendre rendez-vous', href: '/contact/' },
-    fichier: '07-depart.png',
+    fichier: '07-depart.jpg',
     alt: 'Illustration : Claire quitte son bureau en fin d\'après-midi, sac à l\'épaule, sourire aux lèvres',
   },
 ];
@@ -195,6 +196,7 @@ const faqLd = {
       </Scene>
     ))}
     </section>
+    <FilConducteur />
 
     <!-- ============================================================ -->
     <!-- 1 · PARCOURS C1→C4, vidéo, encart, chips -->
@@ -253,7 +255,7 @@ const faqLd = {
                 <span class="w-16 h-16 rounded-full bg-white text-ad-red flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                   <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .81.87 1.3 1.55.86l10.4-6.86a1 1 0 000-1.72L9.55 4.28A1 1 0 008 5.14z"/></svg>
                 </span>
-                <span class="rounded-full bg-ink/85 px-4 py-1.5 font-semibold text-white text-sm sm:text-base">Le parcours en 75 secondes</span>
+                <span class="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 whitespace-nowrap rounded-full bg-ink/85 px-3 sm:px-4 py-1 sm:py-1.5 font-semibold text-white text-xs sm:text-base">Le parcours en 75 secondes</span>
               </button>
               <div id="video-note" class="hidden absolute inset-0 flex items-center justify-center text-center px-6 text-sm text-white bg-ink/90">
                 La vidéo arrive bientôt — demandez une démonstration personnalisée avec vos propres documents.
