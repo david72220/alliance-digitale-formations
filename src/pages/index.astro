@@ -27,7 +27,7 @@ const scenesData = [
     ctaSecondaire: { label: 'Voir le parcours', href: '#parcours' },
     note: 'Sans engagement.',
     fichier: '02-hero.jpg',
-    alt: 'Illustration : Claire, dirigeante de PME, encore à son bureau à 19 h devant des piles de devis',
+    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h devant des piles de devis, l\'open space éteint derrière la vitre',
   },
   {
     heure: '08 h 30',
@@ -36,7 +36,7 @@ const scenesData = [
     cta: { label: 'Réserver mon diagnostic offert', href: '/contact/' },
     ctaSecondaire: { label: "Voir l'audit express (C1)", href: '/accompagnement/' },
     fichier: '03-tri.jpg',
-    alt: 'Illustration : Claire trie ses dossiers et ses documents avec un conseiller, le matin au bureau',
+    alt: 'Illustration : le matin, Julien range ses papiers dans des classeurs et des boîtes d\'archive, la pile a nettement diminué',
   },
   {
     heure: '10 h 15',
@@ -44,7 +44,7 @@ const scenesData = [
     texte: 'Un assistant IA privé, branché sur vos documents, qui retrouve la bonne réponse au lieu de vous la faire chercher.',
     cta: { label: "Découvrir l'IA privée", href: '/ia-privee/' },
     fichier: '04-assistant.jpg',
-    alt: 'Illustration : Claire pose une question à son assistant IA sur son ordinateur et obtient la réponse tirée de ses documents',
+    alt: 'Illustration : Julien lit sur son ordinateur la réponse de son assistant IA, tirée de ses documents, avec un léger sourire',
   },
   {
     heure: '14 h 40',
@@ -52,7 +52,7 @@ const scenesData = [
     texte: 'Devis en attente, factures oubliées : les relances sont préparées et envoyées au bon moment, et vous gardez la main.',
     cta: { label: "L'IA qui rapporte du CA", href: '/offres/#relances' },
     fichier: '05-relances.jpg',
-    alt: 'Illustration : Claire au téléphone avec un client qui rappelle après une relance de devis',
+    alt: 'Illustration : Julien au téléphone avec un client qui rappelle après une relance, un devis signé à la main',
   },
   {
     heure: '16 h 00',
@@ -60,15 +60,15 @@ const scenesData = [
     texte: 'Suivi mensuel : on ajuste, on forme, on ajoute ce qui sert. Chaque phase se décide, rien n\'est imposé.',
     cta: { label: 'Le suivi mensuel', href: '/offres/#suivi' },
     fichier: '06-suivi.jpg',
-    alt: 'Illustration : Claire et son équipe font le point mensuel avec leur accompagnateur autour d\'une table',
+    alt: 'Illustration : Julien fait le point mensuel autour d\'un café avec son accompagnateur, à une petite table près de la fenêtre',
   },
   {
     heure: '17 h 00',
-    titre: 'Et ce soir, Claire rentre tôt.',
+    titre: 'Et ce soir, Julien rentre tôt.',
     texte: 'Parlons de votre cas, avec vos vrais dossiers.',
     cta: { label: 'Prendre rendez-vous', href: '/contact/' },
     fichier: '07-depart.jpg',
-    alt: 'Illustration : Claire quitte son bureau en fin d\'après-midi, sac à l\'épaule, sourire aux lèvres',
+    alt: 'Illustration : Julien referme la porte de son bureau à 17 h, manteau sur le dos et sacoche à l\'épaule, détendu',
   },
 ];
 
@@ -188,13 +188,13 @@ const faqLd = {
 
   <main class="flex-1">
     <!-- ============================================================ -->
-    <!-- 0 · LES 6 SCÈNES — la journée de Claire (personnage fictif) -->
+    <!-- 0 · LES 6 SCÈNES — la journée de Julien (personnage fictif) -->
     <!-- ============================================================ -->
-    <section aria-label="Une journée type de Claire, dirigeante de PME">
+    <section aria-label="Une journée type de Julien, dirigeant de PME">
     {scenes.map((scene) => (
       <Scene {...scene}>
         {scene.index === 1 && (
-          <p class="mt-10 text-sm text-ink-soft">Claire est un personnage fictif, imaginé pour illustrer une journée type.</p>
+          <p class="mt-10 text-sm text-ink-soft">Julien est un personnage fictif, imaginé pour illustrer une journée type.</p>
         )}
       </Scene>
     ))}
