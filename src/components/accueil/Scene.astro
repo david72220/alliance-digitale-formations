@@ -7,6 +7,8 @@ interface Props {
   titre: string;
   texte: string;
   cta: { label: string; href: string };
+  ctaSecondaire?: { label: string; href: string };
+  note?: string;
   image?: ImageMetadata;
   alt: string;
   index: number;
@@ -15,7 +17,7 @@ interface Props {
   fichier?: string;
 }
 
-const { heure, titre, texte, cta, image, alt, index, as: Titre = 'h2', kicker, fichier } = Astro.props;
+const { heure, titre, texte, cta, ctaSecondaire, note, image, alt, index, as: Titre = 'h2', kicker, fichier } = Astro.props;
 const premiere = index === 1;
 const fond = index % 2 === 1 ? 'bg-cream' : 'bg-sand';
 ---
@@ -30,7 +32,13 @@ const fond = index % 2 === 1 ? 'bg-cream' : 'bg-sand';
           <span class="block">{titre}</span>
         </Titre>
         <p class="text-lg sm:text-xl text-ink-soft max-w-xl leading-relaxed mb-8">{texte}</p>
-        <a href={cta.href} class="btn-primary text-base px-8 py-4">{cta.label}</a>
+        <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
+          <div>
+            <a href={cta.href} class="btn-primary text-base px-8 py-4">{cta.label}</a>
+            {note && <p class="mt-2 text-sm text-ink-soft">{note}</p>}
+          </div>
+          {ctaSecondaire && <a href={ctaSecondaire.href} class="sm:mt-4 text-base font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">{ctaSecondaire.label}</a>}
+        </div>
       </div>
 
       <div data-scene-image>

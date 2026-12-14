@@ -21,9 +21,11 @@ const scenesData = [
     heure: '19 h 00',
     as: 'h1' as const,
     kicker: "L'IA au service des PME de la Sarthe",
-    titre: 'Encore au bureau à 19 h ?',
+    titre: 'Encore au bureau à 19\u00a0h\u00a0?',
     texte: "Devis, factures, relances, mails : la paperasse mange vos soirées. Et si l'IA reprenait ce qui peut l'être, sur vos propres documents ?",
-    cta: { label: 'Voir le parcours', href: '#parcours' },
+    cta: { label: 'Réserver mon diagnostic offert de 30 min', href: '/contact/' },
+    ctaSecondaire: { label: 'Voir le parcours', href: '#parcours' },
+    note: 'Sans engagement.',
     fichier: '02-hero.jpg',
     alt: 'Illustration : Claire, dirigeante de PME, encore à son bureau à 19 h devant des piles de devis',
   },
@@ -31,7 +33,8 @@ const scenesData = [
     heure: '08 h 30',
     titre: 'Vos documents, enfin au propre.',
     texte: 'On commence par un diagnostic sur un cas réel de votre entreprise : ce qui traîne, ce qui se répète, ce qui peut être rangé et retrouvé.',
-    cta: { label: 'Démarrer C1 — l\'audit express', href: '/accompagnement/' },
+    cta: { label: 'Réserver mon diagnostic offert', href: '/contact/' },
+    ctaSecondaire: { label: "Voir l'audit express (C1)", href: '/accompagnement/' },
     fichier: '03-tri.jpg',
     alt: 'Illustration : Claire trie ses dossiers et ses documents avec un conseiller, le matin au bureau',
   },
@@ -74,14 +77,6 @@ const scenes = scenesData.map((s, i) => ({
   index: i + 1,
   image: imagesScenes[`../assets/accueil/${s.fichier}`]?.default,
 }));
-
-// Sites démo TPE
-const tpeDemos = [
-  { url: 'https://demo-plombier-ten.vercel.app/', label: 'Plombier', emoji: '🔧', desc: 'Prise de RDV, devis express, suivi chantier' },
-  { url: 'https://demo-paysagiste-one.vercel.app/', label: 'Paysagiste', emoji: '🌿', desc: 'Galerie réalisations, devis en ligne, planning' },
-  { url: 'https://demo-couvreur.vercel.app/', label: 'Couvreur', emoji: '🏠', desc: 'Portfolio toitures, urgence fuite, devis' },
-  { url: 'https://demo-electricien-alpha.vercel.app/', label: 'Électricien', emoji: '⚡', desc: 'Certifications, interventions, devis en ligne' },
-];
 
 // Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
 const parcoursSteps = [
@@ -141,14 +136,6 @@ const faqLd = {
     },
     {
       "@type": "Question",
-      "name": "Je n'y connais rien en IA, c'est un problème ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non, c'est même préférable. Nos formations partent de zéro et sont conçues pour des professionnels non-techniques. Chaque session est appliquée à votre métier : vous repartez avec des outils et méthodes immédiatement utilisables."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Ça concerne quelles entreprises ?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -169,6 +156,22 @@ const faqLd = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si le résultat ne me convient pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où sont traités mes documents ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources. Information générale, pas un conseil juridique."
       }
     }
   ]
@@ -269,183 +272,29 @@ const faqLd = {
               <li><strong class="text-ink">Vous validez la valeur</strong> de l'IA sur un cas réel avant de décider de la suite.</li>
               <li><strong class="text-ink">Chaque phase se facture seule</strong> — aucun forfait imposé.</li>
             </ul>
-            <a href="/accompagnement/" class="btn-primary mt-5 text-sm px-5 py-2.5">Démarrer C1 — l'audit express</a>
+            <a href="/contact/" class="btn-primary mt-5 text-sm px-5 py-2.5">Réserver mon diagnostic offert</a>
           </div>
         </div>
 
         <!-- Chips outils gratuits -->
         <div class="mt-8 flex flex-wrap gap-3" data-reveal>
           <a href="/securite-ia/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
-            🛡️ <strong class="text-ink font-semibold">Sécurité des documents</strong> — testez (gratuit)
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg> <strong class="text-ink font-semibold">Sécurité des documents</strong> — testez (gratuit)
           </a>
           <a href="/challenge/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
-            ⏱️ Challenge IA <strong class="text-ink font-semibold">5 jours</strong> (gratuit)
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Challenge IA <strong class="text-ink font-semibold">5 jours</strong> (gratuit)
           </a>
           <a href="/ressources/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
-            📚 <strong class="text-ink font-semibold">Micro-cours</strong> IA & cybersécurité
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> <strong class="text-ink font-semibold">Micro-cours</strong> IA & cybersécurité
           </a>
           <a href="/pilotai/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
-            🚀 Découvrez <strong class="text-ink font-semibold">PilotAI</strong>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg> Découvrez <strong class="text-ink font-semibold">PilotAI</strong>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- 2 · RÉALISATIONS COMPACTES — bande 3+3 -->
-    <!-- ============================================================ -->
-
-    <!-- ============================================================ -->
-    <!-- 2 · PROFILS — PME renvoie au parcours · TPE conservé -->
-    <!-- ============================================================ -->
-    <section data-cv class="bg-sand py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <!-- Titre du groupe -->
-        <div class="text-center mb-6">
-          <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Accompagnement</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Choisissez votre profil</h2>
-        </div>
-
-        <!-- Barre d'onglets -->
-        <div class="tab-buttons" id="tabs-accompagnement">
-          <button class="tab-btn active" data-group="accompagnement" data-tab="pme" onclick="switchTabGroup('accompagnement', 'pme')">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21h6"/></svg>
-            Accompagnement PME
-          </button>
-          <button class="tab-btn" data-group="accompagnement" data-tab="tpe" onclick="switchTabGroup('accompagnement', 'tpe')">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.95-8.95a1.5 1.5 0 012.1 0L21.75 12M3 12v7.5A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 19.5V12"/></svg>
-            Accompagnement TPE
-          </button>
-        </div>
-
-        <!-- Contenu PME : renvoi au parcours C1→C4 (fin du doublon) -->
-        <div class="tab-content active" data-group="accompagnement" id="tab-accompagnement-pme">
-          <div class="tab-panel tab-panel--pme">
-            <div class="grid lg:grid-cols-2 gap-10 items-start">
-              <div>
-                <div class="flex items-center gap-2 mb-4">
-                  <svg class="w-7 h-7 text-ink-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21h6"/></svg>
-                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-                    Accompagnement PME
-                  </h3>
-                </div>
-
-                <p class="text-ink-soft text-base mb-6 leading-relaxed">
-                  Vous dirigez une PME avec salariés en Sarthe ? Toute la démarche est décrite en haut de cette page :
-                  quatre phases balisées — diagnostic, montée en compétence, déploiement, pérennisation — et vous décidez
-                  de la suite après chaque livrable.
-                </p>
-
-                <div class="flex flex-wrap gap-3">
-                  <a href="#parcours" class="btn-primary inline-flex items-center gap-2">
-                    Voir le parcours en haut de page
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-                  </a>
-                  <a href="/accompagnement/" class="btn-secondary inline-flex items-center gap-2">
-                    Détail de l'offre d'accompagnement
-                  </a>
-                </div>
-              </div>
-
-              <div class="space-y-3">
-                {parcoursSteps.map((step) => (
-                  <div class="flex items-start gap-3 p-3.5 rounded-lg border border-sky-200 bg-sky-50">
-                    <span class="font-display text-xs font-bold text-ink-blue tracking-widest mt-1 shrink-0">{step.num}</span>
-                    <div>
-                      <h4 class="font-semibold text-ink text-sm">{step.titre}</h4>
-                      <p class="text-xs text-ink-soft mt-0.5">Livrable : {step.livrable}</p>
-                    </div>
-                  </div>
-                ))}
-                <p class="text-xs text-ink-soft">
-                  Déjà convaincu ? <a href="/accompagnement/" class="text-ink-blue hover:text-ink transition-colors">Voir l'offre d'accompagnement</a>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Contenu TPE -->
-        <div class="tab-content" data-group="accompagnement" id="tab-accompagnement-tpe">
-          <div class="tab-panel tab-panel--tpe">
-            <div class="grid lg:grid-cols-2 gap-10 items-start">
-              <div>
-                <div class="flex items-center gap-2 mb-4">
-                  <svg class="w-7 h-7 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.95-8.95a1.5 1.5 0 012.1 0L21.75 12M3 12v7.5A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 19.5V12"/></svg>
-                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-                    Accompagnement TPE
-                  </h3>
-                </div>
-
-                <p class="text-ink-soft text-base mb-6 leading-relaxed">
-                  Vous êtes auto-entrepreneur, artisan, ou dirigez une petite entreprise de moins de 10 salariés ?
-                  Notre offre TPE est conçue pour vous : un <strong class="text-ink">site vitrine professionnel</strong> optimisé pour votre métier,
-                  couplé à une <strong class="text-ink">stratégie d'automatisation adaptée</strong> à vos moyens.
-                </p>
-
-                <p class="text-ink-soft text-sm mb-6 leading-relaxed">
-                  Fini les sites génériques qui ne convertissent pas. Nous créons pour vous un site qui reflète votre savoir-faire,
-                  qui apparaît quand vos clients vous cherchent, et qui intègre les bons outils pour vous faire gagner du temps au quotidien.
-                </p>
-
-                <ul class="space-y-3 mb-8">
-                  <li class="flex items-start gap-3 text-ink-soft">
-                    <svg class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    <span><strong class="text-ink">Site professionnel sur-mesure</strong> adapté à votre métier et votre territoire</span>
-                  </li>
-                  <li class="flex items-start gap-3 text-ink-soft">
-                    <svg class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    <span><strong class="text-ink">SEO local</strong> pour apparaître quand on vous cherche</span>
-                  </li>
-                  <li class="flex items-start gap-3 text-ink-soft">
-                    <svg class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    <span><strong class="text-ink">Prise de rendez-vous</strong> et devis en ligne intégrés</span>
-                  </li>
-                  <li class="flex items-start gap-3 text-ink-soft">
-                    <svg class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    <span><strong class="text-ink">Automatisations</strong> : relances, factures, suivi client</span>
-                  </li>
-                </ul>
-
-                <a href="/contact/" class="btn-primary inline-flex items-center gap-2" style="background: #047857;">
-                  Demander un devis pour ma TPE
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-              </div>
-
-              <!-- Démos TPE -->
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-emerald-800 mb-4">Exemples de sites TPE</p>
-                <div class="grid grid-cols-2 gap-3">
-                  {tpeDemos.map((demo) => (
-                    <a
-                      href={demo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="group flex flex-col items-center gap-2 p-4 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:border-emerald-300 transition text-center"
-                    >
-                      <span class="text-3xl">{demo.emoji}</span>
-                      <span class="text-sm font-semibold text-ink group-hover:text-emerald-900 transition-colors">{demo.label}</span>
-                      <span class="text-xs text-ink-soft">{demo.desc}</span>
-                      <span class="text-[10px] text-emerald-800 flex items-center gap-1">
-                        Voir la démo
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-
-                <div class="mt-4 p-4 rounded-lg border border-emerald-200 bg-emerald-50">
-                  <p class="text-xs text-ink-soft leading-relaxed">
-                    💡 Chaque site est adapté au métier et aux besoins du client. Ces exemples illustrent le type de résultats que nous obtenons pour les TPE et auto-entrepreneurs.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <p class="bg-cream px-4 pb-2 text-center text-sm text-ink-soft">Artisan ou TPE sans salarié ? <a href="/sites-web-artisans/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir nos sites web pour artisans</a></p>
 
     <!-- ============================================================ -->
     <!-- 3 · NOS OFFRES (remplace Nos services) -->
@@ -742,14 +591,6 @@ const faqLd = {
 
           <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
             <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Je n'y connais rien en IA, c'est un problème ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Non, c'est même préférable. Nos formations partent de zéro et sont conçues pour des professionnels non-techniques. Chaque session est appliquée à votre métier : vous repartez avec des outils et méthodes immédiatement utilisables.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
               Ça concerne quelles entreprises ?
               <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
@@ -771,6 +612,23 @@ const faqLd = {
               <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <p class="mt-4 text-ink-soft leading-relaxed">Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Et si le résultat ne me convient pas ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Où sont traités mes documents ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources.</p>
+            <p class="mt-2 text-sm text-ink-soft">Information générale, pas un conseil juridique.</p>
           </details>
         </div>
 
