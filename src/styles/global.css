@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #FAF7F2;
+  --color-sand: #F2ECE3;
+  --color-sand-deep: #EBE2D4;
+  --color-line: #E6DED2;
+  --color-ink: #1B2330;
+  --color-ink-soft: #4A5260;
+  --color-ink-blue: #1a6fa3;
+  --color-ad-red: #9E2114;
+}
+
 :root {
   --color-alliance-dark: #070d18;
   --color-alliance-dark-2: #0B1120;
@@ -500,4 +511,98 @@ body {
   font-weight: 700;
   margin-bottom: 0.75rem;
   color: #ffffff;
+}
+
+/* ============================================================
+   THÈME CLAIR — page d'accueil uniquement (Layout theme="clair")
+   ============================================================ */
+[data-theme="clair"] {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+[data-theme="clair"] .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+[data-theme="clair"] .font-display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; }
+
+[data-theme="clair"] .btn-primary {
+  background: var(--color-ad-red);
+  color: #ffffff;
+}
+[data-theme="clair"] .btn-primary:hover {
+  background: #861b10;
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 8px 20px -10px rgba(158, 33, 20, 0.5);
+}
+
+[data-theme="clair"] .btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+}
+[data-theme="clair"] .btn-secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+[data-theme="clair"] .gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-ink-blue);
+}
+
+[data-theme="clair"] .relief-panel {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(27, 35, 48, 0.06), 0 12px 28px -16px rgba(27, 35, 48, 0.18);
+}
+[data-theme="clair"] .relief-1:hover,
+[data-theme="clair"] .relief-2:hover {
+  transform: none;
+  box-shadow: 0 1px 2px rgba(27, 35, 48, 0.06), 0 12px 28px -16px rgba(27, 35, 48, 0.18);
+}
+[data-theme="clair"] .fiber-pulse::after { display: none; }
+
+/* Header */
+[data-theme="clair"] header :is(a, button):not(.btn-primary):not([href="/"]) {
+  color: var(--color-ink-soft);
+}
+[data-theme="clair"] header :is(a, button):not(.btn-primary):not([href="/"]):hover {
+  color: var(--color-ink);
+  background: var(--color-sand);
+}
+
+/* Footer */
+[data-theme="clair"] footer {
+  background: var(--color-sand);
+  border-top-color: var(--color-line);
+}
+[data-theme="clair"] footer > .absolute { display: none; }
+[data-theme="clair"] footer [class*="text-white"] { color: var(--color-ink-soft); }
+[data-theme="clair"] footer h2[class*="text-white"] { color: var(--color-ink); }
+[data-theme="clair"] footer a:hover { color: var(--color-ink-blue); }
+[data-theme="clair"] footer [class*="border-white"] { border-color: var(--color-line); }
+[data-theme="clair"] footer a:has(> img) { border: 1px solid var(--color-line); }
+
+/* Onglets de l'accueil */
+[data-theme="clair"] .tab-buttons { scrollbar-color: var(--color-line) transparent; }
+[data-theme="clair"] .tab-btn {
+  background: var(--color-sand-deep);
+  color: var(--color-ink-soft);
+}
+[data-theme="clair"] .tab-btn:hover {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+body[data-theme="clair"] .tab-btn[data-group][data-tab].active {
+  background: #ffffff;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+[data-theme="clair"] .tab-panel--pme,
+[data-theme="clair"] .tab-panel--tpe,
+[data-theme="clair"] .tab-panel--outils {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
 }

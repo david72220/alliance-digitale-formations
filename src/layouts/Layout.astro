@@ -8,9 +8,10 @@ export interface Props {
   image?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  theme?: 'sombre' | 'clair';
 }
 
-const { title: rawTitle, description: rawDesc = "Accompagnement et formations IA pour PME avec salariés en Sarthe.", image = "/og-image.png", noindex = false, jsonLd } = Astro.props;
+const { title: rawTitle, description: rawDesc = "Accompagnement et formations IA pour PME avec salariés en Sarthe.", image = "/og-image.png", noindex = false, jsonLd, theme = 'sombre' } = Astro.props;
 
 // SEO length caps (Google SERP): ~60 chars title, ~155 chars description.
 function truncate(s: string, max: number): string {
@@ -122,7 +123,7 @@ const plausibleDomain = import.meta.env.PLAUSIBLE_DOMAIN;
   <script type="application/ld+json" set:html={JSON.stringify(graphLd)} />
   <slot name="head" />
 </head>
-<body class="min-h-screen flex flex-col bg-alliance-dark text-white">
+<body class={theme === 'clair' ? 'min-h-screen flex flex-col' : 'min-h-screen flex flex-col bg-alliance-dark text-white'} data-theme={theme === 'clair' ? 'clair' : undefined}>
   <slot />
 
   <script>
