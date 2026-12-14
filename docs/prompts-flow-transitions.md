@@ -1,47 +1,76 @@
 # Prompts Flow (Veo) — transitions entre les scènes de l'accueil
 
-Outil : Google Flow, mode **Frames to Video** (image de début + image de fin). Format **16:9**, durée **8 s**, sans son (le site les lit muettes).
+Version 3 (14/12/2026) : le personnage est **un homme d'environ 40 ans**. Il y a deux séries de transitions, PME et TPE. Les images de départ sont décrites dans `docs/prompts-gemini-dirigeant.md`.
 
-Version 2 (14/12/2026) : décor = bureau vitré de la dirigeante sur l'open space de sa PME.
+Outil : Google Flow, mode **Frames to Video** (une image de début et une image de fin). Format **16:9**, durée **8 s**, sans son : le site lit les vidéos en muet.
 
-## Images à donner
-
-| Scène | Fichier |
-|---|---|
-| 02 — 19 h, dernière au bureau | `~/Downloads/alliance-dirigeante/v2/` image 02 |
-| 03 — tri, le matin | `v2/` image 03 |
-| 04 — assistant | `v2/` image 04 |
-| 05 — le client rappelle | `v2/` image 05 |
-| 06 — café | `v2/` image 06 |
-| 07 — départ (rue, inchangée) | `~/Downloads/alliance-dirigeante/Gemini_Generated_Image_ef9zvhef9zvhef9z.jpeg` |
+Chaque prompt est **complet** : il suffit de le coller tel quel, en anglais, car Veo suit mieux l'anglais. Il décrit l'homme, le lieu et le style, sans bloc à ajouter.
 
 ## Mode d'emploi
 
-1. Générer d'abord les scènes 02 à 06 de la version 2 (`docs/prompts-gemini-dirigeante.md`).
-2. Pour chaque transition : image de début, image de fin, coller le prompt (en anglais : Veo le suit mieux).
-3. Refaire si : visage ou tenue qui change, décor qui se déforme (vitre, fenêtre, bureau), collègue au visage net et déformé, coupure de plan, texte ou logo qui apparaît, mouvement saccadé.
-4. Télécharger en meilleure qualité (1080p si proposé), nommer `t1.mp4` … `t5.mp4`, déposer dans `~/Downloads/alliance-dirigeante/transitions/`.
+1. Générer d'abord les scènes 02 à 07 de la version voulue (`pme/` ou `tpe/`).
+2. Pour chaque transition, donner l'image de début, l'image de fin, puis coller le prompt.
+3. Refaire la vidéo si :
+   - le visage, la barbe, les lunettes ou la tenue changent ;
+   - le décor se déforme ;
+   - un collègue apparaît net, le visage déformé ;
+   - le plan se coupe ;
+   - un texte ou un logo apparaît ;
+   - le mouvement est saccadé.
+4. Télécharger en meilleure qualité (1080p si Flow le propose) et nommer `t1.mp4` à `t5.mp4`. Déposer les fichiers dans `~/Downloads/alliance-dirigeant/transitions-pme/` ou `transitions-tpe/`.
 
-## Consigne commune (à la fin de chaque prompt)
+| Transition | Image de début | Image de fin |
+|---|---|---|
+| t1 | 02 | 03 |
+| t2 | 03 | 04 |
+| t3 | 04 | 05 |
+| t4 | 05 | 06 |
+| t5 | 06 | 07 |
 
-> One continuous shot, no cuts, no fades. Same woman throughout: same face, glasses, hair, navy sweater, white collar, beige trousers. Same room throughout: a manager's office with a full-height glass partition opening onto a small-company open space, a window onto pale stone facades, light wood desk. Colleagues behind the glass stay out of focus, seen from behind or far away. Realistic documentary footage, natural light, subtle film grain, calm and smooth camera motion. No text, no logos, no screens with readable content.
+---
 
-## t1.mp4 — scène 02 → 03 : la nuit devient matin
+# Version PME — bureau vitré sur l'open space
 
-> Time-lapse feeling: the night outside the window slowly turns into soft morning daylight, the desk lamp switches off, and the dark empty open space behind the glass lights up as blurred colleagues arrive at their desks. The woman lifts her head, stands up, rolls up her sleeves and starts sorting the paper piles into labeled archive boxes and binders; the mess visibly shrinks. Slow gentle dolly-in.
+## t1 — 02 → 03 : la nuit devient matin
 
-## t2.mp4 — scène 03 → 04 : elle s'installe à l'ordinateur
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman who runs a small service company; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his glass-walled manager's office in a company of about fifteen people; on the left, a full-height glass partition with a glass door opening onto an open-plan office (white desk clusters, monitors, green plants, black pendant lamps); on the right, a large small-paned window onto pale stone facades; a light wood desk facing the camera, black office chair, low shelf with binders and archive boxes, a small round wooden table with two chairs by the window. The action: time-lapse feeling. The night outside the window slowly turns into soft morning daylight, the desk lamp switches off, and the dark empty open space behind the glass lights up as blurred colleagues arrive at their desks. The man lifts his head, stands up, rolls up his sleeves and starts sorting the paper piles into labeled archive boxes and binders; the mess visibly shrinks. Camera: slow gentle dolly-in. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Colleagues behind the glass stay out of focus, seen from behind or far away. Same face and same clothes from start to end. No text, no logos, no screens with readable content.
 
-> The woman places the last binder on the low shelf, sits down at the now tidy desk, opens a laptop and starts typing; she reads the screen with a slight smile of surprise. Behind the glass, the team works, out of focus. Late-morning daylight. Slow lateral camera move following her.
+## t2 — 03 → 04 : il s'installe à l'ordinateur
 
-## t3.mp4 — scène 04 → 05 : le téléphone sonne
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman who runs a small service company; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his glass-walled manager's office in a company of about fifteen people; on the left, a full-height glass partition with a glass door opening onto an open-plan office (white desk clusters, monitors, green plants, black pendant lamps); on the right, a large small-paned window onto pale stone facades; a light wood desk facing the camera, black office chair, low shelf with binders and archive boxes, a small round wooden table with two chairs by the window. The action: he places the last binder on the low shelf, sits down at the now tidy desk, opens an ordinary laptop and types a short question; he reads the answer with a slight smile of surprise. Behind the glass, the team works, out of focus. Late-morning daylight. Camera: slow lateral move following him. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Colleagues behind the glass stay out of focus, seen from behind or far away. Same face and same clothes from start to end. The laptop screen is seen from behind or at an angle, content never visible. No text, no logos.
 
-> The woman's phone rings on the desk; she picks it up, stands and walks to the window while talking, taking a printed signed quote in her hand, smiling broadly. Behind the glass, a blurred colleague gives her a thumbs-up. Afternoon sun patches on the wall. Smooth camera pan following her to the window.
+## t3 — 04 → 05 : le téléphone sonne
 
-## t4.mp4 — scène 05 → 06 : le point café
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman who runs a small service company; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his glass-walled manager's office in a company of about fifteen people; on the left, a full-height glass partition with a glass door opening onto an open-plan office (white desk clusters, monitors, green plants, black pendant lamps); on the right, a large small-paned window onto pale stone facades; a tidy light wood desk, black office chair, low shelf with binders, a small round wooden table with two chairs by the window. The action: his phone rings on the desk; he picks it up, stands and walks to the window while talking, takes a printed signed quote in his hand and smiles broadly. Behind the glass, a blurred colleague gives him a thumbs-up. Afternoon sun patches on the wall. Camera: smooth pan following him to the window. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Colleagues behind the glass stay out of focus, seen from behind or far away. Same face and same clothes from start to end. No readable text on the paper, no logos.
 
-> The woman ends the call, puts the phone in her pocket and walks to the small round wooden table by the window, where a man in his fifties, seen from behind, is sitting with two cups of coffee; she sits down, opens a notebook and they start talking in a relaxed way. Soft afternoon light, open space blurred behind the glass. Slow camera arc around the table.
+## t4 — 05 → 06 : le point café
 
-## t5.mp4 — scène 06 → 07 : elle rentre
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman who runs a small service company; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his glass-walled manager's office in a company of about fifteen people; a full-height glass partition opening onto an open-plan office (white desk clusters, monitors, green plants, black pendant lamps); a large small-paned window onto pale stone facades; a tidy light wood desk; a small round wooden table with two chairs by the window. The action: he ends the call, puts the phone in his pocket and walks to the small round table by the window, where a grey-haired man in his fifties wearing a grey wool jacket, seen only from behind, is sitting with two cups of coffee; he sits down facing the camera, opens a notebook, and they start talking in a relaxed way; he laughs at a remark. Soft afternoon light, open space blurred behind the glass. Camera: slow arc around the table. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. The older man's face is never visible. Colleagues behind the glass stay out of focus. Same face and same clothes from start to end. No text, no logos.
 
-> The man stands up and leaves through the glass door; the woman closes her notebook, takes her coat and bag, walks through the open space waving goodbye to blurred colleagues, and steps out of the building into a quiet street with pale stone facades in warm golden late-afternoon light, locking the glass door with a smile. Camera follows her in one continuous move from the office to the street.
+## t5 — 06 → 07 : il rentre
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman who runs a small service company; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: first his glass-walled manager's office opening onto an open-plan office (white desk clusters, green plants, black pendant lamps), with a small round wooden table by a small-paned window; then a quiet street in Le Mans with pale stone facades, cobblestones and a few parked bicycles. The action: the grey-haired older man, seen from behind, stands up and leaves through the glass door; the man closes his notebook, picks up a charcoal-grey wool coat and a brown leather shoulder bag, walks through the open space waving goodbye to blurred colleagues, steps out of the building into the street in warm golden late-afternoon light and closes the glass entrance door behind him with a relaxed smile. Camera: follows him in one continuous move from the office to the street. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. The older man's face is never visible; colleagues stay out of focus. Same face and same clothes from start to end. No text, no signs, no logos, no readable license plates.
+
+---
+
+# Version TPE — l'indépendant dans son petit bureau
+
+## t1 — 02 → 03 : la nuit devient matin
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman, self-employed, who runs a small service business on his own; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his small one-room office on the ground floor of a townhouse in Le Mans; on the left, an exposed stone wall with a wooden shelf full of binders and archive boxes; on the right, a small-paned window onto a cobbled courtyard with a tree; an oak desk facing the camera, a worn brown leather chair, a black metal desk lamp and a potted plant. Nobody else in the room. The action: time-lapse feeling. The night outside the window slowly turns into soft morning sunlight and the desk lamp switches off. The man lifts his head, stands up, rolls up his sleeves and starts sorting the paper piles into labeled archive boxes and binders that he puts on the shelf; the mess visibly shrinks. Camera: slow gentle dolly-in. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Same face and same clothes from start to end. No text, no logos, no screens with readable content.
+
+## t2 — 03 → 04 : il s'installe à l'ordinateur
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman, self-employed, who runs a small service business on his own; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his small one-room office on the ground floor of a townhouse in Le Mans; on the left, an exposed stone wall with a wooden shelf of neatly arranged binders; on the right, a small-paned window onto a cobbled courtyard with a tree; an oak desk facing the camera, a worn brown leather chair, a black metal desk lamp and a potted plant. Nobody else in the room. The action: he places the last binder on the shelf, sits down at the now tidy desk with a steaming cup of coffee, opens an ordinary laptop and types a short question; he reads the answer with a slight smile of surprise. Late-morning daylight. Camera: slow lateral move following him. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Same face and same clothes from start to end. The laptop screen is seen from behind or at an angle, content never visible. No text, no logos.
+
+## t3 — 04 → 05 : le téléphone sonne
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman, self-employed, who runs a small service business on his own; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his small one-room office on the ground floor of a townhouse in Le Mans; an exposed stone wall with a wooden shelf of binders; a small-paned window onto a cobbled courtyard with a tree; a tidy oak desk, a worn brown leather chair, a black metal desk lamp and a potted plant. Nobody else in the room. The action: his phone rings on the desk; he picks it up, stands and walks to the window while talking, takes a printed signed quote in his hand, smiles broadly and makes a small discreet victory fist with his free hand. Afternoon sun patches on the stone wall. Camera: smooth pan following him to the window. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. Same face and same clothes from start to end. No readable text on the paper, no logos.
+
+## t4 — 05 → 06 : le point café
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman, self-employed, who runs a small service business on his own; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: his small one-room office on the ground floor of a townhouse in Le Mans; an exposed stone wall with a wooden shelf of binders; a small-paned window onto a cobbled courtyard with a tree; a tidy oak desk, a black metal desk lamp and a potted plant. The action: he ends the call and puts the phone in his pocket; there is a knock and a grey-haired man in his fifties wearing a grey wool jacket, seen only from behind, comes in with two cups of coffee and sits on a wooden chair at the corner of the desk by the window; the man sits down facing the camera, opens a notebook, and they start talking in a relaxed way; he laughs at a remark. Soft afternoon light. Camera: slow arc around the corner of the desk. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. The older man's face is never visible. Same face and same clothes from start to end. No text, no logos.
+
+## t5 — 06 → 07 : il rentre
+
+> One continuous 8-second shot, no cuts, no fades. The man: a 42-year-old Frenchman, self-employed, who runs a small service business on his own; short dark brown hair side-parted and greying at the temples, neatly trimmed short salt-and-pepper stubble, thin black rectangular glasses, brown eyes; navy crew-neck wool sweater with a white shirt collar showing, beige chinos, white leather sneakers, brown leather strap watch on his left wrist. The place: first his small one-room office on the ground floor of a townhouse in Le Mans (exposed stone wall, wooden shelf of binders, small-paned window onto a cobbled courtyard, oak desk); then a quiet street in Le Mans with pale stone facades, cobblestones and a few parked bicycles. The action: the grey-haired older man, seen from behind, shakes his hand and leaves; the man closes his notebook, switches off the desk lamp, picks up a charcoal-grey wool coat and a brown leather shoulder bag, steps out through the painted wooden front door of the townhouse into the street in warm golden late-afternoon light and locks the door with a relaxed smile. Camera: follows him in one continuous move from the office to the street. Style: realistic documentary footage, natural light, subtle film grain, warm soft colors, smooth motion. The older man's face is never visible. Same face and same clothes from start to end. No text, no signs, no logos, no readable license plates.
