@@ -9,6 +9,8 @@ import Immersion from '../../components/accueil/Immersion.astro';
 import imageSoir from '../../assets/pme/PME-1-soir.jpg';
 import imageMatin from '../../assets/pme/PME-2-matin.jpg';
 import imageMatinVide from '../../assets/pme/PME-2-vide.jpg';
+import imageAssis from '../../assets/pme/PME-3-assis.jpg';
+import imageAssisVide from '../../assets/pme/PME-3-vide.jpg';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
 const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
 
@@ -73,7 +75,8 @@ const scenes = scenesData.map(({ fichier, ...s }) => ({
   image: imagesScenes[`../../assets/pme/${fichier}`].default,
 }));
 
-// Scènes 1 et 2 en plein écran : repères posés sur l'image (x, y en % de l'image 16:9)
+// Scènes 1 à 3 en plein écran : repères posés sur l'image (x, y en % de l'image 16:9) ;
+// marche : x du torse de Julien au départ et à l'arrivée, en px du décor 1280×720
 const plans = [
   {
     ...scenes[0],
@@ -90,6 +93,8 @@ const plans = [
     ...scenes[1],
     image: imageMatin,
     vide: imageMatinVide,
+    avant: '/video-pme/pme-2-bureau.webp',
+    marche: { de: 1460, vers: 620 },
     alt: 'Illustration : le matin, Julien, debout à son bureau, relit une feuille avant de la ranger ; des boîtes d\'archives se remplissent devant lui',
     ton: 'outil' as const,
     reperes: [
@@ -98,11 +103,23 @@ const plans = [
       { x: 67, y: 76, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
     ],
   },
+  {
+    ...scenes[2],
+    image: imageAssis,
+    vide: imageAssisVide,
+    avant: '/video-pme/pme-3-bureau.webp',
+    marche: { de: 620, vers: 880 },
+    alt: 'Illustration : en milieu de matinée, Julien, assis à son bureau, lit sur sa tablette la réponse de son assistant IA et sourit',
+    ton: 'outil' as const,
+    reperes: [
+      { x: 64, y: 61, label: 'Réponse tirée de vos documents', cote: 'haut' as const, href: '/ia-privee/' },
+    ],
+  },
 ];
 
-// Scènes 3 à 6 : ancienne présentation, en attendant le même traitement
-const suite = scenes.slice(2);
-const videos = [3, 4, 5].map((n) => `/video-pme/t${n}.mp4`);
+// Scènes 4 à 6 : ancienne présentation, en attendant le même traitement
+const suite = scenes.slice(3);
+const videos = [4, 5].map((n) => `/video-pme/t${n}.mp4`);
 
 // Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
 const parcoursSteps = [
@@ -219,8 +236,8 @@ const faqLd = {
     <Immersion
       label="Une journée type de Julien, dirigeant de PME"
       plans={plans}
-      marcheur={{ src: '/video-pme/julien-marche.webp', avant: '/video-pme/pme-2-bureau.webp', images: 12, colonnes: 6, largeur: 376, hauteur: 552, torse: 243, echelle: 1.25, haut: 54, de: 1460, vers: 620, pas: 6.2 }}
-      horloge={['19:00', '08:30']}
+      marcheur={{ src: '/video-pme/julien-marche.webp', images: 12, colonnes: 6, largeur: 376, hauteur: 552, torse: 243, echelle: 1.25, haut: 54, pas: 6.2 }}
+      horloge={['19:00', '08:30', '10:15']}
       transition="scene-pme"
       mention="Julien est un personnage fictif, imaginé pour illustrer une journée type."
     />
