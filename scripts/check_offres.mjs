@@ -28,7 +28,7 @@ const FORBIDDEN = [
   [/ne quittent jamais/i, 'promesse absolue sur les données'],
 ];
 // L'outil /securite-ia/ décrit factuellement les offres ZDR des éditeurs : ces deux règles ne visent que les pages commerciales.
-const COMMERCIAL = [/^dist\/index\.html$/, /^dist\/offres\//, /^dist\/ia-privee\//, /^dist\/formations\//];
+const COMMERCIAL = [/^dist\/index\.html$/, /^dist\/pme\//, /^dist\/offres\//, /^dist\/ia-privee\//, /^dist\/formations\//];
 const FORBIDDEN_COMMERCIAL = [
   [/\b22\s?(?:%|&nbsp;%| %)/, 'chiffre 22 % non sourcé'],
   [/\bZDR\b|Zero Data Retention/i, 'promesse ZDR'],
@@ -85,14 +85,25 @@ if (existsSync(iaPrivee) && /KMC|Abidjan|CONSULT-?EQ/i.test(readFileSync(iaPrive
 const home = readFileSync(join(DIST, 'index.html'), 'utf8');
 const navTop = (home.match(/data-nav-top/g) || []).length;
 if (navTop === 0 || navTop > 6) fail(`menu de 1er niveau : ${navTop} entrées (attendu 1 à 6, attribut data-nav-top)`);
-const main = home.split(/<main[\s>]/)[1]?.split('</main>')[0] ?? home;
-const sections = (main.match(/<section[\s>]/g) || []).length;
+const nbSections = (html) => ((html.split(/<main[\s>]/)[1]?.split('</main>')[0] ?? html).match(/<section[\s>]/g) || []).length;
+const sections = nbSections(home);
 if (sections > 6) fail(`accueil : ${sections} sections (attendu ≤ 6)`);
-if (!/pas un (?:avis|conseil) juridique/i.test(home)) fail('accueil : mention « pas un conseil juridique » absente');
 if (!/href="\/offres\/"/.test(home)) fail('accueil : aucun lien vers /offres/');
+if (!/href="\/pme\/"/.test(home)) fail('accueil : aucun lien vers /pme/');
 if (!/Ne saisissez aucune donnée personnelle/.test(home)) fail('chatbot : avertissement « aucune donnée personnelle » absent');
-// Les compteurs 23 / 168 / 95 % étaient des chiffres KMC : aucun compteur sur l'accueil sans source Alliance.
-if (/data-count=|apprenants formés|sessions animées|de satisfaction/i.test(home)) fail('accueil : compteur chiffré non sourcé (chiffres KMC)');
+// L'accueil aiguille vers /pme/ : la version PME porte le parcours, la FAQ et les mentions.
+const pmeFichier = join(DIST, 'pme/index.html');
+const pme = existsSync(pmeFichier) ? readFileSync(pmeFichier, 'utf8') : '';
+if (!pme) fail('page manquante : pme/index.html');
+else {
+  if (nbSections(pme) > 6) fail(`pme : ${nbSections(pme)} sections (attendu ≤ 6)`);
+  if (!/pas un (?:avis|conseil) juridique/i.test(pme)) fail('pme : mention « pas un conseil juridique » absente');
+  if (!/href="\/offres\/"/.test(pme)) fail('pme : aucun lien vers /offres/');
+}
+// Les compteurs 23 / 168 / 95 % étaient des chiffres KMC : aucun compteur sans source Alliance.
+for (const [nom, html] of [['accueil', home], ['pme', pme]]) {
+  if (/data-count=|apprenants formés|sessions animées|de satisfaction/i.test(html)) fail(`${nom} : compteur chiffré non sourcé (chiffres KMC)`);
+}
 
 const baseline = JSON.parse(readFileSync('scripts/check_offres_pages.json', 'utf8'));
 for (const p of baseline) if (!existsSync(join(DIST, p))) fail(`page disparue : ${p}`);
