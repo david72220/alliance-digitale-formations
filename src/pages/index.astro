@@ -5,9 +5,9 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import imagePme from '../assets/pme/PME-1.jpg';
-import imageTpe from '../assets/accueil/TPE-1.jpg';
+import imageTpe from '../assets/tpe/TPE-1.jpg';
 
-// Deux portes : la PME avec une équipe, l'artisan ou l'indépendant (page TPE à venir : les solutions artisans en attendant)
+// Deux portes : la PME avec une équipe, l'artisan ou l'indépendant
 const choix = [
   {
     href: '/pme/',
@@ -20,9 +20,9 @@ const choix = [
     cta: 'Voir la version PME',
   },
   {
-    href: '/sites-web-artisans/',
+    href: '/tpe/',
     image: imageTpe,
-    alt: 'Illustration : un artisan seul à son bureau le soir, dans une pièce aux murs de pierre, devant ses classeurs',
+    alt: 'Illustration : un indépendant seul à son bureau le soir, dans une pièce aux murs de pierre, devant ses classeurs',
     etiquette: 'TPE · seul ou presque',
     titre: 'Je suis artisan ou indépendant',
     texte: 'Un site qui trouve des clients, un standard qui répond quand vous êtes sur le chantier, vos anciens clients relancés.',

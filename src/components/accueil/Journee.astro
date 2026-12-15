@@ -18,12 +18,12 @@ interface Etape {
 interface Props {
   label: string;
   etapes: Etape[];
-  // videos[i] = passage de l'étape i+1 à l'étape i+2, lu au scroll sur ordinateur
-  videos: string[];
+  // videos[i] = passage de l'étape i+1 à l'étape i+2, lu au scroll sur ordinateur ; sans vidéo, l'image change à mi-chemin
+  videos?: string[];
   mention?: string;
 }
 
-const { label, etapes, videos, mention } = Astro.props;
+const { label, etapes, videos = [], mention } = Astro.props;
 const sizes = '(min-width: 1024px) 50vw, 100vw';
 ---
 
@@ -130,9 +130,12 @@ const sizes = '(min-width: 1024px) 50vw, 100vw';
       v.addEventListener('loadeddata', () => rendu(), { once: true });
     };
 
-    const segments = videos.map((_, i) =>
-      ScrollTrigger.create({ trigger: etapes[i + 1], start: 'top 85%', end: 'top 15%' })
-    );
+    // Positions lues en direct : des positions mises en cache au chargement se périment quand la page bouge
+    const suivantes = etapes.slice(1);
+    const progression = (el: HTMLElement) => {
+      const vh = window.innerHeight;
+      return (vh * 0.85 - el.getBoundingClientRect().top) / (vh * 0.7);
+    };
 
     let visible = '';
     const montrer = (cle: string) => {
@@ -143,20 +146,18 @@ const sizes = '(min-width: 1024px) 50vw, 100vw';
     };
 
     function rendu() {
-      const y = window.scrollY;
       let cle = 'i0';
-      for (let i = 0; i < segments.length; i++) {
-        const s = segments[i];
-        if (y < s.start) {
+      for (let i = 0; i < suivantes.length; i++) {
+        const p = progression(suivantes[i]);
+        if (p < 0) {
           charger(i);
           break;
         }
-        if (y <= s.end) {
+        if (p <= 1) {
           charger(i);
           charger(i + 1);
           const v = videos[i];
-          const p = (y - s.start) / Math.max(1, s.end - s.start);
-          if (v.readyState >= 2 && v.duration) {
+          if (v && v.readyState >= 2 && v.duration) {
             const t = Math.min(v.duration - 0.05, p * v.duration);
             if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
             cle = `v${i}`;
@@ -170,15 +171,21 @@ const sizes = '(min-width: 1024px) 50vw, 100vw';
       montrer(cle);
     }
 
-    const suivi = ScrollTrigger.create({ trigger: ecran.closest('section'), start: 'top bottom', end: 'bottom top', onUpdate: rendu, onRefresh: rendu });
+    let attente = 0;
+    const auScroll = () => {
+      if (!attente) attente = requestAnimationFrame(() => { attente = 0; rendu(); });
+    };
+    window.addEventListener('scroll', auScroll, { passive: true });
+    window.addEventListener('resize', auScroll);
     const prechargement = () => charger(0);
     if (document.readyState === 'complete') setTimeout(prechargement, 1500);
     else window.addEventListener('load', () => setTimeout(prechargement, 1500), { once: true });
     rendu();
 
     return () => {
-      suivi.kill();
-      segments.forEach((s) => s.kill());
+      window.removeEventListener('scroll', auScroll);
+      window.removeEventListener('resize', auScroll);
+      cancelAnimationFrame(attente);
       images.forEach((el, i) => (el.style.opacity = i === 0 ? '' : '0'));
       videos.forEach((el) => (el.style.opacity = '0'));
     };

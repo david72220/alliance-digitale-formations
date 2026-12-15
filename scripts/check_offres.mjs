@@ -28,7 +28,7 @@ const FORBIDDEN = [
   [/ne quittent jamais/i, 'promesse absolue sur les données'],
 ];
 // L'outil /securite-ia/ décrit factuellement les offres ZDR des éditeurs : ces deux règles ne visent que les pages commerciales.
-const COMMERCIAL = [/^dist\/index\.html$/, /^dist\/pme\//, /^dist\/offres\//, /^dist\/ia-privee\//, /^dist\/formations\//];
+const COMMERCIAL = [/^dist\/index\.html$/, /^dist\/pme\//, /^dist\/tpe\//, /^dist\/offres\//, /^dist\/ia-privee\//, /^dist\/formations\//];
 const FORBIDDEN_COMMERCIAL = [
   [/\b22\s?(?:%|&nbsp;%| %)/, 'chiffre 22 % non sourcé'],
   [/\bZDR\b|Zero Data Retention/i, 'promesse ZDR'],
@@ -90,6 +90,11 @@ const sections = nbSections(home);
 if (sections > 6) fail(`accueil : ${sections} sections (attendu ≤ 6)`);
 if (!/href="\/offres\/"/.test(home)) fail('accueil : aucun lien vers /offres/');
 if (!/href="\/pme\/"/.test(home)) fail('accueil : aucun lien vers /pme/');
+if (!/href="\/tpe\/"/.test(home)) fail('accueil : aucun lien vers /tpe/');
+const tpeFichier = join(DIST, 'tpe/index.html');
+const tpe = existsSync(tpeFichier) ? readFileSync(tpeFichier, 'utf8') : '';
+if (!tpe) fail('page manquante : tpe/index.html');
+else if (nbSections(tpe) > 6) fail(`tpe : ${nbSections(tpe)} sections (attendu ≤ 6)`);
 if (!/Ne saisissez aucune donnée personnelle/.test(home)) fail('chatbot : avertissement « aucune donnée personnelle » absent');
 // L'accueil aiguille vers /pme/ : la version PME porte le parcours, la FAQ et les mentions.
 const pmeFichier = join(DIST, 'pme/index.html');
@@ -101,7 +106,7 @@ else {
   if (!/href="\/offres\/"/.test(pme)) fail('pme : aucun lien vers /offres/');
 }
 // Les compteurs 23 / 168 / 95 % étaient des chiffres KMC : aucun compteur sans source Alliance.
-for (const [nom, html] of [['accueil', home], ['pme', pme]]) {
+for (const [nom, html] of [['accueil', home], ['pme', pme], ['tpe', tpe]]) {
   if (/data-count=|apprenants formés|sessions animées|de satisfaction/i.test(html)) fail(`${nom} : compteur chiffré non sourcé (chiffres KMC)`);
 }
 
