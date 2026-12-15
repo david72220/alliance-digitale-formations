@@ -5,6 +5,8 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Journee from '../../components/accueil/Journee.astro';
+import Immersion from '../../components/accueil/Immersion.astro';
+import imageArrivee from '../../assets/pme/PME-2-arrivee.jpg';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
 const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
 
@@ -69,7 +71,33 @@ const scenes = scenesData.map(({ fichier, ...s }) => ({
   image: imagesScenes[`../../assets/pme/${fichier}`].default,
 }));
 
-const videos = [1, 2, 3, 4, 5].map((n) => `/video-pme/t${n}.mp4`);
+// Scènes 1 et 2 en plein écran : repères posés sur l'image (x, y en % de l'image 16:9)
+const plans = [
+  {
+    ...scenes[0],
+    ton: 'souci' as const,
+    reperes: [
+      { x: 50, y: 67, label: 'Devis sans relance', cote: 'haut' as const },
+      { x: 62, y: 70, label: 'Mails en attente', cote: 'haut' as const },
+      { x: 78, y: 76, label: 'Factures à classer', cote: 'droite' as const },
+    ],
+  },
+  {
+    ...scenes[1],
+    image: imageArrivee,
+    alt: 'Illustration : le matin, Julien, assis à son bureau, pose la main sur une boîte d\'archives remplie ; la pile a diminué, il sourit',
+    ton: 'outil' as const,
+    reperes: [
+      { x: 48, y: 80, label: 'Relances de devis préparées', cote: 'droite' as const, href: '/offres/#relances' },
+      { x: 59, y: 38, label: 'Réponses retrouvées par votre IA privée', cote: 'haut' as const, href: '/ia-privee/' },
+      { x: 70, y: 80, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
+    ],
+  },
+];
+
+// Scènes 3 à 6 : ancienne présentation, en attendant le même traitement
+const suite = scenes.slice(2);
+const videos = [3, 4, 5].map((n) => `/video-pme/t${n}.mp4`);
 
 // Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
 const parcoursSteps = [
@@ -183,11 +211,18 @@ const faqLd = {
     <!-- ============================================================ -->
     <!-- 0 · LA JOURNÉE DE JULIEN (personnage fictif), vidéos au scroll sur ordinateur -->
     <!-- ============================================================ -->
-    <Journee
+    <Immersion
       label="Une journée type de Julien, dirigeant de PME"
-      etapes={scenes}
-      videos={videos}
+      plans={plans}
+      video="/video-pme/t1.mp4"
+      horloge={['19:00', '08:30']}
+      transition="scene-pme"
       mention="Julien est un personnage fictif, imaginé pour illustrer une journée type."
+    />
+    <Journee
+      label="La suite de la journée de Julien"
+      etapes={suite}
+      videos={videos}
     />
 
     <!-- ============================================================ -->
@@ -489,6 +524,9 @@ const faqLd = {
       content-visibility: auto;
       contain-intrinsic-size: auto 700px;
     }
+  </style>
+  <style is:global>
+    @view-transition { navigation: auto; }
   </style>
   <script is:inline>
     // Vidéo « click-to-load » : rien ne se charge avant le clic

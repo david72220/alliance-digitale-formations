@@ -606,3 +606,15 @@ body[data-theme="clair"] .tab-btn[data-group][data-tab].active {
   background: #ffffff;
   border: 1px solid var(--color-line);
 }
+
+/* Transition accueil → PME : la photo de la carte s'agrandit jusqu'à devenir la scène plein écran (pages qui activent @view-transition) */
+header.fixed { view-transition-name: entete; }
+::view-transition-group(scene-pme) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-old(scene-pme), ::view-transition-new(scene-pme) { height: 100%; object-fit: cover; }
+::view-transition-old(root) { animation: 0.35s ease-out both vt-sortie; }
+::view-transition-new(root) { animation: 0.5s ease-out 0.55s both vt-entree; }
+@keyframes vt-sortie { to { opacity: 0; } }
+@keyframes vt-entree { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

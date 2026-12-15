@@ -1,11 +1,14 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Image, Picture, getImage } from 'astro:assets';
 import photoDavid from '../assets/david-ollivier.jpg';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import imagePme from '../assets/pme/PME-1.jpg';
 import imageTpe from '../assets/tpe/TPE-1.jpg';
+
+// Même jeu d'images que la scène 1 de /pme/ : préchargé au survol de la carte, pour que la transition arrive sur une photo déjà là
+const scenePme = await getImage({ src: imagePme, widths: [480, 768, 1024, 1280, 1920], format: 'avif', quality: 75 });
 
 // Deux portes : la PME avec une équipe, l'artisan ou l'indépendant
 const choix = [
@@ -72,8 +75,8 @@ const gratuits = [
 
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
           {choix.map((c, i) => (
-            <a href={c.href} class="group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
-              <div class="overflow-hidden">
+            <a href={c.href} data-precharge={c.href === '/pme/' ? scenePme.srcSet.attribute : undefined} class="group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
+              <div class="overflow-hidden" style={c.href === '/pme/' ? 'view-transition-name:scene-pme' : undefined}>
                 <Picture
                   src={c.image}
                   alt={c.alt}
@@ -141,8 +144,8 @@ const gratuits = [
           />
           <div class="max-w-3xl">
             <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Ma méthode : ingénieur déployé chez vous (FDE)</p>
-            <h2 id="titre-fde" class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Je ne vends pas un logiciel. Je construis avec vous, sur vos vrais dossiers.</h2>
-            <p class="text-lg text-ink-soft leading-relaxed">Un FDE (<span lang="en">Forward Deployed Engineer</span>) part du terrain : vos documents, vos habitudes, vos outils. Je conçois et j'exploite moi-même les automatisations que je recommande. — David Ollivier, fondateur, Le Mans</p>
+            <h2 id="titre-fde" class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Logiciels IA et automatisations sur mesure, construits avec vous sur vos vrais dossiers.</h2>
+            <p class="text-lg text-ink-soft leading-relaxed">Un FDE (<span lang="en">Forward Deployed Engineer</span>) part du terrain : vos documents, vos habitudes, vos outils. Je conçois et j'exploite moi-même les logiciels et les automatisations que je recommande. — David Ollivier, fondateur, Le Mans</p>
           </div>
         </div>
 
@@ -191,4 +194,26 @@ const gratuits = [
       contain-intrinsic-size: auto 700px;
     }
   </style>
+  <style is:global>
+    @view-transition { navigation: auto; }
+  </style>
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('[data-precharge]').forEach((a) => {
+      const precharger = () => {
+        if (a.dataset.fait) return;
+        a.dataset.fait = '1';
+        const page = document.createElement('link');
+        page.rel = 'prefetch';
+        page.href = a.href;
+        const image = document.createElement('link');
+        image.rel = 'preload';
+        image.as = 'image';
+        image.type = 'image/avif';
+        image.setAttribute('imagesrcset', a.dataset.precharge!);
+        image.setAttribute('imagesizes', '100vw');
+        document.head.append(page, image);
+      };
+      ['pointerenter', 'focus', 'touchstart'].forEach((ev) => a.addEventListener(ev, precharger, { once: true, passive: true }));
+    });
+  </script>
 </Layout>
