@@ -6,8 +6,9 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Journee from '../../components/accueil/Journee.astro';
 import Immersion from '../../components/accueil/Immersion.astro';
-import imageDepart from '../../assets/pme/PME-1-depart.jpg';
-import imageArrivee from '../../assets/pme/PME-2-arrivee.jpg';
+import imageSoir from '../../assets/pme/PME-1-soir.jpg';
+import imageMatin from '../../assets/pme/PME-2-matin.jpg';
+import imageMatinVide from '../../assets/pme/PME-2-vide.jpg';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
 const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
 
@@ -76,7 +77,7 @@ const scenes = scenesData.map(({ fichier, ...s }) => ({
 const plans = [
   {
     ...scenes[0],
-    image: imageDepart,
+    image: imageSoir,
     alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h, la tête dans la main devant des piles de devis, l\'open space éteint derrière la vitre',
     ton: 'souci' as const,
     reperes: [
@@ -87,7 +88,8 @@ const plans = [
   },
   {
     ...scenes[1],
-    image: imageArrivee,
+    image: imageMatin,
+    vide: imageMatinVide,
     alt: 'Illustration : le matin, Julien, debout à son bureau, relit une feuille avant de la ranger ; des boîtes d\'archives se remplissent devant lui',
     ton: 'outil' as const,
     reperes: [
@@ -217,7 +219,7 @@ const faqLd = {
     <Immersion
       label="Une journée type de Julien, dirigeant de PME"
       plans={plans}
-      video="/video-pme/t1.mp4"
+      marcheur={{ src: '/video-pme/julien-marche.webp', avant: '/video-pme/pme-2-bureau.webp', images: 12, colonnes: 6, largeur: 376, hauteur: 552, torse: 243, echelle: 1.25, haut: 54, de: 1460, vers: 620, pas: 6.2 }}
       horloge={['19:00', '08:30']}
       transition="scene-pme"
       mention="Julien est un personnage fictif, imaginé pour illustrer une journée type."
