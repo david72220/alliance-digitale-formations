@@ -6,6 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Journee from '../../components/accueil/Journee.astro';
 import Immersion from '../../components/accueil/Immersion.astro';
+import imageDepart from '../../assets/pme/PME-1-depart.jpg';
 import imageArrivee from '../../assets/pme/PME-2-arrivee.jpg';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
 const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
@@ -75,6 +76,8 @@ const scenes = scenesData.map(({ fichier, ...s }) => ({
 const plans = [
   {
     ...scenes[0],
+    image: imageDepart,
+    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h, la tête dans la main devant des piles de devis, l\'open space éteint derrière la vitre',
     ton: 'souci' as const,
     reperes: [
       { x: 50, y: 67, label: 'Devis sans relance', cote: 'haut' as const },
@@ -85,12 +88,12 @@ const plans = [
   {
     ...scenes[1],
     image: imageArrivee,
-    alt: 'Illustration : le matin, Julien, assis à son bureau, pose la main sur une boîte d\'archives remplie ; la pile a diminué, il sourit',
+    alt: 'Illustration : le matin, Julien, debout à son bureau, relit une feuille avant de la ranger ; des boîtes d\'archives se remplissent devant lui',
     ton: 'outil' as const,
     reperes: [
-      { x: 48, y: 80, label: 'Relances de devis préparées', cote: 'droite' as const, href: '/offres/#relances' },
-      { x: 59, y: 38, label: 'Réponses retrouvées par votre IA privée', cote: 'haut' as const, href: '/ia-privee/' },
-      { x: 70, y: 80, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
+      { x: 45, y: 81, label: 'Relances de devis préparées', cote: 'droite' as const, href: '/offres/#relances' },
+      { x: 70, y: 44, label: 'Réponses retrouvées par votre IA privée', cote: 'droite' as const, href: '/ia-privee/' },
+      { x: 67, y: 76, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
     ],
   },
 ];
