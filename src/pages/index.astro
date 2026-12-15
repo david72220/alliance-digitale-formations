@@ -68,14 +68,14 @@ const gratuits = [
     <section aria-labelledby="titre-accueil" class="bg-cream min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-16">
       <div class="w-full max-w-6xl mx-auto">
         <div class="max-w-3xl">
-          <p class="font-display text-sm font-semibold uppercase tracking-widest text-ink-blue mb-4">L'IA au service des dirigeants de la Sarthe</p>
-          <h1 id="titre-accueil" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-6">Encore au bureau à 19&nbsp;h&nbsp;?</h1>
-          <p class="text-lg sm:text-xl text-ink-soft leading-relaxed mb-10">Devis, factures, relances, mails : la paperasse mange vos soirées. Les outils ne sont pas les mêmes selon la taille de votre entreprise. Vous êtes…</p>
+          <p class="cascade-texte font-display text-sm font-semibold uppercase tracking-widest text-ink-blue mb-4" style="--d:0s">L'IA au service des dirigeants de la Sarthe</p>
+          <h1 id="titre-accueil" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-6"><span class="cascade-mot" style="--i:0">Encore</span> <span class="cascade-mot" style="--i:1">au</span> <span class="cascade-mot" style="--i:2">bureau</span> <span class="cascade-mot" style="--i:3">à</span> <span class="cascade-mot" style="--i:4">19&nbsp;h&nbsp;?</span></h1>
+          <p class="cascade-texte text-lg sm:text-xl text-ink-soft leading-relaxed mb-10" style="--d:0.45s">Devis, factures, relances, mails : la paperasse mange vos soirées. Les outils ne sont pas les mêmes selon la taille de votre entreprise. Vous êtes…</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
           {choix.map((c, i) => (
-            <a href={c.href} data-precharge={c.href === '/pme/' ? scenePme.srcSet.attribute : undefined} class="group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
+            <a href={c.href} style={`--d:${i === 0 ? 0.55 : 0.68}s`} data-precharge={c.href === '/pme/' ? scenePme.srcSet.attribute : undefined} class="cascade-carte group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
               <div class="overflow-hidden" style={c.href === '/pme/' ? 'view-transition-name:scene-pme' : undefined}>
                 <Picture
                   src={c.image}
@@ -87,7 +87,7 @@ const gratuits = [
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                   decoding="async"
-                  class="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  class="cascade-photo w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <div class="flex flex-col flex-1 p-6 lg:p-8">
@@ -105,7 +105,7 @@ const gratuits = [
             </a>
           ))}
         </div>
-        <p class="mt-6 text-sm text-ink-soft">Illustrations : personnages fictifs, imaginés pour montrer une journée type.</p>
+        <p class="cascade-texte mt-6 text-sm text-ink-soft" style="--d:0.8s">Illustrations : personnages fictifs, imaginés pour montrer une journée type.</p>
       </div>
     </section>
 

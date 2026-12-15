@@ -618,3 +618,20 @@ header.fixed { view-transition-name: entete; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Cascade douce du haut d'accueil. Tailwind pose le survol via les propriétés individuelles `translate` et `scale` : on anime `transform`, qui se compose avec elles sans les écraser. La photo (LCP) n'a jamais d'opacité animée. */
+.cascade-texte, .cascade-mot, .cascade-carte, .cascade-photo {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0s);
+}
+.cascade-texte { animation-name: cascade-monte; animation-duration: 0.6s; }
+.cascade-mot { display: inline-block; animation-name: cascade-monte; animation-duration: 0.6s; animation-delay: calc(0.12s + var(--i) * 0.07s); }
+.cascade-carte { animation-name: cascade-carte; animation-duration: 0.6s; }
+.cascade-photo { animation-name: cascade-photo; animation-duration: 0.75s; }
+@keyframes cascade-monte { from { opacity: 0; transform: translateY(12px); } }
+@keyframes cascade-carte { from { opacity: 0.35; transform: translateY(12px); } }
+@keyframes cascade-photo { from { filter: blur(10px); transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .cascade-texte, .cascade-mot, .cascade-carte, .cascade-photo { animation: none; }
+}
