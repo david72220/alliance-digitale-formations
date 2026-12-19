@@ -1,6 +1,6 @@
 # Récit au scroll, version PME : prompts des mouvements (brouillon v1)
 
-Brouillon pour ce soir (Gemini : images de départ ; Google Flow / Veo : vidéos). Rien n'est généré ni publié. Marque : Alliance Digitale seulement. Les décors et accessoires (D-MAITRE, D-SOIR, D-JOUR, D-DORE, O-PILES-*, O-VESTE-FAUTEUIL, C-FICHE) sont définis dans `03-prompts-decors.md` : ici on ne les redéfinit pas. Trajets repris de `02-storyboard.md` (sections 4 à 7), positions en % de la largeur de l'image.
+Brouillon pour ce soir (Gemini : images de départ ; Google Flow / Veo : vidéos). Rien n'est généré ni publié. Marque : Alliance Digitale seulement. Les décors et accessoires (D-MAITRE, D-SOIR, D-JOUR, D-DORE, O-PILES-*, O-VESTE-FAUTEUIL, C-FICHE.jpeg) sont définis dans `03-prompts-decors.md` : ici on ne les redéfinit pas. Trajets repris de `02-storyboard.md` (sections 4 à 7), positions en % de la largeur de l'image.
 
 ## Méthode (à lire avant de lancer)
 
@@ -11,7 +11,7 @@ Brouillon pour ce soir (Gemini : images de départ ; Google Flow / Veo : vidéos
 5. Astuce : prendre la dernière image d'un clip comme image de départ du suivant, pour garder le même visage et la même pose. Lancer 3 à 4 variantes par clip et garder la meilleure.
 6. Règles : 16:9, 8 s maximum, sans son ni musique, aucun chiffre ni texte lisible, aucun logo généré (le logo réel est incrusté au montage), aucune mention de sujet exclu.
 
-Dépôts : images de départ dans `~/Downloads/alliance-dirigeante/recit-pme/departs/`, vidéos dans `~/Downloads/alliance-dirigeante/recit-pme/videos/`. Décors d'état dans `~/Downloads/alliance-dirigeante/recit-pme/decors/` (D-SOIR.png, etc.).
+**Un seul dossier pour tout** : `/Users/davidollivier/Documents/Antigravity/Alliance-Digitale/Site Alliance-digitale/Site new/Images-videos entrées/PME/`. Les pièces jointes y sont déjà (D-SOIR.jpeg, D-JOUR.jpeg, D-DORE.jpeg, FICHE.png = Julien, C-FICHE.jpeg = consultante, POSE-sacoche.png, O-VESTE-FAUTEUIL.jpeg). Les images de départ (`I-….png`) et les clips (`….mp4`) sont à générer, puis à enregistrer dans ce même dossier sous le nom indiqué.
 
 ---
 
@@ -19,7 +19,7 @@ Dépôts : images de départ dans `~/Downloads/alliance-dirigeante/recit-pme/dep
 
 Julien assis à 66 % de la largeur, tête dans la main, feuillette un dossier, soupire ; puis se lève, pile de papiers sous le bras, debout au même x (66 %).
 
-**1. Image de départ** : `I-S1-dans.png` (pièces jointes : D-SOIR.png, FICHE.png). Image de fin conseillée : `I-S1-dans-fin.png` (Julien debout avec la pile).
+**1. Image de départ, à générer dans Gemini puis à enregistrer sous `I-S1-dans.png`** (pièces jointes : D-SOIR.jpeg, FICHE.png). Image de fin conseillée : `I-S1-dans-fin.png` (Julien debout avec la pile).
 
 ```
 Edit the first image (empty office at night, keep it pixel-identical: same camera, same framing, same lamp, same lighting, same piles of papers). Add one man seated on the black office chair behind the desk, centred at 66% of the image width, life-size and in scale with the desk and chair. He is the man from the second image (character sheet), keep his face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist. Pose: elbow on the desk, head resting in his left hand, tired look, an open folder of blank papers in front of him. The desk hides his legs. Warm lamp light on his face, cool blue night through the window. No text, no numbers, no logo anywhere. Keep the open-plan office behind the glass dark and blurred. 16:9.
@@ -42,7 +42,7 @@ Julien, pile sous le bras, sort à droite (0 à 2,5 s) ; 1 s sans personne ; il 
 
 **Version en un seul clip** : générer dans D-SOIR (le seul décor de départ). Risque : Veo remplit parfois les 1 s vides ou fait changer la lumière.
 
-**Image de départ** : `I-T1-2.png` (pièces jointes : D-SOIR.png, FICHE.png ; ou la dernière image de S1-dans).
+**Image de départ, à générer dans Gemini puis à enregistrer sous `I-T1-2.png`** (pièces jointes : D-SOIR.jpeg, FICHE.png ; ou la dernière image de S1-dans).
 
 ```
 Edit the first image (empty office at night, keep it pixel-identical). Add the man from the second image (character sheet, keep face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) standing behind the desk at 66% of the image width, a stack of blank papers tucked under his right arm, looking to the right. Life-size, in scale. The desk hides his legs. No text, no numbers, no logo. 16:9.
@@ -54,14 +54,14 @@ Locked-off tripod shot, no camera movement, no zoom, no pan. A cluttered office 
 
 **Si Veo tient mal : découper en 2 clips (recommandé)**
 
-**T1-2a (3 s, sortie à droite, décor D-SOIR).** Image de départ : `I-T1-2a.png` = la même que `I-T1-2.png` ci-dessus.
+**T1-2a (3 s, sortie à droite, décor D-SOIR).** Image de départ (à générer) : `I-T1-2a.png` = la même que `I-T1-2.png` ci-dessus.
 
 ```
 Locked-off tripod shot, no camera movement, no zoom, no pan. Same night office as the start frame, 16:9. The 42-year-old Frenchman (short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) stands at 66% of the width with a stack of papers under his arm. He walks slowly and naturally to the right, behind the desk, and exits the frame at the right edge by 2.5 s. The last half second shows the empty room, nobody in the frame. Face constant, no sliding feet. No text, no numbers, no logo, no sound, no music.
 ```
 Rejet en plus : il ne sort pas complètement ; la pile disparaît avant la sortie. Fichier : `T1-2a.mp4`.
 
-**T1-2b (3 s, retour par la gauche, décor D-JOUR, car c'est le matin).** Image de départ : `I-T1-2b.png` (pièces jointes : D-JOUR.png, FICHE.png), Julien à peine entré par la porte vitrée.
+**T1-2b (3 s, retour par la gauche, décor D-JOUR, car c'est le matin).** Image de départ, à générer dans Gemini puis à enregistrer sous `I-T1-2b.png` (pièces jointes : D-JOUR.jpeg, FICHE.png), Julien à peine entré par la porte vitrée.
 
 ```
 Edit the first image (empty bright office in daylight, keep it pixel-identical). Add the man from the second image (keep face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) just stepping through the glass door at 17% of the width, a stack of blank papers under his right arm. Life-size, in scale. No text, no numbers, no logo. 16:9.
@@ -80,7 +80,7 @@ Rejet en plus : la pile posée n'est pas sur le bureau ; il s'arrête à plus de
 
 La consultante entre par la porte vitrée (x 17 %), marche jusqu'à 40 % (étagère). Julien, debout à 70 %, lui tend des dossiers ; ils rangent ensemble. Badge blanc vierge visible.
 
-**1. Image de départ** : `I-S2-dans-1.png` (pièces jointes : D-JOUR.png, FICHE.png, C-FICHE).
+**1. Image de départ, à générer dans Gemini puis à enregistrer sous `I-S2-dans-1.png`** (pièces jointes : D-JOUR.jpeg, FICHE.png, C-FICHE.jpeg).
 
 ```
 Edit the first image (empty bright office in daylight, keep it pixel-identical: camera, light, furniture, blurred colleagues behind the glass). Add two people, both life-size and in scale. (1) The man from the second image (character sheet, keep face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) standing behind the desk at 70% of the width, holding out a few closed blank folders with both hands. (2) The woman from the third image (character sheet, keep face and clothes exactly: about 35, shoulder-length chestnut hair tied back, midnight-blue blazer over white blouse, charcoal trousers, flat shoes, blue (#3B97D3) lanyard with a plain blank white badge card, small notebook in hand) just stepping through the glass door at 17% of the width. The badge card is plain blank white, no text, no logo. No text, no numbers anywhere. 16:9.
@@ -101,7 +101,7 @@ Fichier : `S2-dans-1.mp4`.
 
 Le téléphone sonne, Julien décroche en souriant à 70 % ; la consultante à 38 % lui fait signe et sort par la gauche ; il raccroche et regarde son bureau vide. Choix : le téléphone est un smartphone noir sorti de sa poche (aucun accessoire à ajouter au décor).
 
-**1. Image de départ** : `I-S2-dans-2.png` (pièces jointes : D-JOUR.png, FICHE.png, C-FICHE).
+**1. Image de départ, à générer dans Gemini puis à enregistrer sous `I-S2-dans-2.png`** (pièces jointes : D-JOUR.jpeg, FICHE.png, C-FICHE.jpeg).
 
 ```
 Edit the first image (empty bright office in daylight, keep it pixel-identical). Add two people, life-size and in scale. The man from the second image (keep face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) standing behind the desk at 70% of the width, hand reaching into his trouser pocket, a calm look. The woman from the third image (keep face and clothes exactly: about 35, shoulder-length chestnut hair tied back, midnight-blue blazer over white blouse, charcoal trousers, flat shoes, blue (#3B97D3) lanyard with a plain blank white badge card, small notebook in hand) standing at 38% of the width, a few blank folders in her arms. Badge plain blank white, no text. No text, no numbers, no logo. 16:9.
@@ -122,7 +122,7 @@ Fichier : `S2-dans-2.mp4`.
 
 Julien sort à droite (0 à 2 s), rentre par la gauche (3 à 5 s) et s'arrête au bureau. On génère tout dans D-DORE : le décor glisse et change de lumière au montage pendant la seconde vide.
 
-**1. Image de départ** : `I-T2-3.png` (pièces jointes : D-DORE.png, FICHE.png).
+**1. Image de départ, à générer dans Gemini puis à enregistrer sous `I-T2-3.png`** (pièces jointes : D-DORE.jpeg, FICHE.png).
 
 ```
 Edit the first image (empty office in warm golden late-afternoon light, keep it pixel-identical). Add the man from the second image (keep face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) standing behind the desk at 70% of the width, relaxed, looking down at the desk. Life-size, in scale. Golden light on his face. No text, no numbers, no logo. 16:9.
@@ -141,7 +141,7 @@ Fichier : `T2-3.mp4`.
 
 Julien debout à 68 % prend la veste (O-VESTE-FAUTEUIL), éteint la lampe à x 42 %, enfile la veste, sacoche cuir comme `POSE-sacoche.png`, marche derrière le bureau vers la gauche, sort par la porte vitrée (x 17 %). Dernière seconde : pièce vide, lumière dorée. La sacoche est déjà en bandoulière au départ.
 
-**1. Image de départ** : `I-S3-dans.png` (pièces jointes : D-DORE.png avec la veste sur le fauteuil / O-VESTE-FAUTEUIL, FICHE.png, POSE-sacoche.png). Image de fin conseillée : D-DORE lampe éteinte et veste absente (à demander à l'agent décors, ou à produire par édition Gemini à partir de D-DORE).
+**1. Image de départ, à générer dans Gemini puis à enregistrer sous `I-S3-dans.png`** (pièces jointes : D-DORE.jpeg avec la veste sur le fauteuil / O-VESTE-FAUTEUIL, FICHE.png, POSE-sacoche.png). Image de fin conseillée : D-DORE lampe éteinte et veste absente (à demander à l'agent décors, ou à produire par édition Gemini à partir de D-DORE).
 
 ```
 Edit the first image (empty office in warm golden light, with a navy jacket draped on the back of the black office chair, keep it pixel-identical). Add the man from the second image (character sheet) standing behind the desk at 68% of the width, next to the chair. Keep his face and clothes exactly: 42-year-old Frenchman, short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist. From the third image take the brown leather satchel: strap over his right shoulder, bag at his left hip, same leather and buckles. The lamp on the desk at 42% of the width is lit. He reaches toward the jacket on the chair, a calm smile. Life-size, in scale. No text, no numbers, no logo. 16:9.
