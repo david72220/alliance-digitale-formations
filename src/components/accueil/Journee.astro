@@ -1,0 +1,193 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Etape {
+  heure: string;
+  titre: string;
+  texte: string;
+  cta: { label: string; href: string };
+  ctaSecondaire?: { label: string; href: string };
+  note?: string;
+  image: ImageMetadata;
+  alt: string;
+  as?: 'h1' | 'h2';
+  kicker?: string;
+}
+
+interface Props {
+  label: string;
+  etapes: Etape[];
+  // videos[i] = passage de l'étape i+1 à l'étape i+2, lu au scroll sur ordinateur ; sans vidéo, l'image change à mi-chemin
+  videos?: string[];
+  mention?: string;
+}
+
+const { label, etapes, videos = [], mention } = Astro.props;
+const sizes = '(min-width: 1024px) 50vw, 100vw';
+---
+
+<section aria-label={label} class="bg-cream px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-2 lg:gap-16">
+    <div>
+      {etapes.map((e, i) => {
+        const Titre = e.as ?? 'h2';
+        return (
+          <article data-etape={i + 1} class="min-h-[100svh] flex flex-col justify-center py-16 lg:py-20">
+            <div data-etape-texte>
+              <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-ink-blue mb-4">{e.heure}</p>
+              <Titre class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-6">
+                {e.kicker && <span class="block font-display text-sm sm:text-base font-semibold uppercase tracking-widest text-ink-blue mb-4">{e.kicker}</span>}
+                <span class="block">{e.titre}</span>
+              </Titre>
+              <p class="text-lg sm:text-xl text-ink-soft max-w-xl leading-relaxed mb-8">{e.texte}</p>
+              <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
+                <div>
+                  <a href={e.cta.href} class="btn-primary text-base px-8 py-4">{e.cta.label}</a>
+                  {e.note && <p class="mt-2 text-sm text-ink-soft">{e.note}</p>}
+                </div>
+                {e.ctaSecondaire && <a href={e.ctaSecondaire.href} class="sm:mt-4 text-base font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">{e.ctaSecondaire.label}</a>}
+              </div>
+              {i === 0 && mention && <p class="mt-10 text-sm text-ink-soft">{mention}</p>}
+            </div>
+            <div class="mt-10 lg:hidden">
+              <Picture
+                src={e.image}
+                alt={e.alt}
+                widths={[480, 768, 1024, 1280]}
+                sizes={sizes}
+                formats={['avif', 'webp']}
+                quality={75}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+                class="w-full h-auto rounded-2xl border border-line shadow-sm"
+              />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="hidden lg:block">
+      <div class="sticky top-0 h-[100svh] flex items-center">
+        <div data-ecran class="relative w-full aspect-video overflow-hidden rounded-2xl border border-line shadow-sm bg-sand-deep">
+          {etapes.map((e, i) => (
+            <div data-ecran-image style={i === 0 ? undefined : 'opacity:0'} class="absolute inset-0">
+              <Picture
+                src={e.image}
+                alt={e.alt}
+                widths={[480, 768, 1024, 1280]}
+                sizes={sizes}
+                formats={['avif', 'webp']}
+                quality={75}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+          {videos.map((src) => (
+            <video data-ecran-video data-src={src} muted playsinline preload="none" aria-hidden="true" tabindex="-1" style="opacity:0" class="absolute inset-0 w-full h-full object-cover"></video>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll<HTMLElement>('[data-etape]').forEach((el, i) => {
+      if (i === 0) return;
+      const texte = el.querySelector('[data-etape-texte]');
+      gsap.fromTo(texte, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: true } });
+    });
+  });
+
+  // Ordinateur : l'écran reste fixe, la vidéo de transition avance avec le scroll
+  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    const ecran = document.querySelector<HTMLElement>('[data-ecran]');
+    if (!ecran) return;
+    const images = [...ecran.querySelectorAll<HTMLElement>('[data-ecran-image]')];
+    const videos = [...ecran.querySelectorAll<HTMLVideoElement>('[data-ecran-video]')];
+    const etapes = [...document.querySelectorAll<HTMLElement>('[data-etape]')];
+
+    const charger = (i: number) => {
+      const v = videos[i];
+      if (!v || v.dataset.charge) return;
+      v.dataset.charge = '1';
+      v.preload = 'auto';
+      v.src = v.dataset.src!;
+      v.addEventListener('loadeddata', () => rendu(), { once: true });
+    };
+
+    // Positions lues en direct : des positions mises en cache au chargement se périment quand la page bouge
+    const suivantes = etapes.slice(1);
+    const progression = (el: HTMLElement) => {
+      const vh = window.innerHeight;
+      return (vh * 0.85 - el.getBoundingClientRect().top) / (vh * 0.7);
+    };
+
+    let visible = '';
+    const montrer = (cle: string) => {
+      if (cle === visible) return;
+      visible = cle;
+      images.forEach((el, i) => (el.style.opacity = cle === `i${i}` ? '1' : '0'));
+      videos.forEach((el, i) => (el.style.opacity = cle === `v${i}` ? '1' : '0'));
+    };
+
+    function rendu() {
+      let cle = 'i0';
+      for (let i = 0; i < suivantes.length; i++) {
+        const p = progression(suivantes[i]);
+        if (p < 0) {
+          charger(i);
+          break;
+        }
+        if (p <= 1) {
+          charger(i);
+          charger(i + 1);
+          const v = videos[i];
+          if (v && v.readyState >= 2 && v.duration) {
+            const t = Math.min(v.duration - 0.05, p * v.duration);
+            if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
+            cle = `v${i}`;
+          } else {
+            cle = p < 0.5 ? `i${i}` : `i${i + 1}`;
+          }
+          break;
+        }
+        cle = `i${i + 1}`;
+      }
+      montrer(cle);
+    }
+
+    let attente = 0;
+    const auScroll = () => {
+      if (!attente) attente = requestAnimationFrame(() => { attente = 0; rendu(); });
+    };
+    window.addEventListener('scroll', auScroll, { passive: true });
+    window.addEventListener('resize', auScroll);
+    const prechargement = () => charger(0);
+    if (document.readyState === 'complete') setTimeout(prechargement, 1500);
+    else window.addEventListener('load', () => setTimeout(prechargement, 1500), { once: true });
+    rendu();
+
+    return () => {
+      window.removeEventListener('scroll', auScroll);
+      window.removeEventListener('resize', auScroll);
+      cancelAnimationFrame(attente);
+      images.forEach((el, i) => (el.style.opacity = i === 0 ? '' : '0'));
+      videos.forEach((el) => (el.style.opacity = '0'));
+    };
+  });
+</script>

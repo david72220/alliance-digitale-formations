@@ -1,0 +1,581 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Journee from '../../components/accueil/Journee.astro';
+import Immersion from '../../components/accueil/Immersion.astro';
+import imageSoir from '../../assets/pme/PME-1-soir.jpg';
+import imageMatin from '../../assets/pme/PME-2-matin.jpg';
+import imageMatinVide from '../../assets/pme/PME-2-vide.jpg';
+import imageAssis from '../../assets/pme/PME-3-assis.jpg';
+import imageAssisVide from '../../assets/pme/PME-3-vide.jpg';
+import posterParcours from '../../assets/accueil/poster-parcours.jpg';
+const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
+
+const scenesData = [
+  {
+    heure: '19 h 00',
+    as: 'h1' as const,
+    kicker: "L'IA au service des PME de la Sarthe",
+    titre: 'Encore au bureau à 19\u00a0h\u00a0?',
+    texte: "Devis, factures, relances, mails : la paperasse mange vos soirées. Et si l'IA reprenait ce qui peut l'être, sur vos propres documents ?",
+    cta: { label: 'Réserver mon diagnostic offert de 30 min', href: '/contact/' },
+    ctaSecondaire: { label: 'Voir le parcours', href: '#parcours' },
+    note: 'Sans engagement.',
+    fichier: 'PME-1.jpg',
+    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h devant des piles de devis, l\'open space éteint derrière la vitre',
+  },
+  {
+    heure: '08 h 30',
+    titre: 'Vos documents, enfin au propre.',
+    texte: 'On commence par un diagnostic sur un cas réel de votre entreprise : ce qui traîne, ce qui se répète, ce qui peut être rangé et retrouvé.',
+    cta: { label: 'Réserver mon diagnostic offert', href: '/contact/' },
+    ctaSecondaire: { label: "Voir l'audit express (C1)", href: '/accompagnement/' },
+    fichier: 'PME-2.jpg',
+    alt: 'Illustration : le matin, Julien range ses papiers dans des classeurs et des boîtes d\'archive, la pile a nettement diminué',
+  },
+  {
+    heure: '10 h 15',
+    titre: 'Une question ? Votre assistant répond depuis vos dossiers.',
+    texte: 'Un assistant IA privé, branché sur vos documents, qui retrouve la bonne réponse au lieu de vous la faire chercher.',
+    cta: { label: "Découvrir l'IA privée", href: '/ia-privee/' },
+    fichier: 'PME-3.jpg',
+    alt: 'Illustration : Julien lit sur son ordinateur la réponse de son assistant IA, tirée de ses documents, avec un léger sourire',
+  },
+  {
+    heure: '14 h 40',
+    titre: 'Les relances partent. Les clients rappellent.',
+    texte: 'Devis en attente, factures oubliées : les relances sont préparées et envoyées au bon moment, et vous gardez la main.',
+    cta: { label: "L'IA qui rapporte du CA", href: '/offres/#relances' },
+    fichier: 'PME-4.jpg',
+    alt: 'Illustration : Julien au téléphone avec un client qui rappelle après une relance, un devis signé à la main',
+  },
+  {
+    heure: '16 h 00',
+    titre: 'Un point par mois, pour garder le cap.',
+    texte: 'Suivi mensuel : on ajuste, on forme, on ajoute ce qui sert. Chaque phase se décide, rien n\'est imposé.',
+    cta: { label: 'Le suivi mensuel', href: '/offres/#suivi' },
+    fichier: 'PME-5.jpg',
+    alt: 'Illustration : Julien fait le point mensuel autour d\'un café avec son accompagnateur, à une petite table près de la fenêtre',
+  },
+  {
+    heure: '17 h 00',
+    titre: 'Et ce soir, Julien rentre tôt.',
+    texte: 'Parlons de votre cas, avec vos vrais dossiers.',
+    cta: { label: 'Prendre rendez-vous', href: '/contact/' },
+    fichier: 'PME-6.jpg',
+    alt: 'Illustration : Julien a quitté son bureau à 17 h et marche dans une rue pavée, veste sur le bras et sacoche à l\'épaule, détendu',
+  },
+];
+
+const scenes = scenesData.map(({ fichier, ...s }) => ({
+  ...s,
+  image: imagesScenes[`../../assets/pme/${fichier}`].default,
+}));
+
+// Scènes 1 à 3 en plein écran : repères posés sur l'image (x, y en % de l'image 16:9) ;
+// marche : x du torse de Julien au départ et à l'arrivée, en px du décor 1280×720
+const plans = [
+  {
+    ...scenes[0],
+    image: imageSoir,
+    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h, la tête dans la main devant des piles de devis, l\'open space éteint derrière la vitre',
+    ton: 'souci' as const,
+    reperes: [
+      { x: 50, y: 67, label: 'Devis sans relance', cote: 'haut' as const },
+      { x: 62, y: 70, label: 'Mails en attente', cote: 'haut' as const },
+      { x: 78, y: 76, label: 'Factures à classer', cote: 'droite' as const },
+    ],
+  },
+  {
+    ...scenes[1],
+    image: imageMatin,
+    vide: imageMatinVide,
+    avant: '/video-pme/pme-2-bureau.webp',
+    marche: { de: 1460, vers: 620 },
+    alt: 'Illustration : le matin, Julien, debout à son bureau, relit une feuille avant de la ranger ; des boîtes d\'archives se remplissent devant lui',
+    ton: 'outil' as const,
+    reperes: [
+      { x: 45, y: 81, label: 'Relances de devis préparées', cote: 'droite' as const, href: '/offres/#relances' },
+      { x: 70, y: 44, label: 'Réponses retrouvées par votre IA privée', cote: 'droite' as const, href: '/ia-privee/' },
+      { x: 67, y: 76, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
+    ],
+  },
+  {
+    ...scenes[2],
+    image: imageAssis,
+    vide: imageAssisVide,
+    avant: '/video-pme/pme-3-bureau.webp',
+    marche: { de: 620, vers: 880 },
+    alt: 'Illustration : en milieu de matinée, Julien, assis à son bureau, lit sur sa tablette la réponse de son assistant IA et sourit',
+    ton: 'outil' as const,
+    reperes: [
+      { x: 64, y: 61, label: 'Réponse tirée de vos documents', cote: 'haut' as const, href: '/ia-privee/' },
+    ],
+  },
+];
+
+// Scènes 4 à 6 : ancienne présentation, en attendant le même traitement
+const suite = scenes.slice(3);
+const videos = [4, 5].map((n) => `/video-pme/t${n}.mp4`);
+
+// Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
+const parcoursSteps = [
+  {
+    num: 'C1',
+    titre: 'Diagnostic rapide',
+    texte: "Audit IA express sur le cas d'usage que vous choisissez : validez la valeur de l'IA sur une situation réelle de votre entreprise, en quelques semaines.",
+    livrable: 'Prototype fonctionnel + rapport d\'opportunités',
+  },
+  {
+    num: 'C2',
+    titre: 'Montée en compétence & analyse',
+    texte: 'Formation de vos équipes et audit complet de vos processus existants.',
+    livrable: 'Équipes formées + cartographie des processus',
+  },
+  {
+    num: 'C3',
+    titre: 'Déploiement sur mesure',
+    texte: 'Second cerveau sécurisé (architecture RAG), accès stricts selon vos habilitations.',
+    livrable: 'Second cerveau RAG opérationnel',
+  },
+  {
+    num: 'C4',
+    titre: 'Pérennisation',
+    texte: 'Formation avancée, veille technologique, améliorations continues.',
+    livrable: "Plan d'évolution + veille mensuelle",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "C'est quoi exactement l'accompagnement Alliance Digitale ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un parcours balisé en 4 phases pour votre PME : diagnostic express (C1), montée en compétence et analyse (C2), déploiement sur mesure type second cerveau (C3), puis pérennisation (C4). Chaque phase produit un livrable concret et se décide indépendamment des suivantes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps dure un diagnostic ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quelques semaines. L'audit express C1 démarre sur un cas d'usage que vous choisissez et se conclut par un prototype fonctionnel et un rapport d'opportunités — sans engagement sur la suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il des compétences en IA en interne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, aucune. Les formations repartent de zéro et sont appliquées à votre métier. Chaque livrable est pensé pour être utilisé par vos équipes sans bagage technique."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ça concerne quelles entreprises ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toute PME avec salariés en Sarthe et dans les Pays de la Loire : artisans du BTP, commerces, professions libérales, santé, immobilier, restauration, transport… Si vous avez des tâches répétitives, nous pouvons les automatiser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce que l'AI Act change pour ma PME ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'AI Act est le règlement européen sur l'IA. Former les personnes qui utilisent l'IA est une obligation depuis le 2 février 2025. Indiquer qu'on parle à une IA devient obligatoire à partir du 2 août 2026. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien ça coûte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si le résultat ne me convient pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où sont traités mes documents ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources. Information générale, pas un conseil juridique."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="IA et automatisation pour PME en Sarthe | Alliance Digitale"
+  description="PME de la Sarthe : vos documents rangés et interrogeables, vos devis relancés, vos équipes formées à l'IA. Diagnostic offert de 30 min."
+  jsonLd={faqLd}
+  theme="clair"
+>
+  <Header />
+
+  <main class="flex-1">
+    <!-- ============================================================ -->
+    <!-- 0 · LA JOURNÉE DE JULIEN (personnage fictif), vidéos au scroll sur ordinateur -->
+    <!-- ============================================================ -->
+    <Immersion
+      label="Une journée type de Julien, dirigeant de PME"
+      plans={plans}
+      marcheur={{ src: '/video-pme/julien-marche.webp', images: 12, colonnes: 6, largeur: 376, hauteur: 552, torse: 243, echelle: 1.25, haut: 54, pas: 6.2 }}
+      horloge={['19:00', '08:30', '10:15']}
+      transition="scene-pme"
+      mention="Julien est un personnage fictif, imaginé pour illustrer une journée type."
+    />
+    <Journee
+      label="La suite de la journée de Julien"
+      etapes={suite}
+      videos={videos}
+    />
+
+    <!-- ============================================================ -->
+    <!-- 1 · PARCOURS C1→C4, vidéo, encart, chips -->
+    <!-- ============================================================ -->
+    <div id="parcours" class="bg-cream scroll-mt-28 py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <p class="text-ink-blue text-xs font-bold uppercase tracking-widest mb-4" data-reveal>Le parcours — 4 phases balisées, 4 livrables concrets</p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-0" data-reveal>
+          {parcoursSteps.map((step, i) => (
+            <div class={i < parcoursSteps.length - 1 ? 'relative md:mr-6' : 'relative'}>
+              {i < parcoursSteps.length - 1 && (
+                <span class="hidden md:flex absolute top-1/2 -translate-y-1/2 -right-[18px] z-10 w-6 h-6 items-center justify-center text-ink-blue" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </span>
+              )}
+              <div class="h-full rounded-xl border border-line bg-white shadow-sm p-5 hover:border-ink-blue/40 transition-colors">
+                <div class="font-display text-sm font-bold text-ink-blue tracking-widest">{step.num}</div>
+                <p class="font-display text-lg font-bold text-ink mt-1.5 mb-2 leading-snug">{step.titre}</p>
+                <p class="text-sm text-ink-soft leading-relaxed mb-3">{step.texte}</p>
+                <span class="block text-xs text-ink-blue bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5">
+                  <strong class="text-ink font-semibold">Livrable :</strong> {step.livrable}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Vidéo + encart « Par où commencer ? » -->
+        <div class="grid lg:grid-cols-5 gap-4 mt-6" data-reveal>
+          <div class="lg:col-span-3">
+            <div
+              id="video-parcours"
+              data-video-id="yXdAcug6U1o"
+              class="relative w-full overflow-hidden rounded-2xl border border-line bg-ink shadow-sm"
+              style="aspect-ratio: 16 / 9;"
+            >
+              <Image
+                src={posterParcours}
+                alt=""
+                widths={[480, 768, 1024]}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                format="webp"
+                quality={75}
+                loading="lazy"
+                decoding="async"
+                data-video-poster
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div data-video-poster class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+              <button
+                type="button"
+                id="video-facade-btn"
+                class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 cursor-pointer group"
+                aria-label="Le parcours en 75 secondes : charger la vidéo"
+              >
+                <span class="w-16 h-16 rounded-full bg-white text-ad-red flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                  <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .81.87 1.3 1.55.86l10.4-6.86a1 1 0 000-1.72L9.55 4.28A1 1 0 008 5.14z"/></svg>
+                </span>
+                <span class="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 whitespace-nowrap rounded-full bg-ink/85 px-3 sm:px-4 py-1 sm:py-1.5 font-semibold text-white text-xs sm:text-base">Le parcours en 75 secondes</span>
+              </button>
+              <div id="video-note" class="hidden absolute inset-0 flex items-center justify-center text-center px-6 text-sm text-white bg-ink/90">
+                La vidéo arrive bientôt — demandez une démonstration personnalisée avec vos propres documents.
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-2 rounded-2xl border border-line bg-white shadow-sm p-6">
+            <p class="font-display text-lg font-bold text-ink mb-3">Par où commencer ?</p>
+            <ul class="space-y-2.5 text-sm text-ink-soft leading-relaxed">
+              <li><strong class="text-ink">C1 sans engagement</strong> : l'audit express démarre sur le cas d'usage que vous choisissez.</li>
+              <li><strong class="text-ink">Vous validez la valeur</strong> de l'IA sur un cas réel avant de décider de la suite.</li>
+              <li><strong class="text-ink">Chaque phase se facture seule</strong> — aucun forfait imposé.</li>
+            </ul>
+            <a href="/contact/" class="btn-primary mt-5 text-sm px-5 py-2.5">Réserver mon diagnostic offert</a>
+          </div>
+        </div>
+
+        <!-- Chips outils gratuits -->
+        <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+          <a href="/securite-ia/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg> <strong class="text-ink font-semibold">Sécurité des documents</strong> — testez (gratuit)
+          </a>
+          <a href="/challenge/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Challenge IA <strong class="text-ink font-semibold">5 jours</strong> (gratuit)
+          </a>
+          <a href="/ressources/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> <strong class="text-ink font-semibold">Micro-cours</strong> IA & cybersécurité
+          </a>
+          <a href="/pilotai/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-blue hover:bg-sand hover:text-ink transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg> Découvrez <strong class="text-ink font-semibold">PilotAI</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="bg-cream px-4 pb-2 text-center text-sm text-ink-soft">Artisan ou TPE sans salarié ? <a href="/sites-web-artisans/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir nos sites web pour artisans</a></p>
+
+    <!-- ============================================================ -->
+    <!-- 3 · NOS OFFRES (remplace Nos services) -->
+    <!-- ============================================================ -->
+    <section data-cv class="bg-cream py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8" data-reveal>
+          <p class="text-ad-red text-sm font-bold uppercase tracking-widest mb-2">Offres</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">Nos offres pour les PME de Sarthe</h2>
+          <p class="text-ink-soft leading-relaxed">Trois offres concrètes, à choisir selon votre situation. Chacune démarre par un diagnostic offert de 30 min.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="/ia-privee/" class="group block rounded-2xl border border-line bg-white shadow-sm p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-ink mb-3 group-hover:text-ink-blue transition-colors">IA privée et données propres</h3>
+              <p class="text-ink-soft leading-relaxed mb-5">Vos documents mis au propre, puis un assistant qui répond à partir d'eux, sources citées.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-ink-blue group-hover:text-ink transition-colors">
+                Découvrir l'IA privée
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+          <a href="/offres/#relances" class="group block rounded-2xl border border-line bg-white shadow-sm p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-ink mb-3 group-hover:text-ink-blue transition-colors">Relances de devis intelligentes</h3>
+              <p class="text-ink-soft leading-relaxed mb-5">Un message adapté, envoyé au bon moment, aux devis restés sans réponse et aux clients qui ne reviennent plus.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-ink-blue group-hover:text-ink transition-colors">
+                Voir l'offre relances
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+          <a href="/offres/#suivi" class="group block rounded-2xl border border-line bg-white shadow-sm p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md" data-reveal>
+            <div class="relative z-10">
+              <h3 class="font-display text-xl font-bold text-ink mb-3 group-hover:text-ink-blue transition-colors">Suivi mensuel de votre IA</h3>
+              <p class="text-ink-soft leading-relaxed mb-5">Nous surveillons, testons et mettons à jour vos automatisations, puis faisons le point avec vos équipes chaque mois.</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-ink-blue group-hover:text-ink transition-colors">
+                Voir le suivi mensuel
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+        <p class="text-center mt-6"><a href="/offres/" class="text-sm font-semibold text-ink-blue hover:text-ink transition-colors">Voir toutes les offres →</a></p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4 · NOS SOLUTIONS & PRIX — PilotAI en tête de gondole -->
+    <!-- ============================================================ -->
+    <section data-cv class="bg-sand py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-end justify-between gap-4 mb-6" data-reveal>
+          <div>
+            <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Nos solutions</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Piloter votre PME au quotidien</h2>
+          </div>
+          <a href="/nos-solutions/" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-ink-blue hover:text-ink transition shrink-0">
+            Tout voir
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+
+        <!-- PilotAI — en tête de gondole -->
+        <a href="/pilotai/" class="group relative block rounded-3xl overflow-hidden mb-6 border border-line bg-white shadow-md hover:shadow-lg hover:border-ink-blue/40 transition-all duration-300" data-reveal>
+          <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ink-blue text-white text-xs font-bold uppercase tracking-wider">Produit phare</span>
+          <div class="grid md:grid-cols-[1.15fr_1fr] items-center gap-6">
+            <div class="p-6 md:p-10">
+              <h3 class="font-display text-2xl md:text-3xl font-bold text-ink leading-snug">PilotAI — le copilote de gestion de votre PME</h3>
+              <p class="mt-3 text-ink-soft leading-relaxed">
+                Gestion de projet complète, réunions transformées en actions validées, pilotage par la voix.
+                Ajoutez les modules <strong class="text-ink">Commercial</strong>, Social ou Marketing selon vos besoins.
+              </p>
+              <div class="mt-4 flex flex-wrap items-baseline gap-3">
+                <span class="text-ink-soft text-sm">À partir de</span>
+                <span class="font-display text-3xl font-bold text-ink-blue">20 €</span>
+                <span class="text-ink-soft text-sm">/utilisateur/mois · essai gratuit de 14 jours</span>
+              </div>
+              <p class="mt-5 inline-flex items-center gap-2 text-ink-blue font-semibold group-hover:text-ink transition">
+                Découvrir PilotAI
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </p>
+            </div>
+            <div class="relative h-full min-h-[220px]">
+              <img
+                src="/images/solutions/pilotai-hero.webp"
+                alt="Tableau Kanban de PilotAI avec des cartes de tâches et une barre de progression"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================ -->
+    <!-- 6 · FAQ + CTA FINAL -->
+    <!-- ============================================================ -->
+    <section data-cv class="bg-cream py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12" data-reveal>
+          <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-3">Questions fréquentes</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
+            Vous hésitez encore ?
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer" open>
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              C'est quoi exactement l'accompagnement Alliance Digitale ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Un parcours balisé en 4 phases pour votre PME : diagnostic express (C1), montée en compétence et analyse (C2), déploiement sur mesure type second cerveau (C3), puis pérennisation (C4). Chaque phase produit un livrable concret et se décide indépendamment des suivantes.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Combien de temps dure un diagnostic ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Quelques semaines. L'audit express C1 démarre sur un cas d'usage que vous choisissez et se conclut par un prototype fonctionnel et un rapport d'opportunités — sans engagement sur la suite.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Faut-il des compétences en IA en interne ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Non, aucune. Les formations repartent de zéro et sont appliquées à votre métier. Chaque livrable est pensé pour être utilisé par vos équipes sans bagage technique.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Ça concerne quelles entreprises ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Toute PME avec salariés en Sarthe et dans les Pays de la Loire : artisans du BTP, commerces, professions libérales, santé, immobilier, restauration, transport… Si vous avez des tâches répétitives, nous pouvons les automatiser.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Qu'est-ce que l'AI Act change pour ma PME ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">L'AI Act est le règlement européen sur l'IA. Former les personnes qui utilisent l'IA est une obligation depuis le 2 février 2025. Indiquer qu'on parle à une IA devient obligatoire à partir du 2 août 2026. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages.</p>
+            <p class="mt-2 text-sm text-ink-soft">Information générale, pas un conseil juridique.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Combien ça coûte ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Et si le résultat ne me convient pas ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite.</p>
+          </details>
+
+          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
+            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
+              Où sont traités mes documents ?
+              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-4 text-ink-soft leading-relaxed">Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources.</p>
+            <p class="mt-2 text-sm text-ink-soft">Information générale, pas un conseil juridique.</p>
+          </details>
+        </div>
+
+        <div class="mt-20 text-center" data-reveal>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-6">
+            Prêt à faire de l'IA un levier concret pour votre PME ?
+          </h2>
+
+          <p class="text-ink-soft text-lg mb-8">
+            Échangeons 30 minutes pour repérer vos premiers cas d'usage et faire le point sur vos usages de l'IA.
+          </p>
+
+          <a href="/contact/" class="btn-primary text-base px-8 py-4">Prendre rendez-vous</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+
+  <style>
+    /* Perf : le navigateur saute le rendu des sections hors écran jusqu'au scroll */
+    section[data-cv] {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px;
+    }
+  </style>
+  <style is:global>
+    @view-transition { navigation: auto; }
+  </style>
+  <script is:inline>
+    // Vidéo « click-to-load » : rien ne se charge avant le clic
+    (function () {
+      var videoBox = document.getElementById('video-parcours');
+      var facadeBtn = document.getElementById('video-facade-btn');
+      var note = document.getElementById('video-note');
+      if (!videoBox || !facadeBtn) return;
+      facadeBtn.addEventListener('click', function () {
+        if (videoBox.dataset.loaded) return;
+        videoBox.dataset.loaded = '1';
+        var id = (videoBox.getAttribute('data-video-id') || '').trim();
+        if (id) {
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          iframe.title = 'Présentation du parcours IA — Alliance Digitale';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allowFullscreen = true;
+          iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+          videoBox.querySelectorAll('[data-video-poster]').forEach(function (el) { el.remove(); });
+          videoBox.replaceChild(iframe, facadeBtn);
+        } else if (note) {
+          facadeBtn.classList.add('hidden');
+          note.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+</Layout>
