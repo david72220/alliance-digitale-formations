@@ -1,126 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Journee from '../../components/accueil/Journee.astro';
-import Immersion from '../../components/accueil/Immersion.astro';
-import imageSoir from '../../assets/pme/PME-1-soir.jpg';
-import imageMatin from '../../assets/pme/PME-2-matin.jpg';
-import imageMatinVide from '../../assets/pme/PME-2-vide.jpg';
-import imageAssis from '../../assets/pme/PME-3-assis.jpg';
-import imageAssisVide from '../../assets/pme/PME-3-vide.jpg';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
-const imagesScenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/pme/PME-*.jpg', { eager: true });
-
-const scenesData = [
-  {
-    heure: '19 h 00',
-    as: 'h1' as const,
-    kicker: "L'IA au service des PME de la Sarthe",
-    titre: 'Encore au bureau à 19\u00a0h\u00a0?',
-    texte: "Devis, factures, relances, mails : la paperasse mange vos soirées. Et si l'IA reprenait ce qui peut l'être, sur vos propres documents ?",
-    cta: { label: 'Réserver mon diagnostic offert de 30 min', href: '/contact/' },
-    ctaSecondaire: { label: 'Voir le parcours', href: '#parcours' },
-    note: 'Sans engagement.',
-    fichier: 'PME-1.jpg',
-    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h devant des piles de devis, l\'open space éteint derrière la vitre',
-  },
-  {
-    heure: '08 h 30',
-    titre: 'Vos documents, enfin au propre.',
-    texte: 'On commence par un diagnostic sur un cas réel de votre entreprise : ce qui traîne, ce qui se répète, ce qui peut être rangé et retrouvé.',
-    cta: { label: 'Réserver mon diagnostic offert', href: '/contact/' },
-    ctaSecondaire: { label: "Voir l'audit express (C1)", href: '/accompagnement/' },
-    fichier: 'PME-2.jpg',
-    alt: 'Illustration : le matin, Julien range ses papiers dans des classeurs et des boîtes d\'archive, la pile a nettement diminué',
-  },
-  {
-    heure: '10 h 15',
-    titre: 'Une question ? Votre assistant répond depuis vos dossiers.',
-    texte: 'Un assistant IA privé, branché sur vos documents, qui retrouve la bonne réponse au lieu de vous la faire chercher.',
-    cta: { label: "Découvrir l'IA privée", href: '/ia-privee/' },
-    fichier: 'PME-3.jpg',
-    alt: 'Illustration : Julien lit sur son ordinateur la réponse de son assistant IA, tirée de ses documents, avec un léger sourire',
-  },
-  {
-    heure: '14 h 40',
-    titre: 'Les relances partent. Les clients rappellent.',
-    texte: 'Devis en attente, factures oubliées : les relances sont préparées et envoyées au bon moment, et vous gardez la main.',
-    cta: { label: "L'IA qui rapporte du CA", href: '/offres/#relances' },
-    fichier: 'PME-4.jpg',
-    alt: 'Illustration : Julien au téléphone avec un client qui rappelle après une relance, un devis signé à la main',
-  },
-  {
-    heure: '16 h 00',
-    titre: 'Un point par mois, pour garder le cap.',
-    texte: 'Suivi mensuel : on ajuste, on forme, on ajoute ce qui sert. Chaque phase se décide, rien n\'est imposé.',
-    cta: { label: 'Le suivi mensuel', href: '/offres/#suivi' },
-    fichier: 'PME-5.jpg',
-    alt: 'Illustration : Julien fait le point mensuel autour d\'un café avec son accompagnateur, à une petite table près de la fenêtre',
-  },
-  {
-    heure: '17 h 00',
-    titre: 'Et ce soir, Julien rentre tôt.',
-    texte: 'Parlons de votre cas, avec vos vrais dossiers.',
-    cta: { label: 'Prendre rendez-vous', href: '/contact/' },
-    fichier: 'PME-6.jpg',
-    alt: 'Illustration : Julien a quitté son bureau à 17 h et marche dans une rue pavée, veste sur le bras et sacoche à l\'épaule, détendu',
-  },
-];
-
-const scenes = scenesData.map(({ fichier, ...s }) => ({
-  ...s,
-  image: imagesScenes[`../../assets/pme/${fichier}`].default,
-}));
-
-// Scènes 1 à 3 en plein écran : repères posés sur l'image (x, y en % de l'image 16:9) ;
-// marche : x du torse de Julien au départ et à l'arrivée, en px du décor 1280×720
-const plans = [
-  {
-    ...scenes[0],
-    image: imageSoir,
-    alt: 'Illustration : Julien, dirigeant de PME, encore à son bureau à 19 h, la tête dans la main devant des piles de devis, l\'open space éteint derrière la vitre',
-    ton: 'souci' as const,
-    reperes: [
-      { x: 50, y: 67, label: 'Devis sans relance', cote: 'haut' as const },
-      { x: 62, y: 70, label: 'Mails en attente', cote: 'haut' as const },
-      { x: 78, y: 76, label: 'Factures à classer', cote: 'droite' as const },
-    ],
-  },
-  {
-    ...scenes[1],
-    image: imageMatin,
-    vide: imageMatinVide,
-    avant: '/video-pme/pme-2-bureau.webp',
-    marche: { de: 1460, vers: 620 },
-    alt: 'Illustration : le matin, Julien, debout à son bureau, relit une feuille avant de la ranger ; des boîtes d\'archives se remplissent devant lui',
-    ton: 'outil' as const,
-    reperes: [
-      { x: 45, y: 81, label: 'Relances de devis préparées', cote: 'droite' as const, href: '/offres/#relances' },
-      { x: 70, y: 44, label: 'Réponses retrouvées par votre IA privée', cote: 'droite' as const, href: '/ia-privee/' },
-      { x: 67, y: 76, label: 'Documents triés et rangés', cote: 'droite' as const, href: '/accompagnement/' },
-    ],
-  },
-  {
-    ...scenes[2],
-    image: imageAssis,
-    vide: imageAssisVide,
-    avant: '/video-pme/pme-3-bureau.webp',
-    marche: { de: 620, vers: 880 },
-    alt: 'Illustration : en milieu de matinée, Julien, assis à son bureau, lit sur sa tablette la réponse de son assistant IA et sourit',
-    ton: 'outil' as const,
-    reperes: [
-      { x: 64, y: 61, label: 'Réponse tirée de vos documents', cote: 'haut' as const, href: '/ia-privee/' },
-    ],
-  },
-];
-
-// Scènes 4 à 6 : ancienne présentation, en attendant le même traitement
-const suite = scenes.slice(3);
-const videos = [4, 5].map((n) => `/video-pme/t${n}.mp4`);
-
 // Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
 const parcoursSteps = [
   {
@@ -230,22 +113,13 @@ const faqLd = {
   <Header />
 
   <main class="flex-1">
-    <!-- ============================================================ -->
-    <!-- 0 · LA JOURNÉE DE JULIEN (personnage fictif), vidéos au scroll sur ordinateur -->
-    <!-- ============================================================ -->
-    <Immersion
-      label="Une journée type de Julien, dirigeant de PME"
-      plans={plans}
-      marcheur={{ src: '/video-pme/julien-marche.webp', images: 12, colonnes: 6, largeur: 376, hauteur: 552, torse: 243, echelle: 1.25, haut: 54, pas: 6.2 }}
-      horloge={['19:00', '08:30', '10:15']}
-      transition="scene-pme"
-      mention="Julien est un personnage fictif, imaginé pour illustrer une journée type."
-    />
-    <Journee
-      label="La suite de la journée de Julien"
-      etapes={suite}
-      videos={videos}
-    />
+    <div class="bg-cream px-4 sm:px-6 lg:px-8 pt-32 pb-4">
+      <div class="max-w-7xl mx-auto"><div class="max-w-3xl">
+        <p class="font-display text-sm font-semibold uppercase tracking-widest text-ink-blue mb-4">PME · avec une équipe</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">Les outils IA pour les PME de la Sarthe</h1>
+        <p class="text-lg sm:text-xl text-ink-soft leading-relaxed">Vos documents rangés et interrogeables, vos devis relancés, vos équipes formées, un point chaque mois. On commence par un diagnostic sur un cas réel de votre entreprise.</p>
+      </div></div>
+    </div>
 
     <!-- ============================================================ -->
     <!-- 1 · PARCOURS C1→C4, vidéo, encart, chips -->

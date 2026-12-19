@@ -54,12 +54,12 @@ Locked-off tripod shot, no camera movement, no zoom, no pan. A cluttered office 
 
 **Si Veo tient mal : découper en 2 clips (recommandé)**
 
-**T1-2a (3 s, sortie à droite, décor D-SOIR).** Image de départ (à générer) : `I-T1-2a.png` = la même que `I-T1-2.png` ci-dessus.
+**T1-2a (8 s, sortie à droite, décor D-SOIR) : le clip qui suit S1-dans.** Image de départ : `I-T1-2.png`, déjà dans le dossier PME (dernière image exacte de S1-dans : la raccord est parfait, rien à générer dans Gemini). Dans Flow : « Image vers vidéo », cette image en première image, pas d'image de fin.
 
 ```
-Locked-off tripod shot, no camera movement, no zoom, no pan. Same night office as the start frame, 16:9. The 42-year-old Frenchman (short dark brown hair side-parted greying at temples, trimmed salt-and-pepper stubble, thin black rectangular glasses, navy crew-neck wool sweater with white shirt collar, beige chinos, white leather sneakers, brown leather strap watch on left wrist) stands at the centre of the desk (50% of the width) with a stack of papers under his arm. He walks slowly and naturally to the right, behind the desk, and exits the frame at the right edge by 2.5 s. The last half second shows the empty room, nobody in the frame. Face constant, no sliding feet. No text, no numbers, no logo, no sound, no music.
+Locked-off tripod shot, no camera movement, no zoom, no pan. Continue exactly from the start frame: the same night office, same lighting, same objects in the same places. The man standing behind the desk at the centre of the frame, holding a stack of papers against his chest with his right hand, turns calmly toward the right. 0-1 s: he turns his body to the right. 1-6 s: he walks slowly and naturally to the right, behind the desk, in front of the tall window, passing behind the round table, and fully exits the frame at the right edge by 6 s, still holding the papers. 6-8 s: the room is completely empty, nobody in the frame, nothing moves. Steady pace, feet do not slide, his face, glasses, sweater and watch stay identical. The desk, lamp, chair and papers on the desk do not move. No readable text, no numbers, no logo. No sound, no music.
 ```
-Rejet en plus : il ne sort pas complètement ; la pile disparaît avant la sortie. Fichier : `T1-2a.mp4`.
+Rejet en plus : il ne sort pas complètement avant 6,5 s ; la pile disparaît avant la sortie ; la chaise ou les papiers du bureau bougent ; la lumière change. Fichier : `T1-2a.mp4`.
 
 **T1-2b (3 s, retour par la gauche, décor D-JOUR, car c'est le matin).** Image de départ, à générer dans Gemini puis à enregistrer sous `I-T1-2b.png` (pièces jointes : D-JOUR.jpeg, FICHE.png), Julien à peine entré par la porte vitrée.
 
@@ -72,7 +72,7 @@ Locked-off tripod shot, no camera movement, no zoom, no pan. A bright office in 
 ```
 Rejet en plus : la pile posée n'est pas sur le bureau ; il s'arrête à plus de 3 % de 62 %. Fichier : `T1-2b.mp4`.
 
-**Rejet (T1-2 entier)** : la seconde vide contient quelqu'un ; la lumière change pendant le clip ; il revient par la droite ou le haut. Fichier : `T1-2.mp4` (ou `T1-2a.mp4` + `T1-2b.mp4`). Dépôt : `recit-pme/videos/`.
+**Rejet (T1-2 entier)** : la seconde vide contient quelqu'un ; la lumière change pendant le clip ; il revient par la droite ou le haut. Fichier : `T1-2.mp4` (ou `T1-2a.mp4` + `T1-2b.mp4`). Dépôt : le dossier PME unique.
 
 ---
 

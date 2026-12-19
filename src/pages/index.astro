@@ -1,5 +1,5 @@
 ---
-import { Image, Picture, getImage } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import photoDavid from '../assets/david-ollivier.jpg';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
@@ -7,9 +7,6 @@ import Footer from '../components/Footer.astro';
 import Recit from '../components/accueil/Recit.astro';
 import imagePme from '../assets/pme/PME-1-depart.jpg';
 import imageTpe from '../assets/tpe/TPE-1.jpg';
-
-// Même jeu d'images que la scène 1 de /pme/ : préchargé au survol de la carte, pour que la transition arrive sur une photo déjà là
-const scenePme = await getImage({ src: imagePme, widths: [480, 768, 1024, 1280, 1920], format: 'avif', quality: 75 });
 
 // Deux portes : la PME avec une équipe, l'artisan ou l'indépendant
 const choix = [
@@ -21,7 +18,7 @@ const choix = [
     titre: 'Je dirige une PME',
     texte: 'Vos documents rangés et interrogeables, vos devis relancés, vos équipes formées, un point chaque mois.',
     outils: ['IA privée', 'Relances de devis', 'Suivi mensuel', 'PilotAI'],
-    cta: 'Voir la version PME',
+    cta: 'Voir les outils PME',
   },
   {
     href: '/tpe/',
@@ -78,8 +75,8 @@ const gratuits = [
 
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
           {choix.map((c, i) => (
-            <a href={c.href} style={`--d:${i === 0 ? 0.55 : 0.68}s`} data-precharge={c.href === '/pme/' ? scenePme.srcSet.attribute : undefined} class="cascade-carte group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
-              <div class="overflow-hidden" style={c.href === '/pme/' ? 'view-transition-name:scene-pme' : undefined}>
+            <a href={c.href} style={`--d:${i === 0 ? 0.55 : 0.68}s`} class="cascade-carte group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
+              <div class="overflow-hidden">
                 <Picture
                   src={c.image}
                   alt={c.alt}
@@ -200,23 +197,4 @@ const gratuits = [
   <style is:global>
     @view-transition { navigation: auto; }
   </style>
-  <script>
-    document.querySelectorAll<HTMLAnchorElement>('[data-precharge]').forEach((a) => {
-      const precharger = () => {
-        if (a.dataset.fait) return;
-        a.dataset.fait = '1';
-        const page = document.createElement('link');
-        page.rel = 'prefetch';
-        page.href = a.href;
-        const image = document.createElement('link');
-        image.rel = 'preload';
-        image.as = 'image';
-        image.type = 'image/avif';
-        image.setAttribute('imagesrcset', a.dataset.precharge!);
-        image.setAttribute('imagesizes', '100vw');
-        document.head.append(page, image);
-      };
-      ['pointerenter', 'focus', 'touchstart'].forEach((ev) => a.addEventListener(ev, precharger, { once: true, passive: true }));
-    });
-  </script>
 </Layout>
