@@ -364,6 +364,10 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
     };
     const lancer = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(apres, { timeout: 2000 }) : setTimeout(apres, 300));
     if (document.readyState === 'complete') lancer();
-    else window.addEventListener('load', () => { pagePrete = true; rendu(); lancer(); }, { once: true });
+    else window.addEventListener('load', () => {
+      const decor = calques.filter((k) => k.img.src).map((k) => k.img.decode().catch(() => {}));
+      Promise.all(decor).then(() => { pagePrete = true; rendu(); });
+      lancer();
+    }, { once: true });
   }
 </script>
