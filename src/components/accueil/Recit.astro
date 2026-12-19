@@ -23,7 +23,7 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
           </figure>
           <div class="recit-carte">
             <p class="recit-kicker">{s.kicker}</p>
-            <h2 class="recit-titre">{s.titre}</h2>
+            {i === 0 ? <h1 class="recit-titre">{s.titre}</h1> : <h2 class="recit-titre">{s.titre}</h2>}
             <p class="recit-texte">{s.texte}</p>
             {s.discret && <p class="recit-discret">{s.discret}</p>}
           </div>
