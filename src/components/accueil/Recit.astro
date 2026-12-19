@@ -232,7 +232,7 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
       img.decoding = 'async';
       couche(c.couche).append(img);
       const charge = () => { img.src = base + c.src; };
-      if (i === 0) charge();
+      if (i === 0 || interp(c.opacite, 0) > 0.01) charge();
       return { c, img, charge, dernier: -1 };
     });
 
@@ -249,12 +249,12 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
       return { s, canvas, ctx: canvas.getContext('2d')!, dernier: -1, pret: false };
     });
 
-    // Le récit ouvre la page : la première image d'une séquence visible dès l'arrivée part tout de suite, sans attendre le préchargement
+    // Le récit ouvre la page : décor de départ et première image des séquences partent tout de suite ; les séquences n'apparaissent qu'au chargement de la page, pour ne jamais flotter sans leur décor
+    let pagePrete = document.readyState === 'complete';
     sequences.forEach((q) => {
       if (q.s.debut > 0) return;
       const im = new Image();
       cache.set(q.s.dossier + q.s.motif + 0, im);
-      im.onload = () => { if (q.dernier === -1) rendu(); };
       im.src = url(q.s, 0);
     });
 
@@ -300,7 +300,7 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
       });
 
       sequences.forEach((q) => {
-        const dedans = t >= q.s.debut && t <= q.s.fin;
+        const dedans = pagePrete && t >= q.s.debut && t <= q.s.fin;
         q.canvas.style.visibility = dedans ? 'visible' : 'hidden';
         if (!dedans) return;
         const avance = (t - q.s.debut) / (q.s.fin - q.s.debut);
@@ -364,6 +364,6 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
     };
     const lancer = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(apres, { timeout: 2000 }) : setTimeout(apres, 300));
     if (document.readyState === 'complete') lancer();
-    else window.addEventListener('load', lancer, { once: true });
+    else window.addEventListener('load', () => { pagePrete = true; rendu(); lancer(); }, { once: true });
   }
 </script>
