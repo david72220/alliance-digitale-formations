@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "base": "/recit/pme/",
+  "ecrans": 8,
+  "cadre": 1.12,
+  "ratio": 1.7778,
+  "parallaxe": { "L0": 0.5, "L1": 1, "L2": 1, "L3": 1.5, "L4": 2.5, "L5": 2.5, "L6": 5 },
+  "calques": [
+    { "id": "fenetre-soir", "couche": "L0", "src": "calques/L0-fenetre-soir.webp", "opacite": [[0, 1], [1.7, 1], [2.3, 0]] },
+    { "id": "fenetre-jour", "couche": "L0", "src": "calques/L0-fenetre-jour.webp", "opacite": [[1.7, 0], [2.3, 1], [4.7, 1], [5.3, 0]] },
+    { "id": "fenetre-dore", "couche": "L0", "src": "calques/L0-fenetre-dore.webp", "opacite": [[4.7, 0], [5.3, 1], [8, 1]] },
+    { "id": "decor-soir", "couche": "L1", "src": "calques/L1-fond-soir.webp", "opacite": [[0, 1], [1.7, 1], [2.3, 0]] },
+    { "id": "decor-jour", "couche": "L1", "src": "calques/L1-fond-jour.webp", "opacite": [[1.7, 0], [2.3, 1], [4.7, 1], [5.3, 0]] },
+    { "id": "decor-dore", "couche": "L1", "src": "calques/L1-fond-dore.webp", "opacite": [[4.7, 0], [5.3, 1], [8, 1]] },
+    { "id": "bureau-soir", "couche": "L5", "src": "calques/L5-bureau-soir.webp", "opacite": [[0, 1], [1.7, 1], [2.3, 0]] },
+    { "id": "bureau-jour", "couche": "L5", "src": "calques/L5-bureau-jour.webp", "opacite": [[1.7, 0], [2.3, 1], [4.7, 1], [5.3, 0]] },
+    { "id": "bureau-dore", "couche": "L5", "src": "calques/L5-bureau-dore.webp", "opacite": [[4.7, 0], [5.3, 1], [8, 1]] },
+    { "id": "plante", "couche": "L6", "src": "calques/L6-plante.webp", "opacite": [[0, 1], [8, 1]] }
+  ],
+  "sequences": [
+    {
+      "id": "julien-sort-1",
+      "couche": "L4",
+      "dossier": "provisoire/julien-marche/",
+      "motif": "img-%03d.webp",
+      "images": 12,
+      "fps": 12,
+      "cycles": 2,
+      "debut": 1.5,
+      "fin": 2.05,
+      "x": [[1.5, 56], [2.05, 112]],
+      "bas": 7.7,
+      "hauteur": 62
+    },
+    {
+      "id": "julien-entre-1",
+      "couche": "L4",
+      "dossier": "provisoire/julien-marche/",
+      "motif": "img-%03d.webp",
+      "images": 12,
+      "fps": 12,
+      "cycles": 2,
+      "debut": 2.05,
+      "fin": 2.5,
+      "x": [[2.05, -12], [2.5, 44]],
+      "bas": 7.7,
+      "hauteur": 62
+    },
+    {
+      "id": "julien-sort-2",
+      "couche": "L4",
+      "dossier": "provisoire/julien-marche/",
+      "motif": "img-%03d.webp",
+      "images": 12,
+      "fps": 12,
+      "cycles": 2,
+      "debut": 4.5,
+      "fin": 5.05,
+      "x": [[4.5, 56], [5.05, 112]],
+      "bas": 7.7,
+      "hauteur": 62
+    },
+    {
+      "id": "julien-entre-2",
+      "couche": "L4",
+      "dossier": "provisoire/julien-marche/",
+      "motif": "img-%03d.webp",
+      "images": 12,
+      "fps": 12,
+      "cycles": 2,
+      "debut": 5.05,
+      "fin": 5.5,
+      "x": [[5.05, -12], [5.5, 44]],
+      "bas": 7.7,
+      "hauteur": 62
+    }
+  ],
+  "flou": [[6.8, 0], [7.5, 7]],
+  "voile": [[6.8, 0], [7.5, 0.88]],
+  "scenes": [
+    {
+      "id": "s1",
+      "encre": "rouge",
+      "cle": "provisoire/d-soir.webp",
+      "mobile": "provisoire/d-soir-1280.webp",
+      "alt": "Illustration : le bureau de Julien le soir, une lampe allumée sur un bureau couvert de piles de papiers et de notes.",
+      "visible": [[0, 1], [1.3, 1], [1.5, 0]],
+      "kicker": "Le soir",
+      "titre": "Le dernier à éteindre",
+      "texte": "Il fait nuit. Julien est encore là, entre les devis à finir, les factures à pointer et ce document introuvable."
+    },
+    {
+      "id": "s2",
+      "encre": "bleu",
+      "cle": "provisoire/d-jour.webp",
+      "mobile": "provisoire/d-jour-1280.webp",
+      "alt": "Illustration : le même bureau en journée, les documents rangés et une pièce lumineuse.",
+      "visible": [[2.3, 0], [2.6, 1], [4.3, 1], [4.5, 0]],
+      "kicker": "La journée",
+      "titre": "Le bureau respire",
+      "texte": "Avec Alliance Digitale, vos documents sont rangés, votre assistant répond en citant ses sources, et les devis sont relancés au bon moment. Julien a enfin du temps pour ses clients.",
+      "discret": "Vos données restent sous votre contrôle, selon l'architecture retenue."
+    },
+    {
+      "id": "s3",
+      "encre": "vert",
+      "cle": "provisoire/d-dore.webp",
+      "mobile": "provisoire/d-dore-1280.webp",
+      "alt": "Illustration : le bureau rangé en fin d'après-midi, dans une lumière dorée.",
+      "visible": [[5.3, 0], [5.6, 1], [6.6, 1], [6.9, 0]],
+      "kicker": "La fin de journée",
+      "titre": "Ce soir, il rentre tôt",
+      "texte": "La journée est faite. Julien ferme la porte, l'esprit léger."
+    }
+  ],
+  "cta": {
+    "id": "cta",
+    "encre": "bleu",
+    "visible": [[6.9, 0], [7.4, 1], [8, 1]],
+    "titre": "Et chez vous ?",
+    "texte": "Parlons de votre quotidien, sans engagement.",
+    "bouton": { "label": "Diagnostic offert de 30 min", "href": "/contact/" },
+    "liens": [
+      { "label": "IA privée", "href": "/ia-privee/" },
+      { "label": "IA qui rapporte du CA", "href": "/offres/#relances" },
+      { "label": "Suivi mensuel", "href": "/offres/#suivi" }
+    ],
+    "mention": "Julien et la consultante sont des personnages fictifs. Information générale, pas un conseil juridique."
+  }
+}
