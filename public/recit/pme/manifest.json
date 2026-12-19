@@ -19,6 +19,20 @@
   ],
   "sequences": [
     {
+      "id": "s1-dans",
+      "couche": "L5",
+      "dossier": "clips/s1-dans/",
+      "motif": "img-%03d.webp",
+      "images": 120,
+      "fps": 12,
+      "cycles": 1,
+      "debut": 0,
+      "fin": 1.5,
+      "x": [[0, 50.16], [1.5, 50.16]],
+      "bas": 9.72,
+      "hauteur": 71.39
+    },
+    {
       "id": "julien-sort-1",
       "couche": "L4",
       "dossier": "provisoire/julien-marche/",
@@ -28,7 +42,7 @@
       "cycles": 2,
       "debut": 1.5,
       "fin": 2.05,
-      "x": [[1.5, 56], [2.05, 112]],
+      "x": [[1.5, 50.16], [2.05, 112]],
       "bas": 7.7,
       "hauteur": 62
     },
