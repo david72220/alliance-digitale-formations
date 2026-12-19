@@ -9,9 +9,8 @@ const T = {
   // Rouge Alliance (accent principal du logo)
   red: "#9E2114",
   redLight: "rgba(158,33,20,0.12)",
-  redDark: "#7a190f",
   // Texte rouge lisible sur fond sombre (WCAG AA ≥ 4.5:1)
-  redText: "#F26B5C",
+  redText: "#D65744",
   // Bleu Alliance
   blue: "#3b97d3",
   blueLight: "rgba(59,151,211,0.12)",
@@ -221,7 +220,7 @@ export default function App(){
           <h2 style={{fontFamily:"'Space Grotesk'",fontSize:"clamp(22px,3vw,30px)",fontWeight:700,color:T.white,marginBottom:10}}>Combien de temps perdez-vous chaque mois ?</h2>
           <p style={{fontSize:14,color:T.textMuted,marginBottom:24,lineHeight:1.6}}>Un appel de 30 minutes suffit pour identifier ce qui peut être automatisé chez vous. C'est gratuit et sans engagement.</p>
           <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="/contact/" style={{background:`linear-gradient(135deg,${T.red} 0%,${T.redDark} 100%)`,color:"#fff",border:"none",padding:"12px 24px",borderRadius:8,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk'",textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8}}>Réserver mon audit gratuit →</a>
+            <a href="/contact/" style={{background:T.red,color:"#fff",border:"none",padding:"12px 24px",borderRadius:8,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk'",textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8}}>Réserver mon audit gratuit →</a>
             <a href="tel:0686943489" style={{background:T.bgCard,color:T.text,border:`1px solid ${T.border}`,padding:"12px 20px",borderRadius:8,fontSize:14,fontWeight:600,textDecoration:"none",fontFamily:"inherit",display:"inline-flex",alignItems:"center"}}>06 86 94 34 89</a>
           </div>
           <p style={{fontSize:10,color:T.textDim,marginTop:16}}>Alliance Digitale — Automatisation, IA et digitalisation pour PME · Sarthe & Pays de la Loire</p>

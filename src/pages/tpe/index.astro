@@ -1,0 +1,156 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Journee from '../../components/accueil/Journee.astro';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/tpe/TPE-*.jpg', { eager: true });
+const image = (n: number) => images[`../../assets/tpe/TPE-${n}.jpg`].default;
+
+// Vidéos de transition TPE à venir : sans elles, l'image change à mi-chemin du scroll
+const etapes = [
+  {
+    heure: '19 h 00',
+    as: 'h1' as const,
+    kicker: 'Artisans, indépendants et TPE de la Sarthe',
+    titre: 'Seul à tout gérer, encore à 19 h ?',
+    texte: "Devis, factures, appels manqués, mails : quand on travaille seul, tout repose sur vous. Des outils simples peuvent reprendre une partie de la charge, à la taille de votre activité.",
+    cta: { label: 'Réserver mon diagnostic offert de 30 min', href: '/contact/' },
+    ctaSecondaire: { label: 'Voir les solutions', href: '#solutions' },
+    note: 'Sans engagement.',
+    image: image(1),
+    alt: 'Illustration : un indépendant seul à son bureau le soir, dans une pièce aux murs de pierre, devant ses classeurs',
+  },
+  {
+    heure: '08 h 30',
+    titre: 'Vos papiers, rangés une bonne fois.',
+    texte: 'Tickets, factures, devis : pris en photo, classés et retrouvés quand il le faut. Vos comptes se tiennent au fil de l\'eau, sans soirée de rattrapage.',
+    cta: { label: 'Découvrir Compte Perso', href: '/compte-perso/' },
+    image: image(2),
+    alt: 'Illustration : le matin, l\'indépendant range ses classeurs sur l\'étagère, le bureau dégagé',
+  },
+  {
+    heure: '10 h 15',
+    titre: 'Vous êtes occupé ? Votre assistant répond.',
+    texte: 'Un standardiste IA répond à vos clients à toute heure, filtre les demandes et vous transmet l\'essentiel.',
+    cta: { label: 'Voir le standardiste IA', href: '/sites-web-artisans/' },
+    image: image(3),
+    alt: 'Illustration : l\'indépendant lit sur son ordinateur portable ce que son assistant a préparé',
+  },
+  {
+    heure: '14 h 40',
+    titre: 'Vos anciens clients reviennent.',
+    texte: 'Un message écrit à votre nom part vers les clients qui ne sont pas revenus depuis longtemps. Ceux qui ont besoin de vous rappellent.',
+    cta: { label: 'Découvrir Second Souffle', href: '/second-souffle/' },
+    image: image(4),
+    alt: 'Illustration : l\'indépendant, debout près de la fenêtre, au téléphone avec un client, un devis à la main',
+  },
+  {
+    heure: '16 h 00',
+    titre: 'Pendant le café, votre site prend les rendez-vous.',
+    texte: 'Un site rapide et propre sur téléphone, où vos clients trouvent vos infos et réservent seuls. Il est à vous.',
+    cta: { label: 'Voir nos sites', href: '/sites-web-artisans/' },
+    image: image(5),
+    alt: 'Illustration : l\'indépendant rit autour d\'un café avec son accompagnateur, assis à son bureau',
+  },
+  {
+    heure: '17 h 00',
+    titre: 'Et ce soir, il rentre tôt.',
+    texte: 'Parlons de votre activité, avec vos vrais dossiers.',
+    cta: { label: 'Prendre rendez-vous', href: '/contact/' },
+    image: image(6),
+    alt: 'Illustration : l\'indépendant referme la porte de son local à 17 h, dans une rue pavée, sacoche à l\'épaule et manteau sur le bras',
+  },
+];
+
+// Prix et descriptions identiques à l'ancien accueil et à /nos-solutions/
+const solutions = [
+  { nom: 'Site Vitrine', desc: 'Un site rapide et propre sur téléphone, à vous pour toujours.', prix: '690 €', href: '/sites-web-artisans/', img: '/images/solutions/site-vitrine.webp' },
+  { nom: 'Site Capture', desc: 'Vos clients réservent seuls pendant que vous êtes sur chantier.', prix: '990 € + 39 €/mois', href: '/sites-web-artisans/', img: '/images/solutions/site-capture.webp' },
+  { nom: 'Standardiste IA', desc: 'Un assistant qui répond 24 h/24 et filtre les demandes.', prix: '1 490 € + 79 €/mois', href: '/sites-web-artisans/', img: '/images/solutions/standardiste-ia.webp' },
+  { nom: 'Second Souffle', desc: 'Vos anciens clients reviennent : on leur écrit à votre nom.', prix: 'À partir de 290 €', href: '/second-souffle/', img: '/images/solutions/second-souffle.webp' },
+  { nom: 'Compte Perso', tag: 'Nouveau', desc: 'Vos comptes tenus à la photo de ticket près.', prix: '9,90 €/mois', href: '/compte-perso/', img: '/images/solutions/compte-perso.webp' },
+];
+
+const gratuits = [
+  { href: '/securite-ia/', titre: 'Sécurité des documents', texte: 'Avant de confier un document à une IA, vérifiez le risque en 2 minutes.' },
+  { href: '/challenge/', titre: 'Challenge IA 5 jours', texte: 'Cinq jours pour prendre l\'IA en main, à votre rythme.' },
+  { href: '/ressources/', titre: 'Micro-cours', texte: 'IA, automatisation et cybersécurité, avec exercice et corrigé.' },
+];
+---
+
+<Layout
+  title="Artisans et indépendants en Sarthe | Alliance Digitale"
+  description="Artisans, indépendants et TPE de la Sarthe : un site qui prend les rendez-vous, un standardiste IA, vos anciens clients relancés, vos comptes tenus. Diagnostic offert de 30 min."
+  theme="clair"
+>
+  <Header />
+
+  <main class="flex-1">
+    <Journee
+      label="Une journée type d'un indépendant"
+      etapes={etapes}
+      mention="Personnage fictif, imaginé pour illustrer une journée type."
+    />
+
+    <section data-cv id="solutions" aria-labelledby="titre-solutions" class="bg-sand scroll-mt-28 py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-10" data-reveal>
+          <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Nos solutions</p>
+          <h2 id="titre-solutions" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">Des outils à la taille de votre activité, des prix clairs</h2>
+          <p class="text-ink-soft leading-relaxed">Chaque outil se prend seul. On commence par celui qui vous fait gagner le plus de temps.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal>
+          {solutions.map((s) => (
+            <a href={s.href} class="group block rounded-2xl overflow-hidden bg-white border border-line shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
+              <div class="relative">
+                <img src={s.img} alt={`Illustration ${s.nom}`} width="1024" height="768" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover" />
+                {s.tag && <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ad-red text-white text-[11px] font-bold uppercase tracking-wider">{s.tag}</span>}
+              </div>
+              <div class="p-4">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-display text-lg font-semibold text-ink">{s.nom}</h3>
+                  <span class="shrink-0 text-xs font-bold text-ink-blue">{s.prix}</span>
+                </div>
+                <p class="mt-1 text-sm text-ink-soft leading-snug">{s.desc}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p class="mt-6"><a href="/nos-solutions/" class="text-sm font-semibold text-ink-blue hover:text-ink transition-colors">Toutes nos solutions →</a></p>
+      </div>
+    </section>
+
+    <section data-cv aria-labelledby="titre-gratuit" class="bg-cream py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Gratuit</p>
+        <h2 id="titre-gratuit" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-8">Commencez sans rien payer</h2>
+        <div class="grid sm:grid-cols-3 gap-5">
+          {gratuits.map((g) => (
+            <a href={g.href} class="group block rounded-2xl border border-line bg-white shadow-sm p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+              <h3 class="font-display text-lg font-bold text-ink mb-2 group-hover:text-ink-blue transition-colors">{g.titre}</h3>
+              <p class="text-sm text-ink-soft leading-relaxed">{g.texte}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-16 text-center" data-reveal>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-6">On regarde ensemble ce qui vous prend le plus de temps ?</h2>
+          <p class="text-ink-soft text-lg mb-8">30 minutes offertes, sans engagement, pour repérer l'outil qui vous soulage en premier.</p>
+          <a href="/contact/" class="btn-primary text-base px-8 py-4">Prendre rendez-vous</a>
+          <p class="mt-6 text-sm text-ink-soft">Vous avez une équipe ? <a href="/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir la version PME</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <style>
+    section[data-cv] {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px;
+    }
+  </style>
+</Layout>
