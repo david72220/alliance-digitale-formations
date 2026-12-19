@@ -65,13 +65,15 @@ for (const page of ['accompagnement', 'contact', 'equipe']) {
   }
 }
 
-// Chatbot sur Ollama cloud (États-Unis, sans DPA) : politique exacte (avertissement du chat vérifié plus bas sur l'accueil).
+// Chatbot sur Scaleway Generative APIs (Paris) : politique exacte, plus aucune trace d'Ollama (mention du chat vérifiée plus bas sur l'accueil).
 const privacy = join(DIST, 'politique-de-confidentialite/index.html');
 if (existsSync(privacy)) {
   const p = readFileSync(privacy, 'utf8');
-  if (/exploité par Alliance Digitale/.test(p)) fail('confidentialité : « serveur exploité par Alliance Digitale » inexact (Ollama cloud)');
-  if (!/Ollama Inc\.[^<]{0,40}États-Unis/.test(p)) fail('confidentialité : Ollama Inc. (États-Unis) non nommé');
-  if (!/ni garanties de transfert/.test(p)) fail('confidentialité : absence de garanties de transfert Ollama non indiquée');
+  if (/exploité par Alliance Digitale/.test(p)) fail('confidentialité : « serveur exploité par Alliance Digitale » inexact (chatbot chez Scaleway)');
+  if (!/Scaleway SAS \(France\)/.test(p)) fail('confidentialité : Scaleway SAS (France) non nommé parmi les prestataires');
+  if (!/deux semaines/.test(p)) fail('confidentialité : exception de conservation Scaleway (deux semaines) non indiquée');
+  if (/Ollama/.test(p)) fail('confidentialité : mention Ollama restante');
+  if (/ZDR|rétention zéro|Zero Data Retention/i.test(p)) fail('confidentialité : ZDR interdit sur le site');
 } else fail('page manquante : politique-de-confidentialite/index.html');
 
 for (const page of ['ia-privee/index.html', 'offres/index.html']) {
@@ -95,7 +97,8 @@ const tpeFichier = join(DIST, 'tpe/index.html');
 const tpe = existsSync(tpeFichier) ? readFileSync(tpeFichier, 'utf8') : '';
 if (!tpe) fail('page manquante : tpe/index.html');
 else if (nbSections(tpe) > 6) fail(`tpe : ${nbSections(tpe)} sections (attendu ≤ 6)`);
-if (!/Ne saisissez aucune donnée personnelle/.test(home)) fail('chatbot : avertissement « aucune donnée personnelle » absent');
+if (!/Messages traités en France par Scaleway/.test(home)) fail('chatbot : mention « traités en France par Scaleway » absente');
+if (/Ollama|traités aux États-Unis/.test(home)) fail('chatbot : mention Ollama ou États-Unis restante sur l\'accueil');
 // L'accueil aiguille vers /pme/ : la version PME porte le parcours, la FAQ et les mentions.
 const pmeFichier = join(DIST, 'pme/index.html');
 const pme = existsSync(pmeFichier) ? readFileSync(pmeFichier, 'utf8') : '';
