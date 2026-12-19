@@ -65,9 +65,10 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
     background: var(--nuit);
     color: var(--creme);
     border-radius: 0.5rem;
-    transform: translateY(-200%);
+    clip-path: inset(50%);
+    opacity: 0;
   }
-  .recit-evitement:focus-visible { transform: none; outline: 3px solid #3B97D3; outline-offset: 2px; }
+  .recit-evitement:focus-visible { clip-path: none; opacity: 1; outline: 3px solid #3B97D3; outline-offset: 2px; }
 
   .recit [data-encre="rouge"] { --forme: #9E2114; --titre: #9E2114; --petit: #9E2114; }
   .recit [data-encre="bleu"]  { --forme: #3B97D3; --titre: #1A6FA3; --petit: #1A6FA3; }
@@ -246,6 +247,15 @@ const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
       canvas.style.bottom = `${s.bas}%`;
       couche(s.couche).append(canvas);
       return { s, canvas, ctx: canvas.getContext('2d')!, dernier: -1, pret: false };
+    });
+
+    // Le récit ouvre la page : la première image d'une séquence visible dès l'arrivée part tout de suite, sans attendre le préchargement
+    sequences.forEach((q) => {
+      if (q.s.debut > 0) return;
+      const im = new Image();
+      cache.set(q.s.dossier + q.s.motif + 0, im);
+      im.onload = () => { if (q.dernier === -1) rendu(); };
+      im.src = url(q.s, 0);
     });
 
     const dessiner = (q: (typeof sequences)[number], n: number) => {
