@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
+// Décision de David du 20/12/2026 : Cal.eu masqué pour le moment ; passer à true pour le réafficher.
+const afficherCal = false;
 ---
 
 <Layout
@@ -90,6 +92,7 @@ const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
       </div>
     </div>
 
+    {afficherCal && (
     <div class="agenda">
       <h2>Ou réservez directement un créneau de 30&nbsp;min</h2>
       <div id="cal-mount" data-cal-url={calendlyUrl} class="cal">
@@ -100,6 +103,7 @@ const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
       </div>
       <p class="note">Le calendrier est fourni par Cal.eu et déposera des cookies tiers nécessaires à son fonctionnement.</p>
     </div>
+    )}
   </main>
 
   <Footer />
@@ -134,7 +138,7 @@ const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
     let fleche = false;
 
     const hauteur = () => {
-      scene.style.height = Math.max(...[...etapes, merci].map((e) => e.scrollHeight)) + 'px';
+      scene.style.height = Math.max(...[...etapes, merci].map((e) => e.offsetHeight)) + 'px';
     };
     const afficher = (n: number, focus = true) => {
       etapes.forEach((e, i) => {
@@ -214,7 +218,9 @@ const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
 
     hauteur();
     afficher(0, false);
-    addEventListener('resize', hauteur);
+    // Les fontes chargées après coup et le textarea redimensionnable changent la hauteur des étapes.
+    const suivi = new ResizeObserver(hauteur);
+    [...etapes, merci].forEach((e) => suivi.observe(e));
   }
 </script>
 
