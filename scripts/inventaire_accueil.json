@@ -1,0 +1,64 @@
+{
+  "_source": "Accueil, menu et pied de page de main au 20/12/2026 (commit 1353865) : ce qui doit rester présent après la refonte.",
+  "_ajouts": "ajouts = éléments exigés par la refonte (prix TPE de la maquette, repris de /tpe/) : absents de main, attendus après.",
+  "pages": {
+    "index.html": {
+      "liens": [
+        "/pme/", "/tpe/", "/accompagnement/", "/contact/", "/offres/",
+        "/securite-ia/", "/challenge/", "/ressources/"
+      ],
+      "textes": [
+        "PME · avec une équipe",
+        "TPE · seul ou presque",
+        "IA privée",
+        "Relances de devis",
+        "Suivi mensuel",
+        "PilotAI",
+        "Site vitrine",
+        "Standardiste IA",
+        "Second Souffle",
+        "Compte Perso",
+        "Ce que l'IA peut reprendre dès demain",
+        "Les relances de devis",
+        "Les questions répétées",
+        "Le tri des documents",
+        "Les réunions et le suivi",
+        "Vous gardez la main sur chaque envoi",
+        "ingénieur déployé chez vous (FDE)",
+        "Forward Deployed Engineer",
+        "David Ollivier",
+        "Diagnostic rapide",
+        "Déploiement sur mesure",
+        "Pérennisation",
+        "Prototype fonctionnel + rapport d'opportunités",
+        "Équipes formées + cartographie des processus",
+        "Plan d'évolution + veille mensuelle",
+        "Chaque phase se décide et se facture seule",
+        "Commencez sans rien payer",
+        "Sécurité des documents",
+        "Challenge IA 5 jours",
+        "Micro-cours",
+        "diagnostic offert",
+        "personnages fictifs"
+      ],
+      "ajouts": ["690 €", "990 € + 39 €/mois", "1 490 € + 79 €/mois", "290 €", "9,90 €/mois"],
+      "meta": {
+        "title": "Alliance Digitale : IA et automatisation pour PME en Sarthe",
+        "description_contient": "Sans lien avec alliancedigitale.org"
+      }
+    },
+    "contact/index.html": {
+      "liens": [
+        "/ia-privee/", "/offres/#relances", "/offres/#suivi", "/pilotai/", "/nos-solutions/",
+        "/accompagnement/", "/automatisations/", "/securite-ia/", "/formations/", "/ressources/",
+        "/lexique-ia/", "/challenge/", "/realisations/", "/equipe/", "/contact/",
+        "/offres/", "/zones/", "/mentions-legales/", "/cgv/", "/politique-cookies/",
+        "/politique-de-confidentialite/", "https://fichiers.alliance-digitale.fr/",
+        "https://artificialintelligenceact.eu/", "https://www.cnil.fr/intelligence-artificielle",
+        "https://www.francenum.gouv.fr/", "mailto:contact@alliance-digitale.fr"
+      ],
+      "textes": ["contact@alliance-digitale.fr", "06 86 94 34 89"],
+      "brut": ["cal.eu/alliance-digitale/decouverte-30-min"]
+    }
+  }
+}
