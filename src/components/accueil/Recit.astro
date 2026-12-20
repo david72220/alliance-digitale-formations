@@ -1,17 +1,14 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import imgSoir from '../../assets/accueil/S1b-presque-endormi.webp';
 import imgMethode from '../../assets/accueil/S2-methode.webp';
 import imgCollegues from '../../assets/accueil/S3a-collegues.webp';
 import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 
-// Plan fixe de la scène 3 : son URL ne part qu'en JSON, le script ne la charge qu'en mode animé.
-const fixeVisiteurs = await getImage({ src: imgVisiteurs, format: 'webp', width: 1600, quality: 80 });
-
 // Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
 const config = {
   base: '/recit/accueil/',
-  ecrans: 13,
+  ecrans: 14,
   glisse: 1,
   espace: 0.22,
   fondu: 0.25,
@@ -23,7 +20,7 @@ const config = {
     ] },
     { debut: 9.6, plans: [
       { clip: 's3a', n: 72, debut: 9.6, fin: 11.8 },
-      { image: fixeVisiteurs.src, debut: 11.8, fin: 13 },
+      { clip: 's3b', n: 72, debut: 11.8, fin: 14 },
     ] },
   ],
 };
@@ -117,7 +114,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
             <Picture src={imgVisiteurs} alt="Illustration : Julien accueille deux visiteurs dans son bureau" {...pic} loading="lazy" decoding="async" />
           </figure>
           <div class="recit-textes">
-            <div class="recit-ligne recit-sans-num" data-vis="11.7,0;11.9,1;13,1">
+            <div class="recit-ligne recit-sans-num" data-vis="11.7,0;11.9,1;14,1">
               <p class="recit-kicker">Le bénéfice</p>
               <h2>Plus de temps pour être au service de vos clients</h2>
               <p>Vous recevez, vous écoutez, vous conseillez. L'administratif ne passe plus avant eux.</p>
@@ -206,8 +203,8 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
 
 <script>
   interface Plan {
-    clip?: string; n?: number; image?: string; debut: number; depart?: number; fin: number; fondu?: number;
-    imgs?: (HTMLImageElement | undefined)[]; img?: HTMLImageElement;
+    clip: string; n: number; debut: number; depart?: number; fin: number; fondu?: number;
+    imgs?: (HTMLImageElement | undefined)[];
   }
   interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
   interface Config { base: string; ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[] }
@@ -286,15 +283,14 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     const charger = (s: Scene) => {
       s.chargee = true;
       for (const p of s.plans) {
-        if (p.image) { const im = new Image(); im.onload = demander; im.src = p.image; p.img = im; continue; }
         p.imgs = new Array(p.n);
-        for (const k of ordre(p.n!)) file.push({ p, k });
+        for (const k of ordre(p.n)) file.push({ p, k });
       }
       pomper();
     };
     const liberer = (s: Scene) => {
       s.chargee = false;
-      for (const p of s.plans) { p.imgs = undefined; p.img = undefined; }
+      for (const p of s.plans) p.imgs = undefined;
       file = file.filter((f) => f.p.imgs);
     };
     const gerer = (t: number) => {
@@ -306,10 +302,9 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     };
 
     const cadre = (p: Plan, t: number) => {
-      if (p.image) return p.img?.naturalWidth ? p.img : null;
       const imgs = p.imgs;
       if (!imgs) return null;
-      const n = p.n!;
+      const n = p.n;
       const d0 = p.depart ?? p.debut;
       const k = Math.round(borne((t - d0) / (p.fin - d0)) * (n - 1));
       for (let d = 0; d < n; d++) {
