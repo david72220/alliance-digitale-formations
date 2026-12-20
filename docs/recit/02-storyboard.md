@@ -89,7 +89,7 @@ Fond : décor S3 flouté sous un voile #070D18 à 85 %, sans personnage. Bloc ce
 - Titre (Playfair, blanc) : Et chez vous ?
 - Texte (Inter, blanc) : Parlons de votre quotidien, sans engagement.
 - Bouton, fond #3B97D3, texte #070D18 : Diagnostic offert de 30 min, vers `/contact/`.
-- Trois liens discrets, Inter souligné, blanc 80 % : IA privée (`/ia-privee/`) · IA qui rapporte du CA (`/offres/#relances`) · Suivi mensuel (`/offres/#suivi`).
+- Trois liens discrets, Inter souligné, blanc 80 % : IA privée (`/ia-privee/`) · Relances de devis (`/offres/#relances`) · Suivi mensuel (`/offres/#suivi`).
 - Mention en bas, Inter petit, blanc 70 % : « Julien et la consultante sont des personnages fictifs. Information générale, pas un conseil juridique. »
 Défilement : 1 hauteur d'écran, puis la page continue. Mobile : même bloc sous l'image de S3. Aucun vert à l'écran.
 

@@ -18,7 +18,7 @@ Julien, dirigeant au Mans, passe d'un bureau qui déborde à un bureau qui respi
 | N° | Moment | Ce que fait Julien | Émotion | Offre illustrée |
 |---|---|---|---|---|
 | 1 | Soir tard | Seul, noyé sous les devis, les factures et les dossiers éparpillés | Surchargé, fatigué | Le constat |
-| 2 | Journée | Avec une consultante Alliance Digitale (badge visible), il range : le bureau se vide ; il a du temps pour ses appels et décroche avec le sourire | Soulagement, sourire | IA privée, IA qui rapporte du CA (relances), Suivi mensuel |
+| 2 | Journée | Avec une consultante Alliance Digitale (badge visible), il range : le bureau se vide ; il a du temps pour ses appels et décroche avec le sourire | Soulagement, sourire | IA privée, relances de devis (relances), Suivi mensuel |
 | 3 | Fin d'après-midi | Bureau dégagé, il prend sa veste et part tôt | Content, libre, apaisé | Le dénouement |
 
 Personnage Alliance : consultante fictive, badge Alliance Digitale au cou (le logo réel est incrusté au montage, jamais généré par l'IA).
@@ -46,7 +46,7 @@ Personnage Alliance : consultante fictive, badge Alliance Digitale au cou (le lo
 - **Titre** : Et chez vous ?
 - **Texte** : Parlons de votre quotidien, sans engagement.
 - **Bouton** : Diagnostic offert de 30 min → `/contact/`
-- **Trois liens discrets** : IA privée → `/ia-privee/` · IA qui rapporte du CA → `/offres/#relances` · Suivi mensuel → `/offres/#suivi`
+- **Trois liens discrets** : IA privée → `/ia-privee/` · Relances de devis → `/offres/#relances` · Suivi mensuel → `/offres/#suivi`
 
 Mention : « Julien et la consultante sont des personnages fictifs. Information générale, pas un conseil juridique. »
 
