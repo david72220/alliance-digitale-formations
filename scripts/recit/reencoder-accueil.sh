@@ -1,8 +1,9 @@
 #!/bin/bash
-# Séquences du récit de l'accueil depuis les vidéos sources : N images par clip (réparties sur toute la vidéo), WebP qualité Q.
-# Usage : reencoder-accueil.sh <dossier des V-*-geste.mp4> <dossier sortie> [N=120] [Q=75] [clips="s1b s2a s2b s3a s3b"]
+# Séquences du récit de l'accueil depuis les vidéos sources : N images par clip (réparties sur toute la vidéo), AVIF (AV1, SVT) au CRF donné.
+# Usage : reencoder-accueil.sh <dossier des V-*-geste.mp4> <dossier sortie> [N=120] [CRF=30] [clips="s1b s2a s2b s3a s3b"]
+# lookahead=0 : sans lui, SVT-AV1 met une minute par image fixe.
 set -euo pipefail
-src="$1"; out="$2"; n="${3:-120}"; q="${4:-75}"; clips="${5:-s1b s2a s2b s3a s3b}"
+src="$1"; out="$2"; n="${3:-120}"; crf="${4:-30}"; clips="${5:-s1b s2a s2b s3a s3b}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 for nom in $clips; do
@@ -13,7 +14,8 @@ for nom in $clips; do
   rm -rf "${out:?}/$nom"; mkdir -p "$out/$nom"
   for ((i = 0; i < n; i++)); do
     k=$(( (i * (total - 1) + (n - 1) / 2) / (n - 1) + 1 ))
-    cwebp -quiet -q "$q" -m 6 "$tmp/$(printf '%03d' "$k").png" -o "$out/$nom/$(printf '%03d' $((i + 1))).webp"
+    ffmpeg -v error -nostdin -y -i "$tmp/$(printf '%03d' "$k").png" -c:v libsvtav1 -crf "$crf" -preset 6 -pix_fmt yuv420p \
+      -svtav1-params lookahead=0 "$out/$nom/$(printf '%03d' $((i + 1))).avif" 2>/dev/null
   done
   echo "$nom : $total images source, $n sorties, $(du -sk "$out/$nom" | cut -f1) Ko"
 done

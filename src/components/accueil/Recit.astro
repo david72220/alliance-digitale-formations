@@ -13,7 +13,7 @@ const config = {
   espace: 0.22,
   fondu: 0.25,
   scenes: [
-    { debut: 0, plans: [{ clip: 's1b', n: 120, debut: 0, fin: 3 }] },
+    { debut: 0, plans: [{ clip: 's1b', n: 120, debut: 0, fin: 2.2 }] },
     { debut: 4, plans: [
       { clip: 's2a', n: 120, debut: 4, depart: 4.5, fin: 6.6 },
       { clip: 's2b', n: 120, debut: 6.6, fin: 8.6, fondu: 0.55 },
@@ -26,10 +26,10 @@ const config = {
 };
 
 const problemes = [
-  { vis: '0.75,0;0.9,1;1.25,1;1.4,0', texte: 'Des devis envoyés qui attendent toujours une réponse.' },
-  { vis: '1.35,0;1.5,1;1.85,1;2.0,0', texte: 'Ce document introuvable, cherché pour la troisième fois.' },
-  { vis: '1.95,0;2.1,1;2.45,1;2.6,0', texte: "Les mêmes questions de l'équipe, chaque jour." },
-  { vis: '2.55,0;2.7,1;3.2,1', texte: "Factures, relances, mails\u00a0: l'administratif déborde sur la soirée." },
+  { vis: '0.3,0;0.45,1;0.8,1;0.95,0', texte: 'Des devis envoyés qui attendent toujours une réponse.' },
+  { vis: '0.9,0;1.05,1;1.45,1;1.6,0', texte: 'Ce document introuvable, cherché pour la troisième fois.' },
+  { vis: '1.55,0;1.7,1;2.1,1;2.25,0', texte: "Les mêmes questions de l'équipe, chaque jour." },
+  { vis: '2.2,0;2.35,1;3.2,1', texte: "Factures, relances, mails\u00a0: l'administratif déborde sur la soirée." },
 ];
 
 const etapes = [
@@ -55,7 +55,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
             <Picture src={imgSoir} alt="Illustration : Julien, dirigeant fictif, encore à son bureau le soir, entre deux piles de dossiers" {...pic} loading="eager" decoding="async" />
           </figure>
           <div class="recit-textes">
-            <div class="recit-ligne recit-sans-num" data-vis="0,1;0.65,1;0.8,0">
+            <div class="recit-ligne recit-sans-num" data-vis="0,1;0.18,1;0.3,0">
               <p class="recit-kicker">Le soir</p>
               <p class="recit-grande">Encore au bureau à 19&nbsp;h&nbsp;?</p>
             </div>
@@ -66,7 +66,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
             </ul>
           </div>
         </div>
-        <div class="recit-points" aria-hidden="true" data-vis="0.75,0;0.9,1" data-pas="0.85,1.45,2.05,2.65"><i></i><i></i><i></i><i></i></div>
+        <div class="recit-points" aria-hidden="true" data-vis="0.3,0;0.45,1" data-pas="0.4,1.0,1.65,2.3"><i></i><i></i><i></i><i></i></div>
       </div>
 
       {/* Scène 2 : pas de texte pendant le remplissage du carton (4,6 → 5,45) ni pendant que le bureau se vide (6,6 → 7,15). */}
@@ -213,7 +213,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   const brut = document.getElementById('recit-config')?.textContent;
   // Récit animé seulement sur grand écran et sans mouvement réduit ; sinon aucune image des séquences n'est demandée.
   const anime = window.matchMedia('(min-width: 1024px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (racine && brut && anime) demarrer(racine, JSON.parse(brut) as Config);
+  if (racine && brut && anime) {
+    // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
+    const cfg = JSON.parse(brut) as Config;
+    const essai = new Image();
+    essai.onload = () => demarrer(racine, cfg);
+    essai.src = `${cfg.base}${cfg.scenes[0].plans[0].clip}/001.avif`;
+  }
 
   function demarrer(racine: HTMLElement, cfg: Config) {
     const { ecrans: ECRANS, glisse: GLISSE, espace: ESPACE, fondu: FONDU, scenes: SCENES } = cfg;
@@ -257,11 +263,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
 
     // Chargement progressif : une scène se charge à l'approche et se libère quand on s'en éloigne (cache plafonné à deux scènes environ).
     const plage = SCENES.map((s, i) => [i === 0 ? 0 : s.debut - GLISSE, i < SCENES.length - 1 ? SCENES[i + 1].debut : ECRANS]);
-    const url = (p: Plan, k: number) => `${cfg.base}${p.clip}/${String(k + 1).padStart(3, '0')}.webp`;
-    // Ordre grossier puis fin : la séquence est vite jouable, l'image la plus proche remplace celle qui manque.
+    const url = (p: Plan, k: number) => `${cfg.base}${p.clip}/${String(k + 1).padStart(3, '0')}.avif`;
+    // Début du clip image par image (les premiers crans bougent tout de suite), puis grossier vers fin :
+    // la séquence est vite jouable, l'image la plus proche remplace celle qui manque.
+    const DEBUT_CONTINU = 20;
     const ordre = (n: number) => {
-      const vu = new Set<number>([0, n - 1]);
-      const o = [0, n - 1];
+      const o = [...Array(Math.min(DEBUT_CONTINU, n)).keys(), n - 1];
+      const vu = new Set<number>(o);
       for (const pasK of [12, 6, 3, 1]) for (let k = 0; k < n; k += pasK) if (!vu.has(k)) { vu.add(k); o.push(k); }
       return o;
     };
