@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import photoDavid from '../../assets/david-ollivier.jpg';
+
+// Méthode FDE : 4 phases, chacune avec son livrable (C3 : formulation retenue pour le SEO).
+const phases = [
+  { code: 'C1', titre: 'Diagnostic rapide', texte: "Audit express sur le cas d'usage que vous choisissez, dans votre entreprise.", livrable: "Prototype fonctionnel + rapport d'opportunités" },
+  { code: 'C2', titre: 'Compétences et analyse', texte: 'Formation de vos équipes et analyse de vos processus.', livrable: 'Équipes formées + cartographie des processus' },
+  { code: 'C3', titre: 'Déploiement sur mesure', texte: 'Un assistant sur vos documents, accès selon vos habilitations.', livrable: 'Assistant opérationnel' },
+  { code: 'C4', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.', livrable: "Plan d'évolution + veille mensuelle" },
+];
+---
+
+<section class="bloc" id="methode" data-fond="clair" aria-labelledby="titre-methode">
+  <div class="cadre">
+    <div class="grille">
+      <div class="tete">
+        <p class="kicker" data-revele="monte">Ma méthode&nbsp;: ingénieur déployé chez vous (FDE)</p>
+        <h2 id="titre-methode" data-mots>Logiciels IA et automatisations sur mesure, construits avec vous sur vos vrais dossiers.</h2>
+        <figure class="fondateur" data-revele="monte" style="--d:2">
+          <div class="photo">
+            <Image src={photoDavid} alt="David Ollivier, fondateur d'Alliance Digitale" widths={[120, 240]} sizes="(max-width: 600px) 80px, 120px" width={240} height={240} formats={['avif', 'webp']} quality={78} loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <blockquote><p>Un FDE (<span lang="en">Forward Deployed Engineer</span>) part du terrain&nbsp;: vos documents, vos habitudes, vos outils. Je conçois et j'exploite moi-même les logiciels et les automatisations que je recommande.</p></blockquote>
+            <figcaption>— David Ollivier, fondateur</figcaption>
+          </div>
+        </figure>
+      </div>
+      <div class="parcours">
+        <span class="rail" aria-hidden="true"></span>
+        <span class="fil" aria-hidden="true"></span>
+        <ol class="phases">
+          {phases.map((p, i) => (
+            <li class="phase" data-allume style={`--d:${i}`}>
+              <i class="puce" aria-hidden="true"></i>
+              <span class="code">{p.code}</span>
+              <h3>{p.titre}</h3>
+              <p>{p.texte}</p>
+              <p class="livrable"><strong>Livrable&nbsp;:</strong> {p.livrable}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="pied" data-revele="monte">
+      <p>Chaque phase se décide et se facture seule&nbsp;: vous validez la valeur sur un cas réel avant d'aller plus loin.</p>
+      <a class="lien-fleche" href="/accompagnement/">Le détail du parcours <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grille { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4.5rem; align-items: start; }
+  .tete h2 { margin: .8rem 0 2rem; font: 700 clamp(1.8rem, 3.1vw, 2.7rem)/1.1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.01em; color: var(--fg); }
+  .fondateur { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.4rem; align-items: start; }
+  .photo { width: 7.5rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--a-claire); }
+  .photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--fg-doux); }
+  figcaption { margin-top: .8rem; font: 600 .95rem 'Space Grotesk', Inter, sans-serif; color: var(--kick); }
+  /* Le rail et le fil sont hors de la liste : un <ol> ne contient que des <li> de contenu. */
+  .parcours { position: relative; padding-left: 2.4rem; }
+  .rail, .fil { position: absolute; left: .55rem; top: .6rem; bottom: .6rem; width: 2px; border-radius: 2px; }
+  .rail { background: var(--trait); }
+  .fil { background: var(--a-claire); transform-origin: top; }
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .phase { position: relative; padding: 1.3rem 1.4rem; border-radius: 14px; background: #fff; border: 1px solid #D5E2F3; color: var(--a-texte); }
+  .phase::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 1px solid var(--a-claire); box-shadow: 0 14px 34px rgba(15, 67, 140, .12); }
+  .phase .puce { position: absolute; left: calc(-2.4rem + .55rem - .5rem + 1px); top: 1.65rem; width: 1rem; height: 1rem; box-shadow: 0 0 0 4px var(--a-fond); }
+  .code { font: 700 .9rem/1 'Space Grotesk', Inter, sans-serif; color: var(--a-principale); letter-spacing: .06em; }
+  h3 { margin: .4rem 0 .45rem; font: 700 1.25rem/1.2 'Space Grotesk', Inter, sans-serif; }
+  .phase p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--a-doux-clair); }
+  .phase .livrable { margin-top: .6rem; color: var(--a-texte); }
+  .livrable strong { font-weight: 600; color: var(--a-principale); }
+  .pied { margin-top: 3.2rem; padding-top: 2rem; border-top: 1px solid var(--trait); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+  .pied p { margin: 0; max-width: 44rem; font-size: 1.05rem; line-height: 1.6; }
+  .lien-fleche { display: inline-flex; align-items: center; gap: .5rem; padding-bottom: .15rem; font-weight: 600; color: var(--kick); text-decoration: none; border-bottom: 2px solid var(--a-claire); }
+  .lien-fleche span { transition: transform .25s; }
+  .lien-fleche:hover span { transform: translateX(4px); }
+  @media (max-width: 900px) { .grille { grid-template-columns: 1fr; gap: 3rem; } }
+  @media (max-width: 600px) {
+    .fondateur { grid-template-columns: 5rem 1fr; gap: 1rem; }
+    .photo { width: 5rem; }
+    .parcours { padding-left: 2rem; }
+    .phase .puce { left: calc(-2rem + .55rem - .5rem + 1px); }
+  }
+</style>

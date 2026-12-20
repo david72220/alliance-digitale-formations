@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import imgPme from '../../assets/accueil/S3a-collegues.webp';
+import imgTpe from '../../assets/accueil/S3b-visiteurs.webp';
+
+const fenetres = [
+  {
+    id: 'pme', image: imgPme, alt: 'Illustration : Julien échange avec deux collègues dans son bureau', depuisDroite: false,
+    pastille: 'PME · avec une équipe', titre: 'Plus de temps pour votre équipe',
+    promesse: "Des outils qui s'intègrent à votre organisation et à vos documents, avec un suivi chaque mois.",
+    outils: [
+      { nom: 'IA privée et données propres', desc: "Vos documents mis au propre, puis un assistant qui répond à partir d'eux, sources citées." },
+      { nom: 'Relances de devis', desc: 'Le bon message, au bon moment, aux devis restés sans réponse.' },
+      { nom: 'Suivi mensuel', desc: 'Vos automatisations surveillées, testées et mises à jour.' },
+      { nom: 'PilotAI', desc: 'Projets, réunions transformées en actions, pilotage par la voix.' },
+      { nom: 'Accompagnement en 4 étapes', desc: 'Diagnostic rapide, montée en compétence, déploiement sur mesure, pérennisation.', large: true },
+    ],
+    href: '/pme/', bouton: 'Voir les outils PME',
+  },
+  {
+    id: 'tpe', image: imgTpe, alt: 'Illustration : Julien accueille deux clients dans son bureau', depuisDroite: true,
+    pastille: 'TPE · seul ou presque', titre: 'Plus de temps pour vos clients',
+    promesse: 'Des outils à la taille de votre activité, avec des prix clairs.',
+    outils: [
+      { nom: 'Site vitrine', desc: 'Un site rapide et propre sur téléphone, à vous pour toujours.', prix: '690\u00a0€' },
+      { nom: 'Site Capture', desc: 'Vos clients réservent seuls pendant que vous êtes sur chantier.', prix: '990\u00a0€ + 39\u00a0€/mois' },
+      { nom: 'Standardiste IA', desc: 'Un assistant qui répond 24\u00a0h/24 et filtre les demandes.', prix: '1\u00a0490\u00a0€ + 79\u00a0€/mois' },
+      { nom: 'Second Souffle', desc: 'Vos anciens clients reviennent\u00a0: on leur écrit à votre nom.', prix: 'dès 290\u00a0€' },
+      { nom: 'Compte Perso', desc: 'Vos comptes tenus à la photo de ticket près.', prix: '9,90\u00a0€/mois', large: true },
+    ],
+    href: '/tpe/', bouton: 'Voir les outils TPE',
+  },
+];
+---
+
+<section class="bloc" id="outils" tabindex="-1" data-fond="nuit" aria-labelledby="titre-outils">
+  <div class="cadre">
+    <div class="titre-bloc">
+      <p class="kicker" data-revele="monte">Selon la taille de votre entreprise</p>
+      <h2 id="titre-outils" data-mots>Les outils intégrés, pour votre cas</h2>
+      <p data-revele="monte" style="--d:2">Les besoins ne sont pas les mêmes avec une équipe ou seul. Choisissez votre côté.</p>
+    </div>
+    <div class="duo">
+      {fenetres.map((f, i) => (
+        <article class="fenetre" data-allume style={`--d:${i * 2}`} aria-labelledby={`titre-${f.id}`}>
+          <span class="halo" aria-hidden="true"></span>
+          <div class="interieur">
+            <div class="visuel">
+              <div class={`rideau${f.depuisDroite ? ' depuis-droite' : ''}`} data-revele="balayage" style={`--d:${i * 2}`}>
+                <Picture src={f.image} alt={f.alt} widths={[480, 768, 1200]} sizes="(min-width: 900px) min(38rem, 45vw), 92vw" formats={['avif', 'webp']} quality={72} loading="lazy" decoding="async" />
+              </div>
+              <div class="titre"><span class="pastille">{f.pastille}</span><h3 id={`titre-${f.id}`}>{f.titre}</h3></div>
+            </div>
+            <div class="corps">
+              <p class="promesse">{f.promesse}</p>
+              <ul class="outils">
+                {f.outils.map((o) => (
+                  <li class={`outil${o.large ? ' large' : ''}`}>
+                    <i class="puce" aria-hidden="true"></i>
+                    <div><b>{o.nom}</b><span class="desc">{o.desc}</span>{o.prix && <span class="prix">{o.prix}</span>}</div>
+                  </li>
+                ))}
+              </ul>
+              <a class="bouton lumiere" href={f.href}>{f.bouton} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section:focus { outline: none; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+  .fenetre { position: relative; color: var(--a-fond); border-radius: 22px; padding: 1px; background: rgba(102, 154, 227, .16); overflow: hidden; isolation: isolate; }
+  .fenetre::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(160deg, var(--a-claire), rgba(102, 154, 227, .35) 45%, var(--a-claire)); opacity: .75; }
+  .halo {
+    position: absolute; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; z-index: 0; pointer-events: none; border-radius: 50%;
+    background: radial-gradient(circle, rgba(160, 200, 255, .95) 0%, rgba(102, 154, 227, .45) 25%, rgba(102, 154, 227, 0) 62%); opacity: 0; transition: opacity .35s;
+  }
+  .fenetre:hover .halo { opacity: 1; }
+  .interieur { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; border-radius: 21px; overflow: hidden; background: linear-gradient(180deg, rgba(6, 21, 38, .96), rgba(3, 13, 25, .97)); }
+  .visuel { position: relative; aspect-ratio: 16 / 8; overflow: hidden; }
+  .rideau { position: absolute; inset: 0; }
+  .rideau :global(picture) { display: block; height: 100%; }
+  .rideau :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  .visuel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 21, 38, 0) 30%, rgba(6, 21, 38, .92) 100%); }
+  .titre { position: absolute; left: 1.7rem; right: 1.7rem; bottom: 1.3rem; z-index: 1; }
+  .pastille {
+    display: inline-block; padding: .45rem .8rem; border-radius: 999px; border: 1px solid var(--a-claire); background: rgba(2, 10, 20, .72); color: var(--a-fond);
+    font: 600 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  }
+  h3 { margin: .6rem 0 0; font: 700 clamp(1.6rem, 2.4vw, 2.2rem)/1.08 'Space Grotesk', Inter, sans-serif; }
+  .corps { padding: 1.4rem 1.7rem 1.8rem; display: flex; flex-direction: column; gap: 1.3rem; flex: 1; }
+  .promesse { margin: 0; color: var(--a-doux-nuit); font-size: 1.02rem; line-height: 1.6; }
+  .outils { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .outil { display: flex; gap: .7rem; padding: .95rem 1rem; border-radius: 12px; border: 1px solid rgba(102, 154, 227, .22); background-color: rgba(242, 248, 255, .03); transition: background-color .25s, transform .25s; }
+  .outil:hover { background-color: rgba(102, 154, 227, .1); transform: translateY(-2px); }
+  .outil .puce { margin-top: .5rem; }
+  .outil b { display: block; font: 700 1rem/1.3 'Space Grotesk', Inter, sans-serif; color: var(--a-fond); }
+  .desc { display: block; margin-top: .25rem; font-size: .87rem; line-height: 1.45; color: var(--a-doux-nuit); }
+  .prix { display: inline-block; margin-top: .55rem; padding: .32rem .55rem; border-radius: 6px; font: 600 .8rem/1 Inter, system-ui, sans-serif; color: var(--a-claire); background: rgba(102, 154, 227, .12); border: 1px solid rgba(102, 154, 227, .3); }
+  .outil.large { grid-column: 1 / -1; }
+  .bouton { margin-top: auto; align-self: stretch; }
+  @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .outils { grid-template-columns: 1fr; }
+    .corps { padding: 1.2rem 1.1rem 1.4rem; }
+    .visuel { aspect-ratio: 4 / 3; }
+    .titre { left: 1.1rem; right: 1.1rem; }
+  }
+</style>

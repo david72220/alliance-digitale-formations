@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LienCote from '../components/LienCote.astro';
 
 const CAL_URL = import.meta.env.CAL_URL ?? 'https://cal.eu/alliance-digitale/decouverte-30-min';
 
@@ -115,7 +116,7 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Mes données sortent-elles de France ?', acceptedAnswer: { '@type': 'Answer', text: 'Non. L\'IA tourne par défaut sur nos serveurs situés en France : vos contenus ne partent pas vers un service américain. Les données sont hébergées en Europe et vous pouvez les exporter ou les faire effacer à tout moment (RGPD natif).' } },
+    { '@type': 'Question', name: 'Où sont traitées les données de PilotAI ?', acceptedAnswer: { '@type': 'Answer', text: 'L\'IA de PilotAI tourne par défaut chez un hébergeur situé en France, et les données sont hébergées en Europe. Vos données restent sous votre contrôle, selon l\'architecture retenue : vous pouvez demander leur export ou leur effacement.' } },
     { '@type': 'Question', name: 'En quoi PilotAI est différent d\'Asana ou Monday ?', acceptedAnswer: { '@type': 'Answer', text: 'Trois différences : l\'IA est incluse sans compteur et reste chez nous, vos réunions deviennent des comptes rendus avec des actions à valider, et vous pilotez l\'outil par la voix. Les concurrents demandent souvent un supplément mensuel pour un assistant moins intégré.' } },
     { '@type': 'Question', name: 'L\'IA décide-t-elle toute seule ?', acceptedAnswer: { '@type': 'Answer', text: 'Non. L\'IA prépare : transcription, compte rendu, actions proposées. Chaque action est validée par un humain avant d\'exister dans le projet. Le contrôle reste à votre équipe.' } },
     { '@type': 'Question', name: 'Y a-t-il un engagement ?', acceptedAnswer: { '@type': 'Answer', text: 'L\'essai de 14 jours est gratuit et sans installation. Ensuite, les offres sont mensuelles : Base à 20 € et Base+ à 25 € par utilisateur et par mois, module Commercial à +59 € par utilisateur et par mois. Chaque offre payante inclut une mise en place accompagnée, facturée une seule fois au départ (180 € ou 490 € selon l\'offre).' } },
@@ -379,6 +380,8 @@ const faqLd = {
       </div>
     </section>
   </main>
+
+  <LienCote cotes={['pme']} />
 
   <Footer />
 </Layout>

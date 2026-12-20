@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LienCote from '../components/LienCote.astro';
 
 const CAL_URL = import.meta.env.CAL_URL ?? 'https://cal.eu/alliance-digitale/decouverte-30-min';
 
@@ -232,6 +233,8 @@ const appLd = {
       <a href={CAL_URL} class="btn-primary mt-6 inline-block px-8 py-3 rounded-lg font-semibold" data-reveal>Prendre rendez-vous</a>
     </section>
   </main>
+
+  <LienCote cotes={['tpe']} />
 
   <Footer />
 </Layout>

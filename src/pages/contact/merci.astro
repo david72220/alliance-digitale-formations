@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Merci — Alliance Digitale" description="Votre demande est bien arrivée : on vous rappelle." noindex>
+  <Header />
+  <main class="flex-1 pt-40 pb-24 px-4 text-center">
+    <h1 class="font-display text-4xl sm:text-5xl font-bold mb-6">Merci, on vous rappelle.</h1>
+    <p class="text-white/70 max-w-xl mx-auto mb-10">Votre demande est bien arrivée. En attendant, vous pouvez commencer sans rien payer avec nos outils gratuits.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="btn-primary">Retour à l'accueil</a>
+      <a href="/securite-ia/" class="btn-secondary">Sécurité des documents</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

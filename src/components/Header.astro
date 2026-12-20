@@ -1,11 +1,10 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-alliance.png';
-
 const navItems = [
   {
     label: 'Offres',
     children: [
+      { href: '/pme/', label: 'Outils PME' },
+      { href: '/tpe/', label: 'Outils TPE' },
       { href: '/ia-privee/', label: 'IA privée et données' },
       { href: '/offres/#relances', label: 'Relances de devis' },
       { href: '/offres/#suivi', label: 'Suivi mensuel' },
@@ -31,35 +30,34 @@ const navItems = [
 ];
 ---
 
-<header class="fixed top-0 left-0 w-full z-50">
-  <div class="relative mx-auto max-w-7xl px-4 pt-4 pb-8" style="perspective:1000px;">
-    <nav class="relief-panel relief-2 fiber-pulse flex items-center justify-between px-5 py-3" aria-label="Menu principal">
-      <a href="/" class="relative z-10 flex items-center">
-        <span class="bg-white/95 rounded-lg px-3 py-1.5 shadow-md">
-          <Image src={logo} alt="Alliance Digitale" widths={[120, 240]} sizes="120px" formats={['avif', 'webp']} quality={85} loading="eager" decoding="async" class="h-10 w-auto object-contain" />
-        </span>
+<header class="fixed top-0 left-0 w-full z-50 bg-nuit/95 backdrop-blur-md border-b border-claire/20">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <nav class="flex items-center justify-between h-[4.5rem]" aria-label="Menu principal">
+      <a href="/" class="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claire">
+        <img src="/images/logo/logo-nuit-symbole.png" alt="" width="761" height="616" class="h-9 w-auto" loading="eager" decoding="async" />
+        <span class="font-display font-bold text-lg tracking-tight text-fond">Alliance Digitale</span>
       </a>
 
       <!-- Desktop Menu -->
-      <div class="relative z-10 hidden lg:flex items-center h-full">
+      <div class="hidden lg:flex items-center h-full">
         {navItems.map((item) => (
           item.children ? (
             <div class="relative group h-full flex items-center" data-nav-top>
-              <button 
-                class="h-full px-3 rounded-lg text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition inline-flex items-center gap-1"
+              <button
+                class="px-3 py-2 rounded-lg text-sm font-medium text-fond/80 hover:text-fond hover:bg-claire/15 transition inline-flex items-center gap-1"
                 aria-expanded="false"
               >
                 {item.label}
-                <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
-                <div class="relief-panel relief-1 py-2 min-w-[180px]">
+              <div class="absolute top-full left-0 -mt-2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+                <div class="py-2 min-w-[200px] rounded-xl bg-alliance-dark-2 border border-claire/25 shadow-[0_18px_40px_rgba(0,0,0,0.5)]">
                   {item.children.map((child) => (
-                    <a 
-                      href={child.href} 
-                      class="block px-4 py-2 text-sm text-white/75 hover:text-white hover:bg-white/10 transition whitespace-nowrap"
+                    <a
+                      href={child.href}
+                      class="block px-4 py-2 text-sm text-fond/80 hover:text-fond hover:bg-claire/15 transition whitespace-nowrap"
                     >
                       {child.label}
                     </a>
@@ -68,29 +66,29 @@ const navItems = [
               </div>
             </div>
           ) : (
-            <a data-nav-top href={item.href} class="h-full px-3 rounded-lg text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition inline-flex items-center">
+            <a data-nav-top href={item.href} class="px-3 py-2 rounded-lg text-sm font-medium text-fond/80 hover:text-fond hover:bg-claire/15 transition inline-flex items-center">
               {item.label}
             </a>
           )
         ))}
       </div>
 
-      <div class="relative z-10 hidden lg:flex">
+      <div class="hidden lg:flex">
         <a href="/contact/" class="btn-primary">Prendre rendez-vous</a>
       </div>
 
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="relative z-10 lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-fond/85 hover:text-fond hover:bg-claire/15 transition"
         aria-label="Ouvrir le menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
         </svg>
-        <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -99,25 +97,25 @@ const navItems = [
     <!-- Mobile Menu -->
     <div
       id="mobile-menu"
-      class="lg:hidden hidden mt-3 relief-panel relief-1 p-4 flex-col gap-1"
+      class="lg:hidden hidden mb-4 p-3 flex-col gap-1 rounded-xl bg-alliance-dark-2 border border-claire/25 max-h-[calc(100vh-6rem)] overflow-y-auto"
     >
       {navItems.map((item) => (
         item.children ? (
           <div class="mobile-submenu">
-            <button 
-              class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-white/85 hover:text-white hover:bg-white/10 transition"
+            <button
+              class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-fond/90 hover:text-fond hover:bg-claire/15 transition"
               onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180');"
             >
               {item.label}
-              <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             <div class="hidden pl-4 mt-1 space-y-1">
               {item.children.map((child) => (
-                <a 
-                  href={child.href} 
-                  class="block px-4 py-2 rounded-lg text-sm text-white/75 hover:text-white hover:bg-white/10 transition"
+                <a
+                  href={child.href}
+                  class="block px-4 py-2 rounded-lg text-sm text-fond/80 hover:text-fond hover:bg-claire/15 transition"
                 >
                   {child.label}
                 </a>
@@ -125,7 +123,7 @@ const navItems = [
             </div>
           </div>
         ) : (
-          <a href={item.href} class="block px-4 py-3 rounded-lg text-base font-medium text-white/85 hover:text-white hover:bg-white/10 transition">
+          <a href={item.href} class="block px-4 py-3 rounded-lg text-base font-medium text-fond/90 hover:text-fond hover:bg-claire/15 transition">
             {item.label}
           </a>
         )

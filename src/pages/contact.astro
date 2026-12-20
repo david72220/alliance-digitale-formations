@@ -7,64 +7,296 @@ const calendlyUrl = "https://cal.eu/alliance-digitale/decouverte-30-min";
 ---
 
 <Layout
-  title="Prendre rendez-vous — Alliance Digitale Sarthe"
-  description="Réservez 30 min avec Alliance Digitale : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME en Sarthe."
+  title="Contact : on vous rappelle — Alliance Digitale Sarthe"
+  description="Quatre questions et on vous rappelle : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME ou TPE en Sarthe."
 >
   <Header />
 
-  <main class="flex-1">
-    <section class="pt-36 pb-20 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12" data-reveal>
-          <p class="text-alliance-blue text-sm font-bold uppercase tracking-widest mb-3">Contact</p>
+  <main class="flex-1 contact">
+    <div class="entete">
+      <p class="kicker">Contact</p>
+      <h1>On vous rappelle</h1>
+      <p class="intro">Quatre questions, moins d'une minute. On fait ensuite le point sur vos enjeux IA, vos usages au regard de l'AI Act et les premières actions possibles.</p>
+    </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6">Prenons rendez-vous</h1>
-          
-          <p class="text-white/60 max-w-2xl mx-auto">
-            Choisissez un créneau de 30 minutes. On fera le point sur vos enjeux IA, vos usages au regard de l'AI Act
-            et les premières actions possibles.
-          </p>
-        </div>
-        
-        <div class="relief-panel p-4 sm:p-8" data-reveal data-reveal-delay="0.1">
-          <div id="cal-mount" data-cal-url={calendlyUrl} class="min-h-[700px] flex items-center justify-center">
-            <button id="cal-load-btn" type="button" class="btn-primary text-base px-8 py-4">
-              Afficher le calendrier de prise de rendez-vous
-            </button>
-            <noscript>
-              <iframe src={calendlyUrl} width="100%" height="700" loading="lazy" frameborder="0" class="rounded-xl" title="Prise de rendez-vous Alliance Digitale"></iframe>
-            </noscript>
-          </div>
-        </div>
-
-        <p class="text-center text-xs text-white/65 mt-4">
-          Le calendrier est fourni par Cal.eu et déposera des cookies tiers nécessaires à son fonctionnement.
-        </p>
-
-        <script>
-          const mount = document.getElementById('cal-mount');
-          const btn = document.getElementById('cal-load-btn');
-          const url = mount?.dataset.calUrl;
-          btn?.addEventListener('click', () => {
-            if (!mount || !url) return;
-            mount.innerHTML = `<iframe src="${url}" width="100%" height="700" loading="lazy" frameborder="0" class="rounded-xl" title="Prise de rendez-vous Alliance Digitale"></iframe>`;
-          });
-        </script>
-        
-        <div class="mt-12 grid sm:grid-cols-2 gap-6 text-center">
-          <div class="p-6 rounded-xl border border-white/10 bg-white/[0.03]">
-            <p class="text-sm text-white/65 mb-1">E-mail</p>
-            <a href="mailto:contact@alliance-digitale.fr" class="text-white hover:text-alliance-blue transition">contact@alliance-digitale.fr</a>
-          </div>
-          
-          <div class="p-6 rounded-xl border border-white/10 bg-white/[0.03]">
-            <p class="text-sm text-white/65 mb-1">Téléphone</p>
-            <a href="tel:+336****3489" class="text-white hover:text-alliance-blue transition">06 86 94 34 89</a>
-          </div>
-        </div>
+    <form class="parcours" id="parcours" action="/api/contact/" method="post" aria-describedby="rgpd" novalidate>
+      <div class="progression" aria-hidden="true">
+        <span class="compteur">1/4</span>
+        <span class="points"><i></i><i></i><i></i><i></i></span>
       </div>
-    </section>
+      <div class="scene">
+        <fieldset class="etape">
+          <legend><span class="question" tabindex="-1">Vous dirigez…</span></legend>
+          <div class="reponses">
+            <label class="reponse"><input type="radio" name="taille" value="pme" required><span>Une PME, avec une équipe</span></label>
+            <label class="reponse"><input type="radio" name="taille" value="tpe"><span>Une TPE, seul ou presque</span></label>
+          </div>
+          <div class="navigation"><button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button></div>
+        </fieldset>
+        <fieldset class="etape">
+          <legend><span class="question" tabindex="-1">Vous souhaitez être accompagné&nbsp;?</span></legend>
+          <div class="reponses">
+            <label class="reponse"><input type="radio" name="accompagnement" value="oui" required><span>Oui, je veux être accompagné</span></label>
+            <label class="reponse"><input type="radio" name="accompagnement" value="info"><span>Je veux d'abord en savoir plus</span></label>
+          </div>
+          <div class="navigation">
+            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
+            <button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button>
+          </div>
+        </fieldset>
+        <fieldset class="etape">
+          <legend><span class="question" tabindex="-1">Comment vous joindre&nbsp;?</span></legend>
+          <div class="champ">
+            <label for="contact">Votre e-mail ou votre numéro de téléphone</label>
+            <input id="contact" name="contact" type="text" required maxlength="120" autocomplete="email" aria-describedby="contact-aide">
+            <p class="aide" id="contact-aide">On vous rappelle.</p>
+          </div>
+          <div class="navigation">
+            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
+            <button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button>
+          </div>
+        </fieldset>
+        <fieldset class="etape">
+          <legend><span class="question" tabindex="-1">Un mot sur votre besoin&nbsp;?</span></legend>
+          <div class="champ">
+            <label for="message">Facultatif, 1&nbsp;000 caractères au plus</label>
+            <textarea id="message" name="message" maxlength="1000"></textarea>
+          </div>
+          <div class="piege" aria-hidden="true">
+            <label for="site_web">Ne pas remplir</label>
+            <input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="navigation">
+            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
+            <button type="submit" class="btn-primary envoyer">Envoyer</button>
+          </div>
+          <p class="erreur" role="alert" hidden></p>
+        </fieldset>
+        <div class="merci bas" tabindex="-1" hidden><p>Merci, on vous rappelle.</p></div>
+      </div>
+      <p class="sr" id="annonce" aria-live="polite"></p>
+    </form>
+
+    <p class="rgpd" id="rgpd">Vos réponses servent seulement à vous rappeler. <a href="/politique-de-confidentialite/">Voir la politique de confidentialité</a>.</p>
+
+    <div class="coordonnees">
+      <div>
+        <p class="etiquette">E-mail</p>
+        <a href="mailto:contact@alliance-digitale.fr">contact@alliance-digitale.fr</a>
+      </div>
+      <div>
+        <p class="etiquette">Téléphone</p>
+        <a href="tel:+33686943489">06 86 94 34 89</a>
+      </div>
+    </div>
+
+    <div class="agenda">
+      <h2>Ou réservez directement un créneau de 30&nbsp;min</h2>
+      <div id="cal-mount" data-cal-url={calendlyUrl} class="cal">
+        <button id="cal-load-btn" type="button" class="btn-secondary">Afficher le calendrier de prise de rendez-vous</button>
+        <noscript>
+          <iframe src={calendlyUrl} width="100%" height="700" loading="lazy" frameborder="0" title="Prise de rendez-vous Alliance Digitale"></iframe>
+        </noscript>
+      </div>
+      <p class="note">Le calendrier est fourni par Cal.eu et déposera des cookies tiers nécessaires à son fonctionnement.</p>
+    </div>
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  const mount = document.getElementById('cal-mount');
+  document.getElementById('cal-load-btn')?.addEventListener('click', () => {
+    const url = mount?.dataset.calUrl;
+    if (!mount || !url) return;
+    const cadre = document.createElement('iframe');
+    Object.assign(cadre, { src: url, width: '100%', height: '700', loading: 'lazy', title: 'Prise de rendez-vous Alliance Digitale' });
+    cadre.setAttribute('frameborder', '0');
+    mount.replaceChildren(cadre);
+  });
+
+  const form = document.getElementById('parcours') as HTMLFormElement | null;
+  if (form) {
+    const debut = performance.now();
+    const anime = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.classList.add('actif');
+    if (anime) form.classList.add('anime');
+    const etapes = [...form.querySelectorAll<HTMLFieldSetElement>('.etape')];
+    const scene = form.querySelector<HTMLElement>('.scene')!;
+    const points = form.querySelectorAll('.points i');
+    const compteur = form.querySelector('.compteur')!;
+    const annonce = document.getElementById('annonce')!;
+    const merci = form.querySelector<HTMLElement>('.merci')!;
+    const erreur = form.querySelector<HTMLElement>('.erreur')!;
+    const bouton = form.querySelector<HTMLButtonElement>('.envoyer')!;
+    let cur = 0;
+    let fleche = false;
+
+    const hauteur = () => {
+      scene.style.height = Math.max(...[...etapes, merci].map((e) => e.scrollHeight)) + 'px';
+    };
+    const afficher = (n: number, focus = true) => {
+      etapes.forEach((e, i) => {
+        e.classList.toggle('haut', i < n);
+        e.classList.toggle('bas', i > n);
+        e.inert = i !== n;
+      });
+      points.forEach((p, i) => { p.classList.toggle('fait', i < n); p.classList.toggle('ici', i === n); });
+      compteur.textContent = `${n + 1}/${etapes.length}`;
+      cur = n;
+      if (focus) {
+        const q = etapes[n].querySelector<HTMLElement>('.question')!;
+        annonce.textContent = `${n + 1}/${etapes.length} — ${q.textContent}`;
+        q.focus({ preventScroll: true });
+      }
+    };
+    const champs = (n: number) => [...etapes[n].querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([name="site_web"]), textarea')];
+    const valide = (n: number) => {
+      const ko = champs(n).find((c) => !c.checkValidity());
+      if (ko) { ko.reportValidity(); return false; }
+      return true;
+    };
+    const suivant = () => { if (cur < etapes.length - 1 && valide(cur)) afficher(cur + 1); };
+
+    form.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-nav]');
+      if (!b) return;
+      e.preventDefault();
+      if (b.dataset.nav === 'retour' && cur > 0) afficher(cur - 1);
+      else if (b.dataset.nav === 'suivant') suivant();
+    });
+    form.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.id === 'contact' && e.key === 'Enter') { e.preventDefault(); suivant(); return; }
+      if (t.type !== 'radio') return;
+      if (e.key.startsWith('Arrow')) fleche = true;
+      else if (e.key === 'Enter') { e.preventDefault(); t.checked = true; suivant(); }
+    });
+    form.addEventListener('change', (e) => {
+      if ((e.target as HTMLInputElement).type !== 'radio') return;
+      if (fleche) { fleche = false; return; }
+      setTimeout(suivant, 280);
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (cur < etapes.length - 1) { suivant(); return; }
+      for (let i = 0; i < etapes.length; i++) {
+        if (!champs(i).every((c) => c.checkValidity())) { afficher(i); valide(i); return; }
+      }
+      if (bouton.disabled) return;
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi…';
+      erreur.hidden = true;
+      const donnees = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      donnees.duree_ms = String(Math.round(performance.now() - debut));
+      try {
+        const r = await fetch('/api/contact/', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(donnees),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        form.classList.add('fini');
+        etapes.forEach((et) => { et.classList.remove('bas'); et.classList.add('haut'); et.inert = true; });
+        merci.hidden = false;
+        void merci.offsetHeight;
+        merci.classList.remove('bas');
+        annonce.textContent = merci.textContent ?? '';
+        merci.focus({ preventScroll: true });
+      } catch {
+        erreur.textContent = "L'envoi n'a pas abouti. Écrivez-nous à contact@alliance-digitale.fr ou appelez le 06 86 94 34 89.";
+        erreur.hidden = false;
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer';
+      }
+    });
+
+    hauteur();
+    afficher(0, false);
+    addEventListener('resize', hauteur);
+  }
+</script>
+
+<style>
+  .contact {
+    --fg: var(--color-fond, #F2F8FF);
+    --fg-doux: #B4C6DE;
+    --kick: var(--color-claire, #669AE3);
+    background: var(--color-nuit, #020A14);
+    color: var(--fg);
+    padding: 9rem 1.25rem 5rem;
+  }
+  .entete { max-width: 56rem; margin: 0 auto 3rem; text-align: center; }
+  .kicker { font: 600 .8rem/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--kick); margin-bottom: 1rem; }
+  h1 { font: 700 clamp(2.4rem, 5vw, 3.6rem)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.02em; margin-bottom: 1.2rem; }
+  .intro { color: var(--fg-doux); line-height: 1.6; max-width: 40rem; margin: 0 auto; }
+
+  .parcours { max-width: 56rem; margin: 0 auto; text-align: center; }
+  .progression { display: none; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 2.6rem; }
+  .compteur { font: 600 .85rem/1 Inter, sans-serif; color: var(--kick); letter-spacing: .08em; min-width: 2.4rem; }
+  .points { display: flex; gap: .6rem; }
+  .points i { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--kick); transition: background-color .3s, transform .3s; }
+  .points i.fait { background-color: var(--kick); }
+  .points i.ici { background-color: var(--kick); transform: scale(1.35); }
+  .scene { position: relative; }
+  .etape { border: 0; min-width: 0; padding: 0 0 3rem; margin: 0; }
+  .etape legend { width: 100%; padding: 0; }
+  .question { display: block; font: 700 clamp(1.9rem, 4.6vw, 3.2rem)/1.08 'Space Grotesk', sans-serif; letter-spacing: -.015em; margin-bottom: 2.2rem; }
+  .question:focus { outline: none; }
+  .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .reponse { position: relative; display: block; cursor: pointer; }
+  .reponse input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .reponse span { display: flex; align-items: center; justify-content: center; min-height: 5.2rem; padding: 1.1rem 1.4rem; border-radius: 16px;
+    font: 600 clamp(1.05rem, 1.6vw, 1.25rem)/1.3 'Space Grotesk', sans-serif;
+    background-color: rgba(242, 248, 255, .04); border: 1px solid rgba(102, 154, 227, .55); transition: background-color .25s, transform .25s; }
+  .reponse:hover span { background-color: rgba(102, 154, 227, .14); transform: translateY(-2px); }
+  .reponse input:focus-visible + span { outline: 3px solid var(--kick); outline-offset: 3px; }
+  .reponse input:checked + span { background-color: var(--kick); color: var(--color-nuit, #020A14); }
+  .champ { max-width: 34rem; margin: 0 auto; text-align: left; }
+  .champ label { display: block; font-weight: 500; color: var(--fg-doux); margin-bottom: .55rem; }
+  .champ input, .champ textarea { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
+    border: 1px solid rgba(102, 154, 227, .6); border-radius: 12px; padding: 1rem 1.1rem; }
+  .champ textarea { min-height: 8.5rem; resize: vertical; }
+  .champ input:focus-visible, .champ textarea:focus-visible { outline: 3px solid var(--kick); outline-offset: 2px; }
+  .aide { margin-top: .6rem; font-size: .95rem; color: var(--fg-doux); }
+  .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .navigation { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.8rem; }
+  .nav-btn { display: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1.5px solid var(--kick); background: transparent; color: var(--fg);
+    font: 600 1.25rem/1 Inter, sans-serif; cursor: pointer; transition: background-color .25s; }
+  .nav-btn:hover { background-color: rgba(102, 154, 227, .16); }
+  .envoyer { padding: 1rem 2.2rem; font-size: 1.05rem; }
+  .envoyer:disabled { opacity: .6; cursor: wait; }
+  .erreur { margin-top: 1.2rem; color: var(--color-accent, #E36668); }
+  .merci { padding: 3rem 0; }
+  .merci p { font: 700 clamp(2rem, 4.6vw, 3.4rem)/1.1 'Space Grotesk', sans-serif; }
+  .merci:focus { outline: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .parcours.actif .progression { display: flex; }
+  .parcours.actif .nav-btn { display: inline-block; }
+  .parcours.actif .etape:first-of-type .retour { display: none; }
+  .parcours.actif .scene { overflow: hidden; }
+  .parcours.actif .etape, .parcours.actif .merci { position: absolute; left: 0; right: 0; top: 0; }
+  .parcours.actif .haut { opacity: 0; transform: translateY(-56px); pointer-events: none; }
+  .parcours.actif .bas { opacity: 0; transform: translateY(56px); pointer-events: none; }
+  .parcours.anime .etape, .parcours.anime .merci { transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .parcours.fini .progression { opacity: 0; }
+
+  .rgpd { margin: 1.6rem auto 0; text-align: center; font-size: .9rem; color: var(--fg-doux); }
+  .rgpd a, .coordonnees a { color: var(--fg); text-decoration: none; border-bottom: 1px solid rgba(102, 154, 227, .6); }
+  .rgpd a:hover, .coordonnees a:hover { border-bottom-color: var(--kick); }
+  .coordonnees { max-width: 40rem; margin: 3.5rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+  .coordonnees > div { padding: 1.4rem; border-radius: 14px; border: 1px solid rgba(102, 154, 227, .35); background: rgba(242, 248, 255, .03); }
+  .etiquette { font-size: .85rem; color: var(--fg-doux); margin-bottom: .3rem; }
+  .agenda { max-width: 56rem; margin: 4rem auto 0; text-align: center; }
+  .agenda h2 { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 'Space Grotesk', sans-serif; margin-bottom: 1.4rem; }
+  .cal { min-height: 6rem; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 1px solid rgba(102, 154, 227, .35); padding: 1rem; }
+  .cal :global(iframe) { border-radius: 12px; background: #fff; }
+  .note { margin-top: .8rem; font-size: .8rem; color: var(--fg-doux); }
+
+  @media (max-width: 640px) {
+    .reponses, .coordonnees { grid-template-columns: 1fr; }
+    .contact { padding-top: 7.5rem; }
+  }
+</style>

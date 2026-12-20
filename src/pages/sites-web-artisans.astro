@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LienCote from '../components/LienCote.astro';
 ---
 
 <Layout
@@ -354,6 +355,8 @@ import Footer from '../components/Footer.astro';
       </div>
     </section>
   </main>
+
+  <LienCote cotes={['tpe']} />
 
   <Footer />
 </Layout>

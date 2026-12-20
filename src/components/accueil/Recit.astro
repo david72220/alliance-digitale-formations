@@ -1,373 +1,406 @@
 ---
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { Picture, getImage } from 'astro:assets';
+import imgSoir from '../../assets/accueil/S1b-presque-endormi.webp';
+import imgMethode from '../../assets/accueil/S2-methode.webp';
+import imgCollegues from '../../assets/accueil/S3a-collegues.webp';
+import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 
-// Tout le contenu visuel (calques, séquences, fonds, textes, timing) vient du manifeste : remplacer les médias = modifier ce fichier seulement
-const MANIFESTE = 'public/recit/pme/manifest.json';
-const m = JSON.parse(readFileSync(join(process.cwd(), MANIFESTE), 'utf8'));
-const url = (chemin: string) => `${m.base}${chemin}`;
-const donnees = JSON.stringify(m).replace(/</g, '\\u003c');
+// Plan fixe de la scène 3 : son URL ne part qu'en JSON, le script ne la charge qu'en mode animé.
+const fixeVisiteurs = await getImage({ src: imgVisiteurs, format: 'webp', width: 1600, quality: 80 });
+
+// Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
+const config = {
+  base: '/recit/accueil/',
+  ecrans: 13,
+  glisse: 1,
+  espace: 0.22,
+  fondu: 0.25,
+  scenes: [
+    { debut: 0, plans: [{ clip: 's1b', n: 72, debut: 0, fin: 3 }] },
+    { debut: 4, plans: [
+      { clip: 's2a', n: 72, debut: 4, depart: 4.5, fin: 6.6 },
+      { clip: 's2b', n: 72, debut: 6.6, fin: 8.6, fondu: 0.55 },
+    ] },
+    { debut: 9.6, plans: [
+      { clip: 's3a', n: 72, debut: 9.6, fin: 11.8 },
+      { image: fixeVisiteurs.src, debut: 11.8, fin: 13 },
+    ] },
+  ],
+};
+
+const problemes = [
+  { vis: '0.75,0;0.9,1;1.25,1;1.4,0', texte: 'Des devis envoyés qui attendent toujours une réponse.' },
+  { vis: '1.35,0;1.5,1;1.85,1;2.0,0', texte: 'Ce document introuvable, cherché pour la troisième fois.' },
+  { vis: '1.95,0;2.1,1;2.45,1;2.6,0', texte: "Les mêmes questions de l'équipe, chaque jour." },
+  { vis: '2.55,0;2.7,1;3.2,1', texte: "Factures, relances, mails\u00a0: l'administratif déborde sur la soirée." },
+];
+
+const etapes = [
+  { vis: '5.4,0;5.55,1;5.9,1;6.05,0', titre: 'Diagnostic rapide', texte: "Un cas d'usage réel de votre entreprise, pour vérifier ce que l'IA vous apporte." },
+  { vis: '6.0,0;6.15,1;6.45,1;6.6,0', titre: 'Montée en compétence & analyse', texte: 'Vos équipes formées, vos processus passés en revue.' },
+  { vis: '7.15,0;7.3,1;7.75,1;7.9,0', titre: 'Déploiement sur mesure', texte: 'Un assistant sur vos documents, avec des accès selon les droits de chacun.' },
+  { vis: '7.85,0;8.0,1;8.6,1', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.' },
+];
+
+const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', formats: ['avif', 'webp'], quality: 72 };
 ---
 
-<section class="recit" data-recit aria-label="L'histoire de Julien" style={`--ecrans:${m.ecrans};--cadre:${m.cadre};--ratio:${m.ratio}`}>
-  <a href="#apres-recit" class="recit-evitement">Passer le récit</a>
+<section class="recit" data-recit aria-labelledby="titre-page">
   <div class="recit-piste">
-    <div class="recit-stage">
-      <div class="recit-cadre" aria-hidden="true" data-cadre></div>
-      <div class="recit-voile" aria-hidden="true" data-voile></div>
+    <div class="recit-ecran">
+      <a class="recit-passer" href="#outils">Passer l'introduction <span aria-hidden="true">↓</span></a>
 
-      {m.scenes.map((s: any, i: number) => (
-        <article class="recit-scene" data-scene={s.id} data-encre={s.encre}>
+      <div class="recit-scene" data-scene="0">
+        <h1 id="titre-page" class="recit-surtitre">IA pour les PME, TPE et artisans du Mans et de la Sarthe</h1>
+        <div class="recit-bandeau recit-bandeau-bas" aria-hidden="true"></div>
+        <div class="recit-bloc">
           <figure class="recit-fixe">
-            <img src={url(s.mobile ?? s.cle)} alt={s.alt} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            <Picture src={imgSoir} alt="Illustration : Julien, dirigeant fictif, encore à son bureau le soir, entre deux piles de dossiers" {...pic} loading="eager" decoding="async" />
           </figure>
-          <div class="recit-carte">
-            <p class="recit-kicker">{s.kicker}</p>
-            {i === 0 ? <h1 class="recit-titre">{s.titre}</h1> : <h2 class="recit-titre">{s.titre}</h2>}
-            <p class="recit-texte">{s.texte}</p>
-            {s.discret && <p class="recit-discret">{s.discret}</p>}
+          <div class="recit-textes">
+            <div class="recit-ligne recit-sans-num" data-vis="0,1;0.65,1;0.8,0">
+              <p class="recit-kicker">Le soir</p>
+              <p class="recit-grande">Encore au bureau à 19&nbsp;h&nbsp;?</p>
+            </div>
+            <ul class="recit-liste">
+              {problemes.map((p) => (
+                <li class="recit-ligne recit-probleme" data-vis={p.vis}><span class="recit-puce" aria-hidden="true"></span><span>{p.texte}</span></li>
+              ))}
+            </ul>
           </div>
-        </article>
-      ))}
-
-      <article class="recit-scene recit-cta" data-scene="cta" data-encre={m.cta.encre}>
-        <div class="recit-carte recit-carte-cta">
-          <h2 class="recit-titre">{m.cta.titre}</h2>
-          <p class="recit-texte">{m.cta.texte}</p>
-          <a href={m.cta.bouton.href} class="recit-bouton">{m.cta.bouton.label}</a>
-          <ul class="recit-liens" aria-label="Nos offres">
-            {m.cta.liens.map((l: any) => <li><a href={l.href}>{l.label}</a></li>)}
-          </ul>
-          <p class="recit-mention">{m.cta.mention}</p>
         </div>
-      </article>
+        <div class="recit-points" aria-hidden="true" data-vis="0.75,0;0.9,1" data-pas="0.85,1.45,2.05,2.65"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      {/* Scène 2 : pas de texte pendant le remplissage du carton (4,6 → 5,45) ni pendant que le bureau se vide (6,6 → 7,15). */}
+      <div class="recit-scene" data-scene="1">
+        <div class="recit-bandeau" aria-hidden="true" data-vis="3.2,1;4.45,1;4.6,0;5.35,0;5.5,1;6.45,1;6.6,0;7.1,0;7.25,1"></div>
+        <div class="recit-bloc">
+          <figure class="recit-fixe">
+            <Picture src={imgMethode} alt="Illustration : Julien et la consultante trient les dossiers du bureau dans des cartons" {...pic} loading="lazy" decoding="async" />
+          </figure>
+          <div class="recit-textes">
+            <div class="recit-ligne recit-sans-num" data-vis="3.2,1;4.4,1;4.55,0">
+              <p class="recit-kicker">Notre méthode</p>
+              <h2>Un accompagnement en 4&nbsp;étapes</h2>
+            </div>
+            <ol class="recit-liste">
+              {etapes.map((e, i) => (
+                <li class="recit-ligne recit-etape" data-vis={e.vis}>
+                  <span class="recit-num" aria-hidden="true">{i + 1}</span>
+                  <h3>{e.titre}</h3>
+                  <p>{e.texte}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div class="recit-points" aria-hidden="true" data-vis="5.4,0;5.55,1;6.45,1;6.6,0;7.15,0;7.3,1" data-pas="5.5,6.1,7.25,7.95"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="recit-scene" data-scene="2">
+        <div class="recit-bandeau" aria-hidden="true"></div>
+        <div class="recit-bloc">
+          <figure class="recit-fixe">
+            <Picture src={imgCollegues} alt="Illustration : Julien échange avec deux collègues dans son bureau rangé" {...pic} loading="lazy" decoding="async" />
+          </figure>
+          <div class="recit-textes">
+            <div class="recit-ligne recit-sans-num" data-vis="9.5,1;11.55,1;11.75,0">
+              <p class="recit-kicker">Le bénéfice</p>
+              <h2>Plus de temps pour gérer votre entreprise et vos collaborateurs</h2>
+              <p>Les dossiers suivent sans vous. Vous reprenez la main sur l'essentiel&nbsp;: votre équipe.</p>
+            </div>
+          </div>
+        </div>
+        <div class="recit-bloc">
+          <figure class="recit-fixe">
+            <Picture src={imgVisiteurs} alt="Illustration : Julien accueille deux visiteurs dans son bureau" {...pic} loading="lazy" decoding="async" />
+          </figure>
+          <div class="recit-textes">
+            <div class="recit-ligne recit-sans-num" data-vis="11.7,0;11.9,1;13,1">
+              <p class="recit-kicker">Le bénéfice</p>
+              <h2>Plus de temps pour être au service de vos clients</h2>
+              <p>Vous recevez, vous écoutez, vous conseillez. L'administratif ne passe plus avant eux.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <script type="application/json" id="recit-donnees" set:html={donnees}></script>
+  <script type="application/json" id="recit-config" set:html={JSON.stringify(config)}></script>
 </section>
-<div id="apres-recit"></div>
 
-<style is:global>
-  .recit {
-    --creme: #FAF7F2;
-    --nuit: #070D18;
-    --ligne: #E6DED2;
-    background: var(--creme);
-    color: var(--nuit);
-    position: relative;
+<style>
+  /* Version empilée : mobile, mouvement réduit, sans JS. */
+  /* L'ombre peint la nuit sous l'en-tête fixe, à la place de la bande claire de l'espaceur. */
+  .recit { position: relative; background: var(--a-nuit); color: var(--a-fond); padding: 1.5rem 5vw 3.5rem; box-shadow: 0 -6rem 0 0 var(--a-nuit); }
+  .recit-passer {
+    position: absolute; left: 5vw; top: .5rem; z-index: 5; padding: .55rem .95rem; border-radius: 999px;
+    background: var(--a-nuit); color: var(--a-fond); border: 1px solid var(--a-claire); font: 600 .9rem/1.2 Inter, system-ui, sans-serif; text-decoration: none;
+    clip-path: inset(50%); opacity: 0;
   }
-  .recit-evitement {
-    position: absolute;
-    left: 1rem;
-    top: 0.5rem;
-    z-index: 60;
-    padding: 0.5rem 0.9rem;
-    background: var(--nuit);
-    color: var(--creme);
-    border-radius: 0.5rem;
-    clip-path: inset(50%);
-    opacity: 0;
-  }
-  .recit-evitement:focus-visible { clip-path: none; opacity: 1; outline: 3px solid #3B97D3; outline-offset: 2px; }
-
-  .recit [data-encre="rouge"] { --forme: #9E2114; --titre: #9E2114; --petit: #9E2114; }
-  .recit [data-encre="bleu"]  { --forme: #3B97D3; --titre: #1A6FA3; --petit: #1A6FA3; }
-  .recit [data-encre="vert"]  { --forme: #188708; --titre: #188708; --petit: #4A5260; }
-
-  /* Pile statique : mobile, mouvement réduit, sans JS */
-  .recit-stage { display: flex; flex-direction: column; }
-  .recit-cadre, .recit-voile { display: none; }
-  .recit-scene { padding: 0 0 2.5rem; }
+  .recit-passer:focus-visible { clip-path: none; opacity: 1; outline: 3px solid var(--a-claire); outline-offset: 2px; }
+  .recit-surtitre { max-width: 76rem; margin: 0 auto 1.6rem; font: 600 clamp(.82rem, 1.2vw, 1rem)/1.45 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--a-claire); }
+  .recit-scene { padding-block: 1.5rem; }
+  .recit-scene + .recit-scene { border-top: 1px solid rgba(102, 154, 227, .25); }
+  .recit-bloc { display: grid; gap: 1.3rem; max-width: 76rem; margin: 0 auto; }
+  .recit-bloc + .recit-bloc { margin-top: 2.4rem; }
   .recit-fixe { margin: 0; }
-  .recit-fixe img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .recit-carte {
-    margin: 1.25rem 1rem 0;
-    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
-    background: var(--creme);
-    border: 1px solid var(--ligne);
-    border-left: 4px solid var(--forme);
-    border-radius: 0.75rem;
+  .recit-fixe :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+  .recit-kicker { margin: 0 0 .4rem; font: 600 .76rem/1.3 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--a-claire); }
+  .recit-grande { margin: 0; font: 700 clamp(2.5rem, 8vw, 4.6rem)/1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.02em; }
+  .recit h2 { margin: 0 0 .5rem; font: 700 clamp(1.5rem, 4.6vw, 2.2rem)/1.12 'Space Grotesk', Inter, sans-serif; }
+  .recit h3 { margin: 0; font: 700 1.2rem/1.25 'Space Grotesk', Inter, sans-serif; }
+  .recit p { margin: 0; }
+  .recit-textes p:not(.recit-kicker):not(.recit-grande) { color: var(--a-doux-nuit); line-height: 1.55; }
+  .recit-liste { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .8rem; }
+  .recit-probleme { display: flex; gap: .7rem; align-items: baseline; font-size: 1.08rem; line-height: 1.45; }
+  .recit-puce { flex: 0 0 .65rem; height: .65rem; border-radius: 50%; background: var(--a-accent); transform: translateY(-.05rem); }
+  .recit-etape { display: grid; grid-template-columns: 2.4rem 1fr; gap: .15rem .9rem; align-items: baseline; }
+  .recit-num { grid-row: span 2; font: 700 2.2rem/1 'Space Grotesk', Inter, sans-serif; color: var(--a-claire); }
+  .recit-bandeau, .recit-points { display: none; }
+  @media (min-width: 768px) {
+    .recit-bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.6rem; }
   }
-  .recit-kicker {
-    margin: 0 0 0.5rem;
-    font: 600 0.8125rem/1.2 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--petit);
-  }
-  .recit-titre {
-    margin: 0 0 0.75rem;
-    font: 700 clamp(2rem, 3.4vw, 3rem)/1.12 'Playfair Display', Georgia, serif;
-    color: var(--titre);
-  }
-  .recit-texte { margin: 0; font: 400 1.0625rem/1.6 'Inter', system-ui, sans-serif; color: var(--nuit); max-width: 40ch; }
-  .recit-discret { margin: 0.75rem 0 0; font: 400 0.875rem/1.5 'Inter', system-ui, sans-serif; color: #4A5260; }
-  .recit-cta { text-align: center; }
-  .recit-carte-cta { border-left-width: 1px; border-top: 4px solid var(--forme); }
-  .recit-carte-cta .recit-texte { margin-inline: auto; }
-  .recit-bouton {
-    display: inline-flex;
-    margin-top: 1.5rem;
-    min-height: 44px;
-    align-items: center;
-    padding: 0.75rem 1.75rem;
-    border-radius: 0.5rem;
-    background: #3B97D3;
-    color: var(--nuit);
-    font: 600 1rem/1.2 'Inter', system-ui, sans-serif;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .recit-bouton:hover { background: #5FB0E4; }
-  .recit-liens { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
-  .recit-liens a { color: #1A6FA3; font: 500 1rem/1.4 'Inter', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
-  .recit-liens a:hover { color: var(--nuit); }
-  .recit a:focus-visible { outline: 3px solid var(--nuit); outline-offset: 2px; }
-  .recit-mention { margin: 1.5rem 0 0; font: 400 0.875rem/1.5 'Inter', system-ui, sans-serif; color: #4A5260; }
 
-  /* Mode animé : desktop >= 1024 px, sans mouvement réduit, classe posée par le script */
-  .recit.actif .recit-piste { height: calc((var(--ecrans) + 1) * 100svh); }
-  .recit.actif .recit-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: block; background: var(--creme); }
-  .recit.actif .recit-cadre,
-  .recit.actif .recit-voile { display: block; }
-  .recit.actif .recit-cadre {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: max(calc(var(--cadre) * 100vw), calc(var(--cadre) * var(--ratio) * 100svh));
-    aspect-ratio: 16 / 9;
-    transform: translate(-50%, -50%);
+  /* Mode animé (≥ 1024 px, sans mouvement réduit) : classe posée par le script. */
+  .recit.actif { padding: 0; }
+  .recit.actif .recit-ecran { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--a-nuit); }
+  .recit.actif :global(.recit-toile) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .recit.actif .recit-passer {
+    left: auto; right: 4vw; top: calc(var(--entete, 6rem) + 2.5vh); clip-path: none; opacity: 1;
+    background: rgba(2, 10, 20, .72); transition: background-color .25s;
   }
-  .recit.actif .recit-voile { position: absolute; inset: 0; background: var(--creme); opacity: 0; pointer-events: none; z-index: 20; }
-  .recit.actif .recit-couche { position: absolute; inset: 0; will-change: transform; }
-  .recit.actif .recit-calque { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; will-change: opacity; }
-  .recit.actif .recit-sequence { position: absolute; visibility: hidden; transform: translateX(-50%); }
-  .recit.actif .recit-scene { position: absolute; inset: 0; padding: 0; z-index: 30; opacity: 0; pointer-events: none; }
+  .recit.actif .recit-passer:hover { background: rgba(15, 67, 140, .9); }
+  .recit.actif .recit-scene { position: absolute; inset: 0; padding: 0; border: 0; pointer-events: none; will-change: transform; transform: translateY(200vh); }
+  .recit.actif .recit-bloc { display: block; margin: 0; max-width: none; }
   .recit.actif .recit-fixe { display: none; }
-  .recit.actif .recit-scene .recit-carte {
-    position: absolute;
-    left: 6vw;
-    top: max(6rem, 8svh);
-    width: min(52vw, 38rem);
-    margin: 0;
-    padding: 1.5rem 1.75rem 1.5rem 2rem;
-    box-shadow: 0 12px 28px -16px rgba(27, 35, 48, 0.35);
+  .recit.actif .recit-surtitre {
+    position: absolute; top: calc(var(--entete, 6rem) + 2.5vh); left: 6vw; margin: 0; max-width: none; padding: .55rem 1rem; border-radius: 999px;
+    font-size: .8rem; color: var(--a-fond); background: rgba(2, 10, 20, .78); border: 1px solid var(--a-claire);
   }
-  .recit.actif .recit-scene .recit-texte { font-size: 1.125rem; }
-  .recit.actif .recit-cta { display: flex; align-items: center; justify-content: center; }
-  .recit.actif .recit-cta .recit-carte {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: min(44rem, 88vw);
-    padding: 2.5rem 2rem;
+  .recit.actif .recit-bandeau {
+    display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 30vh;
+    background: linear-gradient(180deg, rgba(2, 10, 20, 0) 0%, rgba(2, 10, 20, .72) 45%, rgba(2, 10, 20, .9) 100%);
   }
-  .recit.actif .recit-scene.visible { pointer-events: auto; }
-  /* Une encre par écran : le bouton du header suit la scène du récit */
-  html[data-encre-recit] header .btn-primary { transition: background-color .4s, color .4s; }
-  html[data-encre-recit="rouge"] header .btn-primary { background: #9E2114; color: #FFFFFF; }
-  html[data-encre-recit="bleu"] header .btn-primary { background: #3B97D3; color: #070D18; }
-  html[data-encre-recit="vert"] header .btn-primary { background: #188708; color: #FFFFFF; }
-  /* Plante de premier plan réduite au coin bas-gauche */
-  .recit [data-couche="L6"] img { transform: scale(.72); transform-origin: 0% 100%; }
+  .recit.actif .recit-bandeau-bas { height: 24vh; }
+  .recit.actif .recit-liste { margin: 0; }
+  .recit.actif .recit-ligne {
+    position: absolute; left: 6vw; right: calc(6vw + 7rem); bottom: 6vh; opacity: 0;
+    display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.6rem; align-items: end; color: var(--a-fond);
+  }
+  .recit.actif .recit-sans-num { grid-template-columns: 1fr; }
+  .recit.actif .recit-sans-num .recit-kicker { margin: 0; }
+  .recit.actif .recit-grande { font-size: clamp(2.8rem, 5.4vw, 5rem); }
+  .recit.actif h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.1; }
+  .recit.actif .recit-ligne p:not(.recit-kicker):not(.recit-grande) { font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.45; color: #D6E4F7; max-width: 60rem; }
+  .recit.actif .recit-probleme { align-items: center; gap: 1.2rem; font: 600 clamp(1.25rem, 2vw, 1.9rem)/1.2 'Space Grotesk', Inter, sans-serif; }
+  .recit.actif .recit-puce { flex-basis: .8rem; width: .8rem; height: .8rem; transform: none; }
+  .recit.actif .recit-etape { grid-template-columns: auto 1fr; }
+  .recit.actif .recit-num { font-size: clamp(3rem, 6vw, 5rem); line-height: .9; }
+  .recit.actif .recit-etape h3 { font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.1; }
+  .recit.actif .recit-points { display: flex; gap: .5rem; position: absolute; right: 6vw; bottom: 6vh; opacity: 0; }
+  .recit-points i { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--a-claire); transition: background-color .3s; }
+  .recit-points i.on { background: var(--a-claire); }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  type Cle = number[][];
-  interface Sequence {
-    id: string; couche: string; dossier: string; motif: string; images: number; fps: number;
-    cycles: number; debut: number; fin: number; x: Cle; bas: number; hauteur: number;
+  interface Plan {
+    clip?: string; n?: number; image?: string; debut: number; depart?: number; fin: number; fondu?: number;
+    imgs?: (HTMLImageElement | undefined)[]; img?: HTMLImageElement;
   }
-  interface Calque { id: string; couche: string; src: string; opacite: Cle }
-  interface Scene { id: string; visible: Cle }
+  interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
+  interface Config { base: string; ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[] }
 
   const racine = document.querySelector<HTMLElement>('[data-recit]');
-  const brut = document.getElementById('recit-donnees')?.textContent;
-  const actif = window.matchMedia('(min-width: 1024px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const brut = document.getElementById('recit-config')?.textContent;
+  // Récit animé seulement sur grand écran et sans mouvement réduit ; sinon aucune image des séquences n'est demandée.
+  const anime = window.matchMedia('(min-width: 1024px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (racine && brut && anime) demarrer(racine, JSON.parse(brut) as Config);
 
-  if (racine && brut && actif) {
-    const m = JSON.parse(brut);
-    const ecrans: number = m.ecrans;
-    const cadre = racine.querySelector<HTMLElement>('[data-cadre]')!;
-    const voile = racine.querySelector<HTMLElement>('[data-voile]')!;
-    const piste = racine.querySelector<HTMLElement>('.recit-piste')!;
-    const base: string = m.base;
+  function demarrer(racine: HTMLElement, cfg: Config) {
+    const { ecrans: ECRANS, glisse: GLISSE, espace: ESPACE, fondu: FONDU, scenes: SCENES } = cfg;
+    const AVANCE = 2;      // écrans d'avance pour charger une scène, et de marge avant de la libérer
+    const EN_PARALLELE = 6;
 
-    const interp = (cles: Cle, t: number): number => {
-      if (t <= cles[0][0]) return cles[0][1];
-      for (let i = 1; i < cles.length; i++) {
-        if (t <= cles[i][0]) {
-          const [a, va] = cles[i - 1];
-          const [b, vb] = cles[i];
-          return va + ((vb - va) * (t - a)) / (b - a);
-        }
-      }
-      return cles[cles.length - 1][1];
-    };
-
+    // Le récit passe sous l'en-tête fixe : le bandeau bas reste visible dès l'arrivée.
+    const haut = Math.round(racine.getBoundingClientRect().top + window.scrollY);
+    if (haut > 0 && haut < 240) racine.style.marginTop = `${-haut}px`;
+    racine.style.setProperty('--entete', `${Math.max(haut, 64)}px`);
     racine.classList.add('actif');
-    gsap.registerPlugin(ScrollTrigger);
 
-    const couches = new Map<string, HTMLElement>();
-    const couche = (nom: string) => {
-      let el = couches.get(nom);
-      if (!el) {
-        el = document.createElement('div');
-        el.className = 'recit-couche';
-        el.dataset.couche = nom;
-        el.style.zIndex = String(10 + Number(nom.replace(/\D/g, '')));
-        couches.set(nom, el);
-        cadre.append(el);
-      }
-      return el;
-    };
+    const piste = racine.querySelector<HTMLElement>('.recit-piste')!;
+    piste.style.height = `${(ECRANS + 1) * 100}vh`;
+    const ecran = racine.querySelector<HTMLElement>('.recit-ecran')!;
+    const toile = document.createElement('canvas');
+    toile.className = 'recit-toile';
+    toile.setAttribute('aria-hidden', 'true');
+    ecran.prepend(toile);
+    const ctx = toile.getContext('2d')!;
+    const fond = getComputedStyle(racine).getPropertyValue('--a-fond').trim() || '#F2F8FF';
 
-    const calques = (m.calques as Calque[]).map((c, i) => {
-      const img = document.createElement('img');
-      img.className = 'recit-calque';
-      img.alt = '';
-      img.decoding = 'async';
-      couche(c.couche).append(img);
-      const charge = () => { img.src = base + c.src; };
-      if (i === 0 || interp(c.opacite, 0) > 0.01) charge();
-      return { c, img, charge, dernier: -1 };
-    });
-
-    const cache = new Map<string, HTMLImageElement>();
-    const image = (s: Sequence, n: number) => cache.get(s.dossier + s.motif + n);
-    const url = (s: Sequence, n: number) => base + s.dossier + s.motif.replace('%03d', String(n + 1).padStart(3, '0'));
-
-    const sequences = (m.sequences as Sequence[]).map((s) => {
-      const canvas = document.createElement('canvas');
-      canvas.className = 'recit-sequence';
-      canvas.style.height = `${s.hauteur}%`;
-      canvas.style.bottom = `${s.bas}%`;
-      couche(s.couche).append(canvas);
-      return { s, canvas, ctx: canvas.getContext('2d')!, dernier: -1, pret: false };
-    });
-
-    // Le récit ouvre la page : décor de départ et première image des séquences partent tout de suite ; les séquences n'apparaissent qu'au chargement de la page, pour ne jamais flotter sans leur décor
-    let pagePrete = document.readyState === 'complete';
-    sequences.forEach((q) => {
-      if (q.s.debut > 0) return;
-      const im = new Image();
-      cache.set(q.s.dossier + q.s.motif + 0, im);
-      im.src = url(q.s, 0);
-    });
-
-    const dessiner = (q: (typeof sequences)[number], n: number) => {
-      let k = n;
-      let im = image(q.s, k);
-      for (let d = 1; !im?.complete && d <= q.s.images; d++) {
-        k = (n - d + q.s.images) % q.s.images;
-        im = image(q.s, k);
-      }
-      if (!im || !im.complete || !im.naturalWidth) return;
-      if (!q.pret) {
-        q.canvas.width = im.naturalWidth;
-        q.canvas.height = im.naturalHeight;
-        q.canvas.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`;
-        q.pret = true;
-      }
-      q.ctx.clearRect(0, 0, q.canvas.width, q.canvas.height);
-      q.ctx.drawImage(im, 0, 0);
-      q.dernier = n;
-    };
-
-    const scenes = (m.scenes as Scene[]).concat([m.cta]).map((s) => ({
-      s,
-      el: racine.querySelector<HTMLElement>(`[data-scene="${s.id}"]`)!,
+    const calques = [...racine.querySelectorAll<HTMLElement>('.recit-scene')];
+    const vis = [...racine.querySelectorAll<HTMLElement>('[data-vis]')].map((el) => ({
+      el, ligne: el.classList.contains('recit-ligne'), o: -1,
+      pts: el.dataset.vis!.split(';').map((c) => c.split(',').map(Number)),
+    }));
+    const pas = [...racine.querySelectorAll<HTMLElement>('[data-pas]')].map((el) => ({
+      items: [...el.children], seuils: el.dataset.pas!.split(',').map(Number),
     }));
 
-    let t = 0;
-    let dansRecit = false;
-    const rendu = () => {
-      couches.forEach((el, nom) => {
-        const f = m.parallaxe[nom] ?? 0;
-        el.style.transform = `translate3d(${((0.5 - t / ecrans) * f).toFixed(3)}vw,0,0)`;
-      });
-
-      calques.forEach((k) => {
-        const o = interp(k.c.opacite, t);
-        const v = o > 0.01 ? o.toFixed(3) : '0';
-        if (k.img.style.opacity !== v) {
-          k.img.style.opacity = v;
-          k.img.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-        }
-      });
-
-      sequences.forEach((q) => {
-        const dedans = pagePrete && t >= q.s.debut && t <= q.s.fin;
-        q.canvas.style.visibility = dedans ? 'visible' : 'hidden';
-        if (!dedans) return;
-        const avance = (t - q.s.debut) / (q.s.fin - q.s.debut);
-        const n = Math.floor(avance * q.s.cycles * q.s.images) % q.s.images;
-        q.canvas.style.left = `${interp(q.s.x, t).toFixed(2)}%`;
-        if (n !== q.dernier) dessiner(q, n);
-      });
-
-      let encre = '';
-      scenes.forEach(({ s, el }) => {
-        const o = interp(s.visible, t);
-        el.style.opacity = o > 0.01 ? o.toFixed(3) : '0';
-        el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-        el.classList.toggle('visible', o > 0.5);
-        if (s.id === 'cta') (el as any).inert = o < 0.5;
-        if (o > 0.5) encre = el.dataset.encre ?? '';
-      });
-      if (encre && dansRecit) document.documentElement.dataset.encreRecit = encre;
-      else delete document.documentElement.dataset.encreRecit;
-
-      const flou = interp(m.flou, t);
-      cadre.style.filter = flou > 0.05 ? `blur(${flou.toFixed(2)}px)` : '';
-      voile.style.opacity = interp(m.voile, t).toFixed(3);
+    const borne = (v: number) => Math.min(1, Math.max(0, v));
+    const interp = (points: number[][], t: number) => {
+      if (t <= points[0][0]) return points[0][1];
+      for (let i = 1; i < points.length; i++) {
+        const [t1, v1] = points[i], [t0, v0] = points[i - 1];
+        if (t <= t1) return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+      }
+      return points[points.length - 1][1];
     };
 
-    ScrollTrigger.create({
-      trigger: piste,
-      start: 'top top',
-      end: () => `+=${ecrans * window.innerHeight}`,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => { dansRecit = self.isActive; t = self.progress * ecrans; rendu(); },
-      onRefresh: (self) => { dansRecit = self.isActive; t = self.progress * ecrans; rendu(); },
-      onToggle: (self) => { dansRecit = self.isActive; rendu(); },
-    });
-    rendu();
-
-    // Préchargement progressif : premier décor tout de suite, le reste après le chargement de la page, puis les images des séquences, 4 à la fois
-    const apres = () => {
-      calques.forEach((k) => k.charge());
-      const file: Array<() => Promise<void>> = [];
-      sequences.forEach(({ s }) => {
-        for (let n = 0; n < s.images; n++) {
-          const cle = s.dossier + s.motif + n;
-          if (cache.has(cle)) continue;
-          const im = new Image();
-          im.decoding = 'async';
-          cache.set(cle, im);
-          file.push(() => new Promise<void>((ok) => {
-            im.onload = im.onerror = () => ok();
-            im.src = url(s, n);
-          }));
-        }
-      });
-      const voie = async () => {
-        for (let f = file.shift(); f; f = file.shift()) {
-          await f();
-          sequences.forEach((q) => { if (q.dernier === -1 && t >= q.s.debut && t <= q.s.fin) rendu(); });
-        }
-      };
-      Promise.all([voie(), voie(), voie(), voie()]).then(() => { sequences.forEach((q) => (q.dernier = -1)); rendu(); });
+    // Chargement progressif : une scène se charge à l'approche et se libère quand on s'en éloigne (cache plafonné à deux scènes environ).
+    const plage = SCENES.map((s, i) => [i === 0 ? 0 : s.debut - GLISSE, i < SCENES.length - 1 ? SCENES[i + 1].debut : ECRANS]);
+    const url = (p: Plan, k: number) => `${cfg.base}${p.clip}/${String(k + 1).padStart(3, '0')}.webp`;
+    // Ordre grossier puis fin : la séquence est vite jouable, l'image la plus proche remplace celle qui manque.
+    const ordre = (n: number) => {
+      const vu = new Set<number>([0, n - 1]);
+      const o = [0, n - 1];
+      for (const pasK of [12, 6, 3, 1]) for (let k = 0; k < n; k += pasK) if (!vu.has(k)) { vu.add(k); o.push(k); }
+      return o;
     };
-    const lancer = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(apres, { timeout: 2000 }) : setTimeout(apres, 300));
-    if (document.readyState === 'complete') lancer();
-    else window.addEventListener('load', () => {
-      const decor = calques.filter((k) => k.img.src).map((k) => k.img.decode().catch(() => {}));
-      Promise.all(decor).then(() => { pagePrete = true; rendu(); });
-      lancer();
-    }, { once: true });
+    let file: { p: Plan; k: number }[] = [];
+    let enCours = 0;
+    const pomper = () => {
+      while (enCours < EN_PARALLELE && file.length) {
+        const { p, k } = file.shift()!;
+        const imgs = p.imgs;
+        if (!imgs) continue;
+        const im = new Image();
+        im.decoding = 'async';
+        enCours++;
+        im.onload = () => { enCours--; if (p.imgs === imgs) { imgs[k] = im; demander(); } pomper(); };
+        im.onerror = () => { enCours--; pomper(); };
+        im.src = url(p, k);
+      }
+    };
+    const charger = (s: Scene) => {
+      s.chargee = true;
+      for (const p of s.plans) {
+        if (p.image) { const im = new Image(); im.onload = demander; im.src = p.image; p.img = im; continue; }
+        p.imgs = new Array(p.n);
+        for (const k of ordre(p.n!)) file.push({ p, k });
+      }
+      pomper();
+    };
+    const liberer = (s: Scene) => {
+      s.chargee = false;
+      for (const p of s.plans) { p.imgs = undefined; p.img = undefined; }
+      file = file.filter((f) => f.p.imgs);
+    };
+    const gerer = (t: number) => {
+      SCENES.forEach((s, i) => {
+        const voulue = t >= plage[i][0] - AVANCE && t <= plage[i][1] + AVANCE;
+        if (voulue && !s.chargee) charger(s);
+        else if (!voulue && s.chargee) liberer(s);
+      });
+    };
+
+    const cadre = (p: Plan, t: number) => {
+      if (p.image) return p.img?.naturalWidth ? p.img : null;
+      const imgs = p.imgs;
+      if (!imgs) return null;
+      const n = p.n!;
+      const d0 = p.depart ?? p.debut;
+      const k = Math.round(borne((t - d0) / (p.fin - d0)) * (n - 1));
+      for (let d = 0; d < n; d++) {
+        const a = imgs[k - d], b = imgs[k + d];
+        if (a?.naturalWidth) return a;
+        if (b?.naturalWidth) return b;
+      }
+      return null;
+    };
+    const couvrir = (im: HTMLImageElement | null, alpha: number, dy: number) => {
+      if (!im) return;
+      const W = toile.width, H = toile.height;
+      const r = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2 + dy, w, h);
+      ctx.globalAlpha = 1;
+    };
+    // Une scène = ses plans, avec un fondu court entre deux plans.
+    const dessinerScene = (s: Scene, t: number, dy: number) => {
+      let i = s.plans.findIndex((p) => t < p.fin);
+      if (i < 0) i = s.plans.length - 1;
+      const p = s.plans[i];
+      const entree = i > 0 ? borne((t - p.debut) / (p.fondu || FONDU)) : 1;
+      if (entree < 1) couvrir(cadre(s.plans[i - 1], s.plans[i - 1].fin), 1, dy);
+      couvrir(cadre(p, t), entree, dy);
+    };
+
+    const dessiner = (t: number) => {
+      const H = toile.height;
+      // n = scène qui arrive ou qui est en place ; g = avancement de sa montée (1 = en place).
+      let n = 0;
+      SCENES.forEach((s, i) => { if (i > 0 && t >= s.debut - GLISSE) n = i; });
+      const g = n > 0 ? borne((t - (SCENES[n].debut - GLISSE)) / GLISSE) : 1;
+      // Les deux scènes défilent ensemble comme deux pages, séparées par un espace vide.
+      const dep = (1 + ESPACE) * g;
+      ctx.fillStyle = fond;
+      ctx.fillRect(0, 0, toile.width, H);
+      if (g < 1) {
+        dessinerScene(SCENES[n - 1], SCENES[n].debut - GLISSE, -dep * H);
+        dessinerScene(SCENES[n], SCENES[n].debut, (1 + ESPACE - dep) * H);
+      } else {
+        dessinerScene(SCENES[n], t, 0);
+      }
+      calques.forEach((c, i) => {
+        let y = 200;
+        if (i === n) y = g < 1 ? (1 + ESPACE - dep) * 100 : 0;
+        else if (i === n - 1 && g < 1) y = -dep * 100;
+        c.style.transform = `translateY(${y.toFixed(3)}vh)`;
+      });
+      for (const l of pas) {
+        let actif = -1;
+        l.seuils.forEach((v, k) => { if (t >= v) actif = k; });
+        l.items.forEach((it, k) => it.classList.toggle('on', k <= actif));
+      }
+      for (const v of vis) {
+        const o = Math.round(interp(v.pts, t) * 1000) / 1000;
+        if (o === v.o) continue;
+        v.o = o;
+        v.el.style.opacity = String(o);
+        if (v.ligne) v.el.style.transform = `translateY(${((1 - o) * 14).toFixed(1)}px)`;
+      }
+    };
+
+    const taille = () => {
+      const d = Math.min(1.5, window.devicePixelRatio || 1);
+      toile.width = Math.round(ecran.clientWidth * d);
+      toile.height = Math.round(ecran.clientHeight * d);
+      demander();
+    };
+
+    let cible = 0, courant = 0, attente = false;
+    const lire = () => {
+      const max = piste.offsetHeight - window.innerHeight;
+      cible = borne(-piste.getBoundingClientRect().top / max) * ECRANS;
+      gerer(cible);
+    };
+    const boucle = () => {
+      attente = false;
+      courant += (cible - courant) * 0.18;
+      if (Math.abs(cible - courant) < 0.001) courant = cible;
+      dessiner(courant);
+      if (courant !== cible) demander();
+    };
+    function demander() { if (!attente) { attente = true; requestAnimationFrame(boucle); } }
+
+    window.addEventListener('scroll', () => { lire(); demander(); }, { passive: true });
+    window.addEventListener('resize', () => { lire(); taille(); });
+    taille();
+    lire();
+    courant = cible;
+    demander();
   }
 </script>

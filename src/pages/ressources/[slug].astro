@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import LienCote from '../../components/LienCote.astro';
 import { getResources, type Resource } from '../../lib/notion.ts';
 import { estimateReadTime } from '../../lib/markdown.ts';
 import resourceDates from '../../data/ressources-dates.json';
@@ -181,5 +182,6 @@ const courseJsonLd = {
     </section>
   </main>
 
+  <LienCote cotes={['pme', 'tpe']} />
   <Footer />
 </Layout>

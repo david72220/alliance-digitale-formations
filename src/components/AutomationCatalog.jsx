@@ -12,9 +12,9 @@ const T = {
   // Texte rouge lisible sur fond sombre (WCAG AA ≥ 4.5:1)
   redText: "#D65744",
   // Bleu Alliance
-  blue: "#3b97d3",
-  blueLight: "rgba(59,151,211,0.12)",
-  blueDark: "#1a6fa3",
+  blue: "#669AE3",
+  blueLight: "rgba(102,154,227,0.12)",
+  blueDark: "#0F438C",
   // Vert (gains de temps)
   green: "#22C55E",
   greenLight: "rgba(34,197,94,0.1)",
