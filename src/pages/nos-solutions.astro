@@ -5,7 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SolutionCard, { type Solution } from '../components/SolutionCard.astro';
 
-const CAL_URL = import.meta.env.CAL_URL ?? 'https://cal.eu/alliance-digitale/decouverte-30-min';
+// Cal.eu retiré le 20/12/2026 (décision de David) : les boutons de rendez-vous mènent au formulaire « On vous rappelle ».
+const CONTACT_URL = '/contact/';
 
 const solutions: Solution[] = [
   {
@@ -194,7 +195,7 @@ const itemListLd = {
           30 minutes suffisent pour voir si une de ces solutions vous fait gagner du temps. Sans engagement.
         </p>
         <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={CAL_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold">Prendre rendez-vous</a>
+          <a href={CONTACT_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold">Prendre rendez-vous</a>
           <a href="/contact/" class="px-8 py-3 rounded-lg font-semibold border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition">Nous écrire</a>
         </div>
       </div>

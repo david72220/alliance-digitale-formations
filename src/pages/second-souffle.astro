@@ -4,7 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LienCote from '../components/LienCote.astro';
 
-const CAL_URL = import.meta.env.CAL_URL ?? 'https://cal.eu/alliance-digitale/decouverte-30-min';
+// Cal.eu retiré le 20/12/2026 (décision de David) : les boutons de rendez-vous mènent au formulaire « On vous rappelle ».
+const CONTACT_URL = '/contact/';
 
 const faq = [
   {
@@ -75,7 +76,7 @@ const serviceLd = {
             <p class="mt-1 text-sm text-white/60">Vous jugez sur vos propres chiffres avant de payer quoi que ce soit.</p>
           </div>
           <div class="mt-6 flex flex-col sm:flex-row gap-4" data-hero-anim>
-            <a href={CAL_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold text-center">Démarrer ma campagne offerte</a>
+            <a href={CONTACT_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold text-center">Démarrer ma campagne offerte</a>
             <a href="#comment" class="px-8 py-3 rounded-lg font-semibold border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition text-center">Comment ça marche</a>
           </div>
         </div>
@@ -181,7 +182,7 @@ const serviceLd = {
       <div class="rounded-3xl border border-alliance-blue/30 bg-gradient-to-br from-alliance-dark-2 to-alliance-dark p-8 md:p-12 text-center" data-reveal>
         <h2 class="font-display text-2xl md:text-3xl font-bold text-white">Essayez sur 20 clients, gratuitement</h2>
         <p class="mt-3 text-white/70 max-w-xl mx-auto">30 minutes pour lancer la campagne : vous validez le message, on s'occupe du reste.</p>
-        <a href={CAL_URL} class="btn-primary mt-6 inline-block px-8 py-3 rounded-lg font-semibold">Lancer ma première campagne</a>
+        <a href={CONTACT_URL} class="btn-primary mt-6 inline-block px-8 py-3 rounded-lg font-semibold">Lancer ma première campagne</a>
       </div>
     </section>
   </main>
