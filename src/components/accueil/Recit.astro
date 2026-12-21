@@ -7,10 +7,10 @@ import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 
 // Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
 // fx : position de Julien dans la largeur du clip, gardée à l'écran quand la toile est en portrait (tablette).
-// tel : jeu du téléphone en portrait, déjà recadré autour de Julien (scripts/recit/reencoder-accueil-tel.sh).
+// tel : jeu du téléphone en portrait, déjà recadré autour de Julien (scripts/recit/reencoder-accueil-tel.sh) ; larges : clips montrés en plan large.
 const config = {
   base: '/recit/accueil/',
-  tel: { base: '/recit/accueil-tel/', n: 60 },
+  tel: { base: '/recit/accueil-tel/', n: 60, larges: ['s2a', 's2b'] },
   ecrans: 14,
   glisse: 1,
   espace: 0.22,
@@ -239,13 +239,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
 
 <script>
   interface Plan {
-    clip: string; n: number; fx: number; debut: number; depart?: number; fin: number; fondu?: number;
+    clip: string; n: number; fx: number; large?: boolean; debut: number; depart?: number; fin: number; fondu?: number;
     imgs?: (HTMLImageElement | undefined)[];
     vol?: Set<number>; a?: number; b?: number;
   }
   interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
   interface Config {
-    base: string; tel: { base: string; n: number };
+    base: string; tel: { base: string; n: number; larges: string[] };
     ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[];
   }
 
@@ -261,7 +261,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     const tel = window.innerWidth < 768 && window.innerHeight >= window.innerWidth;
     if (tel) {
       cfg.base = cfg.tel.base;
-      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.fx = 0.5; }
+      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.fx = 0.5; p.large = cfg.tel.larges.includes(p.clip); }
     }
     // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
     const essai = new Image();
@@ -401,14 +401,38 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       return null;
     };
     // Toile en portrait (tablette debout) : l'image garde Julien (fx) à l'écran au lieu d'être centrée.
-    const couvrir = (im: HTMLImageElement | null, alpha: number, dy: number, fx: number) => {
+    // Plan large (téléphone, scène 2) : l'image entière en largeur, posée sur la même image agrandie et assombrie, bords fondus ;
+    // composé à part pour que le fondu entre deux plans reste un vrai fondu.
+    const voile = 'rgba(2, 10, 20, .72)';
+    const calque = document.createElement('canvas');
+    const cctx = calque.getContext('2d')!;
+    const couvrir = (im: HTMLImageElement | null, alpha: number, dy: number, p: Plan) => {
       if (!im) return;
       const W = toile.width, H = toile.height;
       const r = Math.max(W / im.naturalWidth, H / im.naturalHeight);
       const w = im.naturalWidth * r, h = im.naturalHeight * r;
-      const x = W < H ? Math.min(0, Math.max(W - w, W / 2 - fx * w)) : (W - w) / 2;
+      const x = W < H ? Math.min(0, Math.max(W - w, W / 2 - p.fx * w)) : (W - w) / 2;
+      if (!(p.large && W < H)) {
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(im, x, (H - h) / 2 + dy, w, h);
+        ctx.globalAlpha = 1;
+        return;
+      }
+      if (calque.width !== W || calque.height !== H) { calque.width = W; calque.height = H; }
+      cctx.drawImage(im, x, (H - h) / 2, w, h);
+      cctx.fillStyle = voile;
+      cctx.fillRect(0, 0, W, H);
+      const hl = (W * im.naturalHeight) / im.naturalWidth, y = (H - hl) * 0.38, f = hl * 0.1;
+      cctx.drawImage(im, 0, y, W, hl);
+      for (const [y0, y1] of [[y, y + f], [y + hl, y + hl - f]]) {
+        const g = cctx.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, voile);
+        g.addColorStop(1, 'rgba(2, 10, 20, 0)');
+        cctx.fillStyle = g;
+        cctx.fillRect(0, Math.min(y0, y1), W, f);
+      }
       ctx.globalAlpha = alpha;
-      ctx.drawImage(im, x, (H - h) / 2 + dy, w, h);
+      ctx.drawImage(calque, 0, dy);
       ctx.globalAlpha = 1;
     };
     // Une scène = ses plans, avec un fondu court entre deux plans.
@@ -418,8 +442,8 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       const p = s.plans[i];
       const entree = i > 0 ? borne((t - p.debut) / (p.fondu || FONDU)) : 1;
       const avant = s.plans[i - 1];
-      if (entree < 1) couvrir(cadre(avant, avant.fin), 1, dy, avant.fx);
-      couvrir(cadre(p, t), entree, dy, p.fx);
+      if (entree < 1) couvrir(cadre(avant, avant.fin), 1, dy, avant);
+      couvrir(cadre(p, t), entree, dy, p);
     };
 
     const dessiner = (t: number) => {
