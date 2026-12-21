@@ -10,7 +10,7 @@ const afficherCal = false;
 
 <Layout
   title="Contact : on vous rappelle — Alliance Digitale Sarthe"
-  description="Quatre questions et on vous rappelle : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME ou TPE en Sarthe."
+  description="Trois questions et on vous rappelle : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME ou TPE en Sarthe."
 >
   <Header />
 
@@ -18,13 +18,13 @@ const afficherCal = false;
     <div class="entete">
       <p class="kicker">Contact</p>
       <h1>On vous rappelle</h1>
-      <p class="intro">Quatre questions, moins d'une minute. On fait ensuite le point sur vos enjeux IA, vos usages au regard de l'AI Act et les premières actions possibles.</p>
+      <p class="intro">Trois questions, moins d'une minute. On fait ensuite le point sur vos enjeux IA, vos usages au regard de l'AI Act et les premières actions possibles.</p>
     </div>
 
     <form class="parcours" id="parcours" action="/api/contact/" method="post" aria-describedby="rgpd" novalidate>
       <div class="progression" aria-hidden="true">
-        <span class="compteur">1/4</span>
-        <span class="points"><i></i><i></i><i></i><i></i></span>
+        <span class="compteur">1/3</span>
+        <span class="points"><i></i><i></i><i></i></span>
       </div>
       <div class="scene">
         <fieldset class="etape">
@@ -49,20 +49,8 @@ const afficherCal = false;
         <fieldset class="etape">
           <legend><span class="question" tabindex="-1">Comment vous joindre&nbsp;?</span></legend>
           <div class="champ">
-            <label for="contact">Votre e-mail ou votre numéro de téléphone</label>
-            <input id="contact" name="contact" type="text" required maxlength="120" autocomplete="email" aria-describedby="contact-aide">
-            <p class="aide" id="contact-aide">On vous rappelle.</p>
-          </div>
-          <div class="navigation">
-            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
-            <button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button>
-          </div>
-        </fieldset>
-        <fieldset class="etape">
-          <legend><span class="question" tabindex="-1">Un mot sur votre besoin&nbsp;?</span></legend>
-          <div class="champ">
-            <label for="message">Facultatif, 1&nbsp;000 caractères au plus</label>
-            <textarea id="message" name="message" maxlength="1000"></textarea>
+            <input id="contact" name="contact" type="text" required maxlength="120" autocomplete="email">
+            <label for="contact" class="aide">Votre e-mail ou votre numéro de téléphone</label>
           </div>
           <div class="piege" aria-hidden="true">
             <label for="site_web">Ne pas remplir</label>
@@ -70,7 +58,7 @@ const afficherCal = false;
           </div>
           <div class="navigation">
             <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
-            <button type="submit" class="btn-primary envoyer">Envoyer</button>
+            <button type="submit" class="btn-primary envoyer">On vous rappelle</button>
           </div>
           <p class="erreur" role="alert" hidden></p>
         </fieldset>
@@ -155,7 +143,7 @@ const afficherCal = false;
         q.focus({ preventScroll: true });
       }
     };
-    const champs = (n: number) => [...etapes[n].querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([name="site_web"]), textarea')];
+    const champs = (n: number) => [...etapes[n].querySelectorAll<HTMLInputElement>('input:not([name="site_web"])')];
     const valide = (n: number) => {
       const ko = champs(n).find((c) => !c.checkValidity());
       if (ko) { ko.reportValidity(); return false; }
@@ -172,7 +160,7 @@ const afficherCal = false;
     });
     form.addEventListener('keydown', (e) => {
       const t = e.target as HTMLInputElement;
-      if (t.id === 'contact' && e.key === 'Enter') { e.preventDefault(); suivant(); return; }
+      if (t.id === 'contact' && e.key === 'Enter') { e.preventDefault(); form.requestSubmit(); return; }
       if (t.type !== 'radio') return;
       if (e.key.startsWith('Arrow')) fleche = true;
       else if (e.key === 'Enter') { e.preventDefault(); t.checked = true; suivant(); }
@@ -212,13 +200,13 @@ const afficherCal = false;
         erreur.textContent = "L'envoi n'a pas abouti. Écrivez-nous à contact@alliance-digitale.fr ou appelez le 06 86 94 34 89.";
         erreur.hidden = false;
         bouton.disabled = false;
-        bouton.textContent = 'Envoyer';
+        bouton.textContent = 'On vous rappelle';
       }
     });
 
     hauteur();
     afficher(0, false);
-    // Les fontes chargées après coup et le textarea redimensionnable changent la hauteur des étapes.
+    // Les fontes chargées après coup changent la hauteur des étapes.
     const suivi = new ResizeObserver(hauteur);
     [...etapes, merci].forEach((e) => suivi.observe(e));
   }
@@ -261,10 +249,9 @@ const afficherCal = false;
   .reponse input:checked + span { background-color: var(--kick); color: var(--color-nuit, #020A14); }
   .champ { max-width: 34rem; margin: 0 auto; text-align: left; }
   .champ label { display: block; font-weight: 500; color: var(--fg-doux); margin-bottom: .55rem; }
-  .champ input, .champ textarea { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
+  .champ input { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
     border: 1px solid rgba(102, 154, 227, .6); border-radius: 12px; padding: 1rem 1.1rem; }
-  .champ textarea { min-height: 8.5rem; resize: vertical; }
-  .champ input:focus-visible, .champ textarea:focus-visible { outline: 3px solid var(--kick); outline-offset: 2px; }
+  .champ input:focus-visible { outline: 3px solid var(--kick); outline-offset: 2px; }
   .aide { margin-top: .6rem; font-size: .95rem; color: var(--fg-doux); }
   .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .navigation { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.8rem; }
