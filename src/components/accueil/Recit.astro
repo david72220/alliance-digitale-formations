@@ -6,21 +6,24 @@ import imgCollegues from '../../assets/accueil/S3a-collegues.webp';
 import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 
 // Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
+// fx : position de Julien dans la largeur du clip, gardée à l'écran quand la toile est en portrait (tablette).
+// tel : jeu du téléphone en portrait, déjà recadré autour de Julien (scripts/recit/reencoder-accueil-tel.sh).
 const config = {
   base: '/recit/accueil/',
+  tel: { base: '/recit/accueil-tel/', n: 60 },
   ecrans: 14,
   glisse: 1,
   espace: 0.22,
   fondu: 0.25,
   scenes: [
-    { debut: 0, plans: [{ clip: 's1b', n: 120, debut: 0, fin: 2.2 }] },
+    { debut: 0, plans: [{ clip: 's1b', n: 120, fx: 0.5, debut: 0, fin: 2.2 }] },
     { debut: 4, plans: [
-      { clip: 's2a', n: 120, debut: 4, depart: 4.5, fin: 6.6 },
-      { clip: 's2b', n: 120, debut: 6.6, fin: 8.6, fondu: 0.55 },
+      { clip: 's2a', n: 120, fx: 0.375, debut: 4, depart: 4.5, fin: 6.6 },
+      { clip: 's2b', n: 120, fx: 0.375, debut: 6.6, fin: 8.6, fondu: 0.55 },
     ] },
     { debut: 9.6, plans: [
-      { clip: 's3a', n: 120, debut: 9.6, fin: 11.8 },
-      { clip: 's3b', n: 120, debut: 11.8, fin: 14 },
+      { clip: 's3a', n: 120, fx: 0.38, debut: 9.6, fin: 11.8 },
+      { clip: 's3b', n: 120, fx: 0.38, debut: 11.8, fin: 14 },
     ] },
   ],
 };
@@ -128,7 +131,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
 </section>
 
 <style>
-  /* Version empilée : mobile, mouvement réduit, sans JS. */
+  /* Version empilée : mouvement réduit, économie de données, sans JS. */
   /* L'ombre peint la nuit sous l'en-tête fixe, à la place de la bande claire de l'espaceur. */
   .recit { position: relative; background: var(--a-nuit); color: var(--a-fond); padding: 1.5rem 5vw 3.5rem; box-shadow: 0 -6rem 0 0 var(--a-nuit); }
   .recit-passer {
@@ -160,9 +163,9 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     .recit-bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.6rem; }
   }
 
-  /* Mode animé (≥ 1024 px, sans mouvement réduit) : classe posée par le script. */
+  /* Mode animé (sans mouvement réduit ni économie de données) : classe posée par le script. svh : la toile ne bouge pas quand la barre d’adresse de Safari iOS apparaît ou disparaît. */
   .recit.actif { padding: 0; }
-  .recit.actif .recit-ecran { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--a-nuit); }
+  .recit.actif .recit-ecran { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--a-nuit); }
   .recit.actif :global(.recit-toile) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .recit.actif .recit-passer {
     left: auto; right: 4vw; top: calc(var(--entete, 6rem) + 2.5vh); clip-path: none; opacity: 1;
@@ -185,46 +188,92 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit.actif .recit-ligne {
     position: absolute; left: 6vw; right: calc(6vw + 7rem); bottom: 6vh; opacity: 0;
     display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.6rem; align-items: end; color: var(--a-fond);
+    transform: translateY(calc((1 - var(--o, 1)) * 14px));
   }
   .recit.actif .recit-sans-num { grid-template-columns: 1fr; }
   .recit.actif .recit-sans-num .recit-kicker { margin: 0; }
   .recit.actif .recit-grande { font-size: clamp(2.8rem, 5.4vw, 5rem); }
   .recit.actif h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.1; }
   .recit.actif .recit-ligne p:not(.recit-kicker):not(.recit-grande) { font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.45; color: #D6E4F7; max-width: 60rem; }
-  .recit.actif .recit-probleme { align-items: center; gap: 1.2rem; font: 600 clamp(1.25rem, 2vw, 1.9rem)/1.2 'Space Grotesk', Inter, sans-serif; }
-  .recit.actif .recit-puce { flex-basis: .8rem; width: .8rem; height: .8rem; transform: none; }
+  /* Phrases de la scène 1 et textes des scènes 2 et 3 : fenêtre nuit à bordure dégradée claire (style C), qui monte et grandit en apparaissant (--o, posé par le script). */
+  .recit.actif .recit-probleme { max-width: min(46rem, calc(100% - 12vw - 7rem)); align-items: center; gap: 1rem; font: 600 clamp(1.25rem, 2vw, 1.9rem)/1.2 'Space Grotesk', Inter, sans-serif; }
+  .recit.actif [data-scene="1"] .recit-ligne, .recit.actif [data-scene="2"] .recit-ligne { max-width: min(58rem, calc(100% - 12vw - 7rem)); }
+  .recit.actif .recit-probleme, .recit.actif [data-scene="1"] .recit-ligne, .recit.actif [data-scene="2"] .recit-ligne {
+    right: auto; padding: 1.05rem 1.6rem 1.1rem 1.3rem; border-radius: 16px;
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, rgba(6, 21, 38, .88), rgba(3, 13, 25, .92)) padding-box,
+      linear-gradient(160deg, var(--a-claire), rgba(102, 154, 227, .3) 45%, var(--a-claire)) border-box;
+    box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transform: translateY(calc((1 - var(--o, 1)) * 24px)) scale(calc(.97 + var(--o, 1) * .03)); transform-origin: left bottom;
+  }
+  .recit.actif .recit-puce { flex-basis: .8rem; width: .8rem; height: .8rem; transform: none; box-shadow: 0 0 0 5px rgba(227, 102, 104, .18), 0 0 16px rgba(227, 102, 104, .55); }
   .recit.actif .recit-etape { grid-template-columns: auto 1fr; }
   .recit.actif .recit-num { font-size: clamp(3rem, 6vw, 5rem); line-height: .9; }
   .recit.actif .recit-etape h3 { font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.1; }
   .recit.actif .recit-points { display: flex; gap: .5rem; position: absolute; right: 6vw; bottom: 6vh; opacity: 0; }
   .recit-points i { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--a-claire); transition: background-color .3s; }
   .recit-points i.on { background: var(--a-claire); }
+
+  /* Tablette : sur-titre sous le lien d'évitement, points à gauche de la bulle du chat. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .recit.actif .recit-surtitre { top: calc(var(--entete, 6rem) + 2.5vh + 3.2rem); }
+    .recit.actif .recit-points { right: 5.5rem; }
+  }
+
+  /* Téléphone : textes sur toute la largeur au-dessus de la bulle du chat, points sous les textes, lien d'évitement au-dessus du sur-titre. */
+  @media (max-width: 767px) {
+    .recit.actif .recit-passer { right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh); padding: .45rem .8rem; font-size: .8rem; }
+    .recit.actif .recit-surtitre { left: 5vw; right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh + 2.9rem); padding: .5rem .8rem; border-radius: 14px; font-size: .66rem; letter-spacing: .1em; }
+    .recit.actif .recit-bandeau { height: 48svh; }
+    .recit.actif .recit-bandeau-bas { height: 44svh; }
+    .recit.actif .recit-ligne { left: 5vw; right: 5vw; bottom: calc(3svh + 4.6rem); gap: .2rem 1rem; }
+    .recit.actif .recit-points { right: auto; left: 5vw; bottom: calc(3svh + 2.9rem); }
+    .recit.actif .recit-grande { font-size: clamp(2.3rem, 11vw, 3rem); }
+    .recit.actif h2, .recit.actif .recit-etape h3 { font-size: clamp(1.35rem, 6.4vw, 1.7rem); }
+    .recit.actif .recit-ligne p:not(.recit-kicker):not(.recit-grande) { font-size: 1rem; }
+    .recit.actif .recit-probleme, .recit.actif [data-scene="1"] .recit-ligne, .recit.actif [data-scene="2"] .recit-ligne { right: 5vw; max-width: none; padding: .9rem 1.1rem 1rem; }
+    .recit.actif .recit-probleme { font-size: clamp(1.05rem, 4.9vw, 1.25rem); }
+    .recit.actif .recit-num { font-size: clamp(2.4rem, 12vw, 3rem); }
+  }
 </style>
 
 <script>
   interface Plan {
-    clip: string; n: number; debut: number; depart?: number; fin: number; fondu?: number;
+    clip: string; n: number; fx: number; debut: number; depart?: number; fin: number; fondu?: number;
     imgs?: (HTMLImageElement | undefined)[];
+    vol?: Set<number>; a?: number; b?: number;
   }
   interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
-  interface Config { base: string; ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[] }
+  interface Config {
+    base: string; tel: { base: string; n: number };
+    ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[];
+  }
 
   const racine = document.querySelector<HTMLElement>('[data-recit]');
   const brut = document.getElementById('recit-config')?.textContent;
-  // Récit animé seulement sur grand écran et sans mouvement réduit ; sinon aucune image des séquences n'est demandée.
-  const anime = window.matchMedia('(min-width: 1024px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Économie de données demandée, ou réseau 2G : version empilée, comme pour le mouvement réduit ; aucune image des séquences n'est alors demandée.
+  const reseau = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const econome = reseau?.saveData === true || /(^|-)2g$/.test(reseau?.effectiveType ?? '');
+  const anime = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !econome;
   if (racine && brut && anime) {
-    // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
     const cfg = JSON.parse(brut) as Config;
+    // Téléphone en portrait : jeu allégé, déjà recadré autour de Julien.
+    const tel = window.innerWidth < 768 && window.innerHeight >= window.innerWidth;
+    if (tel) {
+      cfg.base = cfg.tel.base;
+      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.fx = 0.5; }
+    }
+    // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
     const essai = new Image();
-    essai.onload = () => demarrer(racine, cfg);
+    essai.onload = () => demarrer(racine, cfg, tel);
     essai.src = `${cfg.base}${cfg.scenes[0].plans[0].clip}/001.avif`;
   }
 
-  function demarrer(racine: HTMLElement, cfg: Config) {
+  function demarrer(racine: HTMLElement, cfg: Config, tel: boolean) {
     const { ecrans: ECRANS, glisse: GLISSE, espace: ESPACE, fondu: FONDU, scenes: SCENES } = cfg;
     const AVANCE = 2;      // écrans d'avance pour charger une scène, et de marge avant de la libérer
-    const EN_PARALLELE = 6;
+    const FENETRE = 0.8;   // téléphone : écrans gardés en mémoire de part et d'autre de la position
+    const EN_PARALLELE = tel ? 4 : 6;
 
     // Le récit passe sous l'en-tête fixe : le bandeau bas reste visible dès l'arrivée.
     const haut = Math.round(racine.getBoundingClientRect().top + window.scrollY);
@@ -233,7 +282,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     racine.classList.add('actif');
 
     const piste = racine.querySelector<HTMLElement>('.recit-piste')!;
-    piste.style.height = `${(ECRANS + 1) * 100}vh`;
+    piste.style.height = `${(ECRANS + 1) * 100}${CSS.supports('height', '1svh') ? 'svh' : 'vh'}`;
     const ecran = racine.querySelector<HTMLElement>('.recit-ecran')!;
     const toile = document.createElement('canvas');
     toile.className = 'recit-toile';
@@ -283,8 +332,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
         const im = new Image();
         im.decoding = 'async';
         enCours++;
-        im.onload = () => { enCours--; if (p.imgs === imgs) { imgs[k] = im; demander(); } pomper(); };
-        im.onerror = () => { enCours--; pomper(); };
+        p.vol?.add(k);
+        im.onload = () => {
+          enCours--; p.vol?.delete(k);
+          if (p.imgs === imgs && garder(p, k)) { imgs[k] = im; demander(); }
+          pomper();
+        };
+        im.onerror = () => { enCours--; p.vol?.delete(k); pomper(); };
         im.src = url(p, k);
       }
     };
@@ -301,20 +355,44 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       for (const p of s.plans) p.imgs = undefined;
       file = file.filter((f) => f.p.imgs);
     };
-    const gerer = (t: number) => {
+    const indice = (p: Plan, t: number) => {
+      const d0 = p.depart ?? p.debut;
+      return Math.round(borne((t - d0) / (p.fin - d0)) * (p.n - 1));
+    };
+    const parScene = (t: number) => {
       SCENES.forEach((s, i) => {
         const voulue = t >= plage[i][0] - AVANCE && t <= plage[i][1] + AVANCE;
         if (voulue && !s.chargee) charger(s);
         else if (!voulue && s.chargee) liberer(s);
       });
     };
+    // Téléphone : seules les images à moins de FENETRE écrans de la position sont gardées (une cinquantaine au plus),
+    // les plus proches demandées d'abord ; hors fenêtre, un plan ne garde que son image de bord.
+    const plans = SCENES.flatMap((s) => s.plans);
+    if (tel) for (const p of plans) { p.imgs = new Array(p.n); p.vol = new Set(); }
+    const parFenetre = (t: number) => {
+      const voulues: { p: Plan; k: number; d: number }[] = [];
+      for (const p of plans) {
+        const imgs = p.imgs!;
+        p.a = indice(p, t - FENETRE);
+        p.b = indice(p, t + FENETRE);
+        const c = indice(p, t);
+        for (let k = 0; k < p.n; k++) {
+          if (k < p.a || k > p.b) imgs[k] = undefined;
+          else if (!imgs[k] && !p.vol!.has(k)) voulues.push({ p, k, d: Math.abs(k - c) });
+        }
+      }
+      file = voulues.sort((x, y) => x.d - y.d);
+      pomper();
+    };
+    const gerer = tel ? parFenetre : parScene;
+    const garder = (p: Plan, k: number) => !tel || (k >= p.a! && k <= p.b!);
 
     const cadre = (p: Plan, t: number) => {
       const imgs = p.imgs;
       if (!imgs) return null;
       const n = p.n;
-      const d0 = p.depart ?? p.debut;
-      const k = Math.round(borne((t - d0) / (p.fin - d0)) * (n - 1));
+      const k = indice(p, t);
       for (let d = 0; d < n; d++) {
         const a = imgs[k - d], b = imgs[k + d];
         if (a?.naturalWidth) return a;
@@ -322,13 +400,15 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       }
       return null;
     };
-    const couvrir = (im: HTMLImageElement | null, alpha: number, dy: number) => {
+    // Toile en portrait (tablette debout) : l'image garde Julien (fx) à l'écran au lieu d'être centrée.
+    const couvrir = (im: HTMLImageElement | null, alpha: number, dy: number, fx: number) => {
       if (!im) return;
       const W = toile.width, H = toile.height;
       const r = Math.max(W / im.naturalWidth, H / im.naturalHeight);
       const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      const x = W < H ? Math.min(0, Math.max(W - w, W / 2 - fx * w)) : (W - w) / 2;
       ctx.globalAlpha = alpha;
-      ctx.drawImage(im, (W - w) / 2, (H - h) / 2 + dy, w, h);
+      ctx.drawImage(im, x, (H - h) / 2 + dy, w, h);
       ctx.globalAlpha = 1;
     };
     // Une scène = ses plans, avec un fondu court entre deux plans.
@@ -337,8 +417,9 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       if (i < 0) i = s.plans.length - 1;
       const p = s.plans[i];
       const entree = i > 0 ? borne((t - p.debut) / (p.fondu || FONDU)) : 1;
-      if (entree < 1) couvrir(cadre(s.plans[i - 1], s.plans[i - 1].fin), 1, dy);
-      couvrir(cadre(p, t), entree, dy);
+      const avant = s.plans[i - 1];
+      if (entree < 1) couvrir(cadre(avant, avant.fin), 1, dy, avant.fx);
+      couvrir(cadre(p, t), entree, dy, p.fx);
     };
 
     const dessiner = (t: number) => {
@@ -357,11 +438,12 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       } else {
         dessinerScene(SCENES[n], t, 0);
       }
+      // En pixels de l'écran collé (svh), pour que textes et image glissent ensemble sur iOS (où 1vh = grande hauteur).
       calques.forEach((c, i) => {
-        let y = 200;
-        if (i === n) y = g < 1 ? (1 + ESPACE - dep) * 100 : 0;
-        else if (i === n - 1 && g < 1) y = -dep * 100;
-        c.style.transform = `translateY(${y.toFixed(3)}vh)`;
+        let y = 2;
+        if (i === n) y = g < 1 ? 1 + ESPACE - dep : 0;
+        else if (i === n - 1 && g < 1) y = -dep;
+        c.style.transform = `translateY(${(y * hEcran).toFixed(1)}px)`;
       });
       for (const l of pas) {
         let actif = -1;
@@ -373,20 +455,23 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
         if (o === v.o) continue;
         v.o = o;
         v.el.style.opacity = String(o);
-        if (v.ligne) v.el.style.transform = `translateY(${((1 - o) * 14).toFixed(1)}px)`;
+        if (v.ligne) v.el.style.setProperty('--o', String(o));
       }
     };
 
+    // Redimensionner la toile l'efface : seulement si sa taille change (pas quand seule la barre d'adresse bouge).
+    let hEcran = ecran.clientHeight;
     const taille = () => {
       const d = Math.min(1.5, window.devicePixelRatio || 1);
-      toile.width = Math.round(ecran.clientWidth * d);
-      toile.height = Math.round(ecran.clientHeight * d);
+      hEcran = ecran.clientHeight;
+      const w = Math.round(ecran.clientWidth * d), h = Math.round(hEcran * d);
+      if (w !== toile.width || h !== toile.height) { toile.width = w; toile.height = h; }
       demander();
     };
 
     let cible = 0, courant = 0, attente = false;
     const lire = () => {
-      const max = piste.offsetHeight - window.innerHeight;
+      const max = piste.offsetHeight - ecran.clientHeight;
       cible = borne(-piste.getBoundingClientRect().top / max) * ECRANS;
       gerer(cible);
     };
