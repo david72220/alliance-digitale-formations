@@ -8,15 +8,16 @@ import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 // Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
 // fx : position de Julien dans la largeur du clip, gardée à l'écran quand la toile est en portrait (tablette).
 // tel : jeu du téléphone en portrait, déjà recadré autour de Julien (scripts/recit/reencoder-accueil-tel.sh) ; larges : clips montrés en plan large.
+// premiere : première image jouée (index), celle où Julien relève la tête ; les précédentes, immobiles, ne sont jamais demandées.
 const config = {
   base: '/recit/accueil/',
-  tel: { base: '/recit/accueil-tel/', n: 60, larges: ['s2a', 's2b'] },
+  tel: { base: '/recit/accueil-tel/', n: 60, larges: ['s2a', 's2b'], premieres: { s1b: 11 } },
   ecrans: 14,
   glisse: 1,
   espace: 0.22,
   fondu: 0.25,
   scenes: [
-    { debut: 0, plans: [{ clip: 's1b', n: 120, fx: 0.5, debut: 0, fin: 2.2 }] },
+    { debut: 0, plans: [{ clip: 's1b', n: 120, premiere: 21, fx: 0.5, debut: 0, fin: 2.2 }] },
     { debut: 4, plans: [
       { clip: 's2a', n: 120, fx: 0.375, debut: 4, depart: 4.5, fin: 6.6 },
       { clip: 's2b', n: 120, fx: 0.375, debut: 6.6, fin: 8.6, fondu: 0.55 },
@@ -51,7 +52,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       <a class="recit-passer" href="#outils">Passer l'introduction <span aria-hidden="true">↓</span></a>
 
       <div class="recit-scene" data-scene="0">
-        <h1 id="titre-page" class="recit-surtitre">IA pour les PME, TPE et artisans du Mans et de la Sarthe</h1>
+        <div class="recit-haut">
+          <h1 id="titre-page" class="recit-surtitre">IA pour les PME, TPE et artisans du Mans et de la Sarthe</h1>
+          <p class="recit-consigne" aria-hidden="true" data-vis="0,1;0.05,1;0.18,0">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" /></svg>
+            <span>Faites défiler la page pour lancer l'animation</span>
+          </p>
+        </div>
         <div class="recit-bandeau recit-bandeau-bas" aria-hidden="true"></div>
         <div class="recit-bloc">
           <figure class="recit-fixe">
@@ -135,11 +142,11 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   /* L'ombre peint la nuit sous l'en-tête fixe, à la place de la bande claire de l'espaceur. */
   .recit { position: relative; background: var(--a-nuit); color: var(--a-fond); padding: 1.5rem 5vw 3.5rem; box-shadow: 0 -6rem 0 0 var(--a-nuit); }
   .recit-passer {
-    position: absolute; left: 5vw; top: .5rem; z-index: 5; padding: .55rem .95rem; border-radius: 999px;
-    background: var(--a-nuit); color: var(--a-fond); border: 1px solid var(--a-claire); font: 600 .9rem/1.2 Inter, system-ui, sans-serif; text-decoration: none;
+    position: absolute; left: 5vw; top: .5rem; z-index: 5; display: inline-flex; align-items: center; gap: .6rem; min-height: 54px; padding: .8rem 1.5rem; border-radius: 10px;
+    background: var(--a-principale); color: var(--a-fond); border: 1.5px solid var(--a-claire); font: 600 1.12rem/1.2 Inter, system-ui, sans-serif; text-decoration: none;
     clip-path: inset(50%); opacity: 0;
   }
-  .recit-passer:focus-visible { clip-path: none; opacity: 1; outline: 3px solid var(--a-claire); outline-offset: 2px; }
+  .recit-passer:focus-visible { clip-path: none; opacity: 1; outline: 3px solid var(--a-fond); outline-offset: 3px; }
   .recit-surtitre { max-width: 76rem; margin: 0 auto 1.6rem; font: 600 clamp(.82rem, 1.2vw, 1rem)/1.45 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--a-claire); }
   .recit-scene { padding-block: 1.5rem; }
   .recit-scene + .recit-scene { border-top: 1px solid rgba(102, 154, 227, .25); }
@@ -158,7 +165,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit-puce { flex: 0 0 .65rem; height: .65rem; border-radius: 50%; background: var(--a-accent); transform: translateY(-.05rem); }
   .recit-etape { display: grid; grid-template-columns: 2.4rem 1fr; gap: .15rem .9rem; align-items: baseline; }
   .recit-num { grid-row: span 2; font: 700 2.2rem/1 'Space Grotesk', Inter, sans-serif; color: var(--a-claire); }
-  .recit-bandeau, .recit-points { display: none; }
+  .recit-bandeau, .recit-points, .recit-consigne { display: none; }
   @media (min-width: 768px) {
     .recit-bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.6rem; }
   }
@@ -169,16 +176,28 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit.actif :global(.recit-toile) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .recit.actif .recit-passer {
     left: auto; right: 4vw; top: calc(var(--entete, 6rem) + 2.5vh); clip-path: none; opacity: 1;
-    background: rgba(2, 10, 20, .72); transition: background-color .25s;
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, .8); transition: transform .25s, background-color .25s;
   }
-  .recit.actif .recit-passer:hover { background: rgba(15, 67, 140, .9); }
+  .recit.actif .recit-passer:hover { background: #1A57AE; transform: translateY(-2px); }
   .recit.actif .recit-scene { position: absolute; inset: 0; padding: 0; border: 0; pointer-events: none; will-change: transform; transform: translateY(200vh); }
   .recit.actif .recit-bloc { display: block; margin: 0; max-width: none; }
   .recit.actif .recit-fixe { display: none; }
+  .recit.actif .recit-haut {
+    position: absolute; top: calc(var(--entete, 6rem) + 2.5vh); left: 6vw; right: 6vw;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem;
+  }
   .recit.actif .recit-surtitre {
-    position: absolute; top: calc(var(--entete, 6rem) + 2.5vh); left: 6vw; margin: 0; max-width: none; padding: .55rem 1rem; border-radius: 999px;
+    margin: 0; max-width: none; padding: .55rem 1rem; border-radius: 999px;
     font-size: .8rem; color: var(--a-fond); background: rgba(2, 10, 20, .78); border: 1px solid var(--a-claire);
   }
+  /* Consigne : posée en haut à l'arrivée, effacée dès que Julien bouge (data-vis). */
+  .recit.actif .recit-consigne {
+    display: flex; align-items: center; gap: .9rem; align-self: center; padding: .7rem 1.4rem .7rem .75rem; border-radius: 999px;
+    font: 600 clamp(1.05rem, 1.4vw, 1.25rem)/1.25 'Space Grotesk', Inter, sans-serif; color: var(--a-nuit); background: var(--a-fond);
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .8);
+  }
+  .recit-consigne svg { flex: none; box-sizing: content-box; padding: .4rem; border-radius: 50%; color: var(--a-fond); background: var(--a-principale); animation: recit-descend 1.5s ease-in-out infinite; }
+  @keyframes recit-descend { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
   .recit.actif .recit-bandeau {
     display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 30vh;
     background: linear-gradient(180deg, rgba(2, 10, 20, 0) 0%, rgba(2, 10, 20, .72) 45%, rgba(2, 10, 20, .9) 100%);
@@ -214,16 +233,18 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit-points i { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--a-claire); transition: background-color .3s; }
   .recit-points i.on { background: var(--a-claire); }
 
-  /* Tablette : sur-titre sous le lien d'évitement, points à gauche de la bulle du chat. */
+  /* Tablette : sur-titre et consigne sous le lien d'évitement, points à gauche de la bulle du chat. */
   @media (min-width: 768px) and (max-width: 1023px) {
-    .recit.actif .recit-surtitre { top: calc(var(--entete, 6rem) + 2.5vh + 3.2rem); }
+    .recit.actif .recit-haut { top: calc(var(--entete, 6rem) + 2.5vh + 4.4rem); }
     .recit.actif .recit-points { right: 5.5rem; }
   }
 
   /* Téléphone : textes sur toute la largeur au-dessus de la bulle du chat, points sous les textes, lien d'évitement au-dessus du sur-titre. */
   @media (max-width: 767px) {
-    .recit.actif .recit-passer { right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh); padding: .45rem .8rem; font-size: .8rem; }
-    .recit.actif .recit-surtitre { left: 5vw; right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh + 2.9rem); padding: .5rem .8rem; border-radius: 14px; font-size: .66rem; letter-spacing: .1em; }
+    .recit.actif .recit-passer { right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh); min-height: 48px; padding: .7rem 1.1rem; font-size: 1rem; }
+    .recit.actif .recit-haut { left: 5vw; right: 5vw; top: calc(var(--entete, 4rem) + 1.5svh + 3.7rem); gap: .8rem; }
+    .recit.actif .recit-consigne { gap: .7rem; padding: .5rem 1rem .5rem .55rem; font-size: 1rem; text-wrap: balance; }
+    .recit.actif .recit-surtitre { padding: .5rem .8rem; border-radius: 14px; font-size: .66rem; letter-spacing: .1em; }
     .recit.actif .recit-bandeau { height: 48svh; }
     .recit.actif .recit-bandeau-bas { height: 44svh; }
     .recit.actif .recit-ligne { left: 5vw; right: 5vw; bottom: calc(3svh + 4.6rem); gap: .2rem 1rem; }
@@ -235,17 +256,24 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     .recit.actif .recit-probleme { font-size: clamp(1.05rem, 4.9vw, 1.25rem); }
     .recit.actif .recit-num { font-size: clamp(2.4rem, 12vw, 3rem); }
   }
+  /* Petit téléphone avec les barres du navigateur : haut resserré, la consigne ne couvre pas la tête de Julien. */
+  @media (max-width: 767px) and (max-height: 620px) {
+    .recit.actif .recit-passer { top: calc(var(--entete, 4rem) - .9rem); }
+    .recit.actif .recit-haut { top: calc(var(--entete, 4rem) + 2.5rem); gap: .4rem; }
+    .recit.actif .recit-surtitre { padding: .35rem .8rem; }
+    .recit.actif .recit-consigne { padding: .25rem 1rem .25rem .3rem; font-size: .95rem; line-height: 1.15; }
+  }
 </style>
 
 <script>
   interface Plan {
-    clip: string; n: number; fx: number; large?: boolean; debut: number; depart?: number; fin: number; fondu?: number;
+    clip: string; n: number; premiere?: number; fx: number; large?: boolean; debut: number; depart?: number; fin: number; fondu?: number;
     imgs?: (HTMLImageElement | undefined)[];
     vol?: Set<number>; a?: number; b?: number;
   }
   interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
   interface Config {
-    base: string; tel: { base: string; n: number; larges: string[] };
+    base: string; tel: { base: string; n: number; larges: string[]; premieres: Record<string, number> };
     ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[];
   }
 
@@ -261,13 +289,15 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     const tel = window.innerWidth < 768 && window.innerHeight >= window.innerWidth;
     if (tel) {
       cfg.base = cfg.tel.base;
-      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.fx = 0.5; p.large = cfg.tel.larges.includes(p.clip); }
+      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.premiere = cfg.tel.premieres[p.clip]; p.fx = 0.5; p.large = cfg.tel.larges.includes(p.clip); }
     }
     // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
     const essai = new Image();
     essai.onload = () => demarrer(racine, cfg, tel);
-    essai.src = `${cfg.base}${cfg.scenes[0].plans[0].clip}/001.avif`;
+    essai.src = adresse(cfg, cfg.scenes[0].plans[0], cfg.scenes[0].plans[0].premiere ?? 0);
   }
+
+  function adresse(cfg: Config, p: Plan, k: number) { return `${cfg.base}${p.clip}/${String(k + 1).padStart(3, '0')}.avif`; }
 
   function demarrer(racine: HTMLElement, cfg: Config, tel: boolean) {
     const { ecrans: ECRANS, glisse: GLISSE, espace: ESPACE, fondu: FONDU, scenes: SCENES } = cfg;
@@ -312,14 +342,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
 
     // Chargement progressif : une scène se charge à l'approche et se libère quand on s'en éloigne (cache plafonné à deux scènes environ).
     const plage = SCENES.map((s, i) => [i === 0 ? 0 : s.debut - GLISSE, i < SCENES.length - 1 ? SCENES[i + 1].debut : ECRANS]);
-    const url = (p: Plan, k: number) => `${cfg.base}${p.clip}/${String(k + 1).padStart(3, '0')}.avif`;
     // Début du clip image par image (les premiers crans bougent tout de suite), puis grossier vers fin :
     // la séquence est vite jouable, l'image la plus proche remplace celle qui manque.
     const DEBUT_CONTINU = 20;
-    const ordre = (n: number) => {
-      const o = [...Array(Math.min(DEBUT_CONTINU, n)).keys(), n - 1];
+    const ordre = (n: number, k0: number) => {
+      const o = [...Array.from({ length: Math.min(DEBUT_CONTINU, n - k0) }, (_, i) => k0 + i), n - 1];
       const vu = new Set<number>(o);
-      for (const pasK of [12, 6, 3, 1]) for (let k = 0; k < n; k += pasK) if (!vu.has(k)) { vu.add(k); o.push(k); }
+      for (const pasK of [12, 6, 3, 1]) for (let k = k0; k < n; k += pasK) if (!vu.has(k)) { vu.add(k); o.push(k); }
       return o;
     };
     let file: { p: Plan; k: number }[] = [];
@@ -339,14 +368,14 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
           pomper();
         };
         im.onerror = () => { enCours--; p.vol?.delete(k); pomper(); };
-        im.src = url(p, k);
+        im.src = adresse(cfg, p, k);
       }
     };
     const charger = (s: Scene) => {
       s.chargee = true;
       for (const p of s.plans) {
         p.imgs = new Array(p.n);
-        for (const k of ordre(p.n)) file.push({ p, k });
+        for (const k of ordre(p.n, p.premiere ?? 0)) file.push({ p, k });
       }
       pomper();
     };
@@ -356,8 +385,8 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       file = file.filter((f) => f.p.imgs);
     };
     const indice = (p: Plan, t: number) => {
-      const d0 = p.depart ?? p.debut;
-      return Math.round(borne((t - d0) / (p.fin - d0)) * (p.n - 1));
+      const d0 = p.depart ?? p.debut, k0 = p.premiere ?? 0;
+      return k0 + Math.round(borne((t - d0) / (p.fin - d0)) * (p.n - 1 - k0));
     };
     const parScene = (t: number) => {
       SCENES.forEach((s, i) => {
