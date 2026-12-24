@@ -166,6 +166,19 @@
     if (t) t.remove();
   }
 
+  function postChat(text) {
+    return fetch(API_BASE + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId, message: text }),
+    });
+  }
+
+  function addUnavailable() {
+    hideTyping();
+    addMessage("Désolé, je ne peux pas répondre pour le moment. Contactez-nous à contact@alliance-digitale.fr.", false);
+  }
+
   // Envoyer un message
   async function sendMessage() {
     const text = input.value.trim();
@@ -176,23 +189,30 @@
 
     const ok = await ensureSession();
     if (!ok) {
-      hideTyping();
-      addMessage("Désolé, je ne peux pas répondre pour le moment. Contactez-nous à contact@alliance-digitale.fr.", false);
+      addUnavailable();
       return;
     }
 
     try {
-      const res = await fetch(API_BASE + '/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ session_id: sessionId, message: text }),
-      });
-      hideTyping();
+      let res = await postChat(text);
+      if (res.status === 403) {
+        // Session disparue côté serveur : nouvelle session, un seul renvoi
+        sessionId = null;
+        try { localStorage.removeItem('ad_chatbot_session'); } catch(e) {}
+        if (!await ensureSession()) {
+          addUnavailable();
+          return;
+        }
+        res = await postChat(text);
+      }
       if (!res.ok) {
-        addMessage("Désolé, une erreur est survenue. Contactez-nous à contact@alliance-digitale.fr.", false);
+        const err = res.status === 429 ? await res.json().catch(() => null) : null;
+        hideTyping();
+        addMessage((err && err.error) || "Désolé, une erreur est survenue. Contactez-nous à contact@alliance-digitale.fr.", false);
         return;
       }
       const data = await res.json();
+      hideTyping();
       addMessage(data.reply || "Désolé, je n'ai pas compris. Pouvez-vous reformuler ?", false);
     } catch(e) {
       hideTyping();
