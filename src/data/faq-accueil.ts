@@ -21,7 +21,7 @@ export const FAQ_ACCUEIL: { question: string; reponse: string }[] = [
   },
   {
     question: "Qu'est-ce que l'AI Act change pour ma PME\u00a0?",
-    reponse: "L'AI Act est le règlement européen sur l'IA. Former les personnes qui utilisent l'IA est une obligation depuis le 2\u00a0février 2025. Indiquer qu'on parle à une IA devient obligatoire à partir du 2\u00a0août 2026. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2\u00a0décembre 2027. Nous vous aidons à faire le point sur vos usages. Information générale, pas un conseil juridique.",
+    reponse: "L'AI Act est le règlement européen sur l'IA. Depuis le 2\u00a0février 2025, l'entreprise doit prendre des mesures pour que les personnes qui utilisent l'IA la maîtrisent suffisamment. Depuis le 2\u00a0août 2026, il faut indiquer qu'on parle à une IA. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2\u00a0décembre 2027. Nous vous aidons à faire le point sur vos usages. Information générale, pas un conseil juridique.",
   },
   {
     question: "Où êtes-vous basés, et intervenez-vous au Mans\u00a0?",
