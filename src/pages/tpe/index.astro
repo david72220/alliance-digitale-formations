@@ -4,6 +4,8 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Journee from '../../components/accueil/Journee.astro';
+import FaqPage from '../../components/FaqPage.astro';
+import { FAQ_TPE, faqPageLd } from '../../data/faq-pages';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/tpe/TPE-*.jpg', { eager: true });
 const image = (n: number) => images[`../../assets/tpe/TPE-${n}.jpg`].default;
@@ -13,7 +15,7 @@ const etapes = [
   {
     heure: '19 h 00',
     as: 'h1' as const,
-    kicker: 'Artisans, indépendants et TPE de la Sarthe',
+    kicker: 'Artisans, indépendants et TPE du Mans et de la Sarthe',
     titre: 'Seul à tout gérer, encore à 19 h ?',
     texte: "Devis, factures, appels manqués, mails : quand on travaille seul, tout repose sur vous. Des outils simples peuvent reprendre une partie de la charge, à la taille de votre activité.",
     cta: { label: 'Réserver mon diagnostic offert de 30 min', href: '/contact/' },
@@ -81,9 +83,10 @@ const gratuits = [
 ---
 
 <Layout
-  title="Artisans et indépendants en Sarthe | Alliance Digitale"
-  description="Artisans, indépendants et TPE de la Sarthe : un site qui prend les rendez-vous, un standardiste IA, vos anciens clients relancés, vos comptes tenus. Diagnostic offert de 30 min."
+  title="IA pour artisans et TPE en Sarthe | Alliance Digitale"
+  description="Artisans et indépendants de la Sarthe : standard IA, site qui prend les rendez-vous, relances d'anciens clients, comptes tenus. Prix affichés."
   theme="clair"
+  jsonLd={faqPageLd(FAQ_TPE)}
 >
   <Header />
 
@@ -122,7 +125,16 @@ const gratuits = [
       </div>
     </section>
 
-    <section data-cv aria-labelledby="titre-gratuit" class="bg-cream py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+    <section data-cv aria-labelledby="titre-commencer" class="bg-cream py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="titre-commencer" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">L'IA pour les artisans en Sarthe : par quoi commencer</h2>
+        <p class="text-ink-soft leading-relaxed mb-4">Commencez par ce qui vous coûte le plus aujourd'hui : les appels perdus pendant les chantiers, les devis sans réponse, ou les papiers du soir. Choisissez un seul outil, réglé pour vous, et validez chaque message avant qu'il parte.</p>
+        <p class="text-ink-soft leading-relaxed mb-4">Si le téléphone sonne pendant que vous travaillez, regardez le <a href="/sites-web-artisans/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">standardiste IA</a>. Si vos anciens clients ne reviennent plus, regardez <a href="/second-souffle/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Second Souffle</a>. Si les tickets s'entassent, regardez <a href="/compte-perso/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Compte Perso</a>. Vous hésitez entre deux outils ? <a href="/contact/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">L'échange de 30 min</a>, offert, sert à choisir.</p>
+        <p class="text-ink-soft leading-relaxed">Nous travaillons avec les artisans et indépendants du Mans, de toute la Sarthe et des départements voisins.</p>
+      </div>
+    </section>
+
+    <section data-cv aria-labelledby="titre-gratuit" class="bg-sand py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Gratuit</p>
         <h2 id="titre-gratuit" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-8">Commencez sans rien payer</h2>
@@ -139,8 +151,15 @@ const gratuits = [
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-6">On regarde ensemble ce qui vous prend le plus de temps ?</h2>
           <p class="text-ink-soft text-lg mb-8">30 minutes offertes, sans engagement, pour repérer l'outil qui vous soulage en premier.</p>
           <a href="/contact/" class="btn-primary text-base px-8 py-4">Prendre rendez-vous</a>
-          <p class="mt-6 text-sm text-ink-soft">Vous avez une équipe ? <a href="/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir la version PME</a></p>
+          <p class="mt-6 text-sm text-ink-soft">Vous avez une équipe ? <a href="/pme/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir les outils pour les PME</a></p>
         </div>
+      </div>
+    </section>
+
+    <section data-cv id="faq" aria-labelledby="titre-faq" class="bg-cream scroll-mt-28 py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 id="titre-faq" class="font-display text-2xl sm:text-3xl font-bold text-ink text-center mb-8">Questions des artisans et indépendants sur l'IA</h2>
+        <FaqPage faq={FAQ_TPE} theme="clair" />
       </div>
     </section>
   </main>

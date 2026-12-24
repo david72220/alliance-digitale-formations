@@ -2,12 +2,12 @@
 import { Image } from 'astro:assets';
 import photoDavid from '../../assets/david-ollivier.jpg';
 
-// Méthode FDE : 4 phases, chacune avec son livrable (C3 : formulation retenue pour le SEO).
+// Méthode APOCES (décision de David du 20/12/2026) : 4 étapes, chacune avec son livrable.
 const phases = [
-  { code: 'C1', titre: 'Diagnostic rapide', texte: "Audit express sur le cas d'usage que vous choisissez, dans votre entreprise.", livrable: "Prototype fonctionnel + rapport d'opportunités" },
-  { code: 'C2', titre: 'Compétences et analyse', texte: 'Formation de vos équipes et analyse de vos processus.', livrable: 'Équipes formées + cartographie des processus' },
-  { code: 'C3', titre: 'Déploiement sur mesure', texte: 'Un assistant sur vos documents, accès selon vos habilitations.', livrable: 'Assistant opérationnel' },
-  { code: 'C4', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.', livrable: "Plan d'évolution + veille mensuelle" },
+  { code: 'A', titre: 'Audit', texte: 'Une demi-journée dans vos locaux\u00a0: vos tâches, vos documents, vos usages.', livrable: 'Rapport de pistes classées' },
+  { code: 'POC', titre: 'La preuve sur un cas réel', texte: 'La piste retenue, testée sur un vrai dossier de votre entreprise.', livrable: 'Prototype sur un vrai dossier' },
+  { code: 'E', titre: 'Évolution', texte: "L'outil déployé, vos équipes formées, des accès selon les droits de chacun.", livrable: 'Outil en service + équipes formées' },
+  { code: 'S', titre: 'Suivi', texte: 'Chaque mois\u00a0: surveillance, tests, mises à jour, point avec vos équipes.', livrable: 'Point mensuel avec vos équipes' },
 ];
 ---
 
@@ -16,7 +16,8 @@ const phases = [
     <div class="grille">
       <div class="tete">
         <p class="kicker" data-revele="monte">Ma méthode&nbsp;: ingénieur déployé chez vous (FDE)</p>
-        <h2 id="titre-methode" data-mots>Logiciels IA et automatisations sur mesure, construits avec vous sur vos vrais dossiers.</h2>
+        <h2 id="titre-methode" data-mots>La méthode APOCES&nbsp;: un accompagnement IA en 4 étapes</h2>
+        <p class="sous-titre" data-revele="monte">Logiciels IA et automatisations sur mesure, construits avec vous sur vos vrais dossiers.</p>
         <figure class="fondateur" data-revele="monte" style="--d:2">
           <div class="photo">
             <Image src={photoDavid} alt="David Ollivier, fondateur d'Alliance Digitale" widths={[120, 240]} sizes="(max-width: 600px) 80px, 120px" width={240} height={240} formats={['avif', 'webp']} quality={78} loading="lazy" decoding="async" />
@@ -44,7 +45,7 @@ const phases = [
       </div>
     </div>
     <div class="pied" data-revele="monte">
-      <p>Chaque phase se décide et se facture seule&nbsp;: vous validez la valeur sur un cas réel avant d'aller plus loin.</p>
+      <p>Chaque étape se décide et se facture seule&nbsp;: vous validez la valeur sur un cas réel avant d'aller plus loin.</p>
       <a class="lien-fleche" href="/accompagnement/">Le détail du parcours <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -52,7 +53,8 @@ const phases = [
 
 <style>
   .grille { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4.5rem; align-items: start; }
-  .tete h2 { margin: .8rem 0 2rem; font: 700 clamp(1.8rem, 3.1vw, 2.7rem)/1.1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.01em; color: var(--fg); }
+  .tete h2 { margin: .8rem 0 1rem; font: 700 clamp(1.8rem, 3.1vw, 2.7rem)/1.1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.01em; color: var(--fg); }
+  .sous-titre { margin: 0 0 2rem; font-size: 1.15rem; line-height: 1.55; color: var(--fg-doux); }
   .fondateur { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.4rem; align-items: start; }
   .photo { width: 7.5rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--a-claire); }
   .photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
