@@ -11,9 +11,6 @@
 <meta property="og:description" content="Comment un second cerveau travaille pour votre entreprise : le pilotage d'un projet IA, scène par scène.">
 <meta property="og:url" content="https://www.alliance-digitale.fr/second-cerveau/">
 <meta property="og:image" content="https://www.alliance-digitale.fr/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style is:global>
   :root{
     --turq:#669AE3; --wire:#1e5a86; --nodebg:rgba(7,13,24,.78);
@@ -73,7 +70,7 @@
   /* titre de scène */
   .shead{margin:14px 24px 0;transition:opacity .2s ease}
   .st1{
-    font-family:Poppins,system-ui,sans-serif;font-weight:700;
+    font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700;
     font-size:34px;line-height:1.08;color:#fff;letter-spacing:-.01em;
   }
   .st2{margin-top:3px;color:var(--turq);font-weight:600;font-size:16px;line-height:1.3}
@@ -87,7 +84,7 @@
   @keyframes cardIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
   .badge{
     flex:none;width:38px;height:38px;border-radius:8px;background:var(--turq);
-    color:#04121f;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:17px;
+    color:#04121f;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700;font-size:17px;
     display:flex;align-items:center;justify-content:center;
   }
   .ct-t{color:#fff;font-weight:600;font-size:16px;line-height:1.25}
@@ -123,7 +120,7 @@
   }
   .node .ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .nt{
-    min-width:0;color:#fff;font-family:Poppins,system-ui,sans-serif;font-weight:600;
+    min-width:0;color:#fff;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:600;
     font-size:12.5px;line-height:15px;white-space:nowrap;overflow:hidden;
   }
   .ns{
@@ -263,7 +260,7 @@ var DATA=[
    {"id":"github","t":"GitHub privé","s":"versionné ; le privé reste local","col":"R","r":3,"ic":"github","etat":"ok"},
    {"id":"skills","t":"Skills communs","s":"Claude et Hermes, un seul fichier","col":"L","r":4,"ic":"tools","etat":"ok"},
    {"id":"projets","t":"Mémoire projets","s":"état, décisions, journal","col":"C","r":4,"ic":"book","etat":"ok"},
-   {"id":"gotchas","t":"Pièges connus","s":"634, rangés par domaine","col":"R","r":4,"ic":"bug","etat":"ok"},
+   {"id":"gotchas","t":"Pièges connus","s":"Rangés par domaine","col":"R","r":4,"ic":"bug","etat":"ok"},
    {"id":"curateur","t":"Curateur Hermes","s":"07 h 45 : tri, contrôle, Telegram","col":"L","r":5,"ic":"broom","etat":"ok","couleur":"#66b3e8"},
    {"id":"sync","t":"Vers l'appli","s":"08 h 15, chaque jour","col":"C","r":5,"ic":"sync","etat":"ok"},
    {"id":"sauvegarde","t":"Sauvegarde","s":"13 h, chiffrée, NAS et Drive","col":"R","r":5,"ic":"save","etat":"ok"},
@@ -592,5 +589,11 @@ if(RM)showStatic(0);else startScene(0);
 </script>
   <h1 style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden">Le second cerveau, animé — pilotage d'un projet IA, présentation animée par Alliance Digitale</h1>
   <a href="/" style="position:fixed;right:18px;bottom:16px;z-index:40;color:rgba(255,255,255,.55);font-size:12px;font-weight:600;text-decoration:none;font-family:Inter,sans-serif">← Alliance Digitale</a>
+  <script>
+    import '@fontsource/inter/400.css';
+    import '@fontsource/inter/600.css';
+    import '@fontsource/space-grotesk/600.css';
+    import '@fontsource/space-grotesk/700.css';
+  </script>
 </body>
 </html>

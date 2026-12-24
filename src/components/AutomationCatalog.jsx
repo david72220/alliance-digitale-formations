@@ -54,7 +54,7 @@ const sectors = [
     {name:"Suivi phytosanitaire et interventions",desc:"Historique des traitements par client, alertes réglementaires, carnet d'entretien digital.",hours:3,type:"admin"},
   ]},
   { id:"sante", label:"Santé & pharmacie", emoji:"🩺", trades:"Kiné · Ostéopathe · Pharmacie · Infirmier", items:[
-    {name:"Confirmation et rappels de RDV",desc:"Confirmation SMS immédiate + rappel la veille + rappel 2h avant. Réduction des no-shows de 40 %.",hours:6,type:"relation"},
+    {name:"Confirmation et rappels de RDV",desc:"Confirmation SMS immédiate + rappel la veille + rappel 2h avant.",hours:6,type:"relation"},
     {name:"Liste d'attente intelligente",desc:"Créneau libéré → SMS au premier en liste. Pas de réponse en 2h → le suivant est notifié.",hours:3,type:"admin"},
     {name:"Collecte d'informations patient",desc:"Avant le 1er RDV, le patient remplit un formulaire en ligne (antécédents, motif). 10 min gagnées par consultation.",hours:5,type:"admin"},
     {name:"Alerte stock officine (pharmacie)",desc:"Produit sous le seuil → alerte + bon de commande grossiste pré-rempli. Plus de rupture.",hours:4,type:"admin"},
@@ -159,6 +159,7 @@ export default function App(){
               </div>
             ))}
           </div>
+          <p style={{fontSize:11,color:T.textDim,marginTop:12}}>Estimations indicatives, à valider sur votre cas.</p>
         </div>
       </section>
 
