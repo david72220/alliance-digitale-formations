@@ -2,7 +2,7 @@
 
 ## 1. Vercel — reconnecter Git (auto-deploy)
 
-État actuel : Git déconnecté, chaque déploiement nécessite `npx vercel --prod` + `vercel alias set`. À corriger en premier pour fluidifier le reste.
+> Fait : GitHub est connecté à Vercel, une fusion dans `main` déploie la prod. Ne plus lancer `npx vercel --prod`. Étapes gardées pour mémoire.
 
 1. https://vercel.com/team_G7ea32rCQBeWyfLa3PfBn7b8/alliance-digitale-formations/settings/git
 2. **Connect Git Repository** → GitHub

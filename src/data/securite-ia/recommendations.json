@@ -13,8 +13,8 @@
       "local_only": false
     },
     "high": {
-      "recommended": ["azure-openai", "aws-bedrock", "ollama-local", "llama-cpp-local", "chatgpt-enterprise", "claude-entreprise", "gemini-workspace", "copilot-365", "groq"],
-      "caution": ["chatgpt-plus", "mistral-api", "claude-sonnet"],
+      "recommended": ["azure-openai", "aws-bedrock", "ollama-local", "llama-cpp-local", "chatgpt-enterprise", "claude-entreprise", "copilot-365"],
+      "caution": ["chatgpt-plus", "mistral-api", "claude-sonnet", "gemini-workspace", "groq"],
       "forbidden": ["chatgpt-free", "gemini-free", "le-chat", "perplexity", "grok", "deepseek", "qwen", "kimi", "glm", "meta-ai"],
       "local_only": false
     },
