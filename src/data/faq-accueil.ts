@@ -25,7 +25,7 @@ export const FAQ_ACCUEIL: { question: string; reponse: string }[] = [
   },
   {
     question: "Où êtes-vous basés, et intervenez-vous au Mans\u00a0?",
-    reponse: `Alliance Digitale est l'entreprise de David Ollivier, basée ${LIEU}. Nous accompagnons les PME, artisans et indépendants du Mans et de toute la Sarthe. Le diagnostic de 30\u00a0min se fait en visio ou par téléphone.`,
+    reponse: `Alliance Digitale est l'entreprise de David Ollivier, basée ${LIEU}. Nous accompagnons les PME, artisans et indépendants du Mans, de toute la Sarthe et des départements voisins. Nous venons dans vos locaux pour l'audit, la mise en place et la formation. Le diagnostic de 30\u00a0min se fait en visio ou par téléphone.`,
   },
 ];
 

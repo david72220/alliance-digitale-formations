@@ -24,7 +24,7 @@ const breadcrumbJsonLd = {
 
 <Layout
   title="Zones d'intervention — Alliance Digitale en Sarthe et région"
-  description="Alliance Digitale accompagne les PME en IA et automatisation en Sarthe et dans les départements limitrophes : Mayenne, Orne, Maine-et-Loire."
+  description="IA et automatisation pour PME en Sarthe et dans les départements voisins : Orne, Eure-et-Loir, Loir-et-Cher, Indre-et-Loire, Maine-et-Loire, Mayenne."
   jsonLd={breadcrumbJsonLd}
 >
   <Header />
@@ -37,8 +37,8 @@ const breadcrumbJsonLd = {
           Formation et automatisation IA pour PME, en Sarthe et au-delà
         </h1>
         <p class="text-white/75 text-lg leading-relaxed max-w-3xl mb-14">
-          Alliance Digitale se déplace dans toute la Sarthe et dans les grandes villes des départements
-          limitrophes des Pays de la Loire. Chaque page ci-dessous présente le tissu économique local
+          Alliance Digitale est basée en Sarthe et intervient sur site dans la Sarthe et les départements
+          voisins. Chaque page ci-dessous présente le tissu économique local
           et les cas d'usage d'automatisation les plus pertinents pour les PME de la zone.
         </p>
 
@@ -55,7 +55,7 @@ const breadcrumbJsonLd = {
           ))}
         </div>
 
-        <h2 class="text-2xl font-bold text-white mb-6">Départements limitrophes</h2>
+        <h2 class="text-2xl font-bold text-white mb-6">Départements voisins</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {parLimitrophe.map((z) => (
             <a href={`/zones/${z.slug}/`} class="relief-panel relief-1 p-5 block hover:translate-y-[-2px] transition-transform">

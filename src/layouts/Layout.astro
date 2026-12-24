@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ChatBotAD from '../components/ChatBotAD.astro';
+import { AREA_SERVED } from '../data/zone-intervention';
 
 export interface Props {
   title: string;
@@ -43,7 +44,7 @@ const organizationLd = {
     "addressRegion": "Pays de la Loire",
     "addressCountry": "FR"
   },
-  "areaServed": { "@type": "AdministrativeArea", "name": "Sarthe" },
+  "areaServed": AREA_SERVED,
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services Alliance Digitale",

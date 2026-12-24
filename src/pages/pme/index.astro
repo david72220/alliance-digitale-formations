@@ -3,111 +3,45 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import FaqPage from '../../components/FaqPage.astro';
+import { FAQ_PME, faqPageLd } from '../../data/faq-pages';
 import posterParcours from '../../assets/accueil/poster-parcours.jpg';
-// Parcours d'intégration IA — 4 phases, 4 livrables (affiché dans le hero)
+// Méthode APOCES : 4 étapes, 4 livrables
 const parcoursSteps = [
   {
-    num: 'C1',
-    titre: 'Diagnostic rapide',
-    texte: "Audit IA express sur le cas d'usage que vous choisissez : validez la valeur de l'IA sur une situation réelle de votre entreprise, en quelques semaines.",
-    livrable: 'Prototype fonctionnel + rapport d\'opportunités',
+    num: 'A',
+    titre: 'Audit',
+    texte: 'Une demi-journée dans vos locaux : vos tâches, vos documents, vos usages actuels.',
+    livrable: 'Rapport de pistes classées',
   },
   {
-    num: 'C2',
-    titre: 'Montée en compétence & analyse',
-    texte: 'Formation de vos équipes et audit complet de vos processus existants.',
-    livrable: 'Équipes formées + cartographie des processus',
+    num: 'POC',
+    titre: 'La preuve sur un cas réel',
+    texte: "La piste retenue, testée sur un vrai dossier de votre entreprise, avant d'investir.",
+    livrable: 'Prototype sur un vrai dossier',
   },
   {
-    num: 'C3',
-    titre: 'Déploiement sur mesure',
-    texte: 'Second cerveau sécurisé (architecture RAG), accès stricts selon vos habilitations.',
-    livrable: 'Second cerveau RAG opérationnel',
+    num: 'E',
+    titre: 'Évolution',
+    texte: 'Un assistant déployé sur vos documents, des accès selon les droits de chacun, vos équipes formées.',
+    livrable: 'Outil en service + équipes formées',
   },
   {
-    num: 'C4',
-    titre: 'Pérennisation',
-    texte: 'Formation avancée, veille technologique, améliorations continues.',
-    livrable: "Plan d'évolution + veille mensuelle",
+    num: 'S',
+    titre: 'Suivi',
+    texte: 'Chaque mois : surveillance, tests, mises à jour et point avec vos équipes.',
+    livrable: 'Point mensuel avec vos équipes',
   },
 ];
 
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "C'est quoi exactement l'accompagnement Alliance Digitale ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Un parcours balisé en 4 phases pour votre PME : diagnostic express (C1), montée en compétence et analyse (C2), déploiement sur mesure type second cerveau (C3), puis pérennisation (C4). Chaque phase produit un livrable concret et se décide indépendamment des suivantes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien de temps dure un diagnostic ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le diagnostic offert dure 30 min, en visio ou par téléphone. L'audit express C1 démarre ensuite sur un cas d'usage que vous choisissez et se conclut par un prototype fonctionnel et un rapport d'opportunités — sans engagement sur la suite."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Faut-il des compétences en IA en interne ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non, aucune. Les formations repartent de zéro et sont appliquées à votre métier. Chaque livrable est pensé pour être utilisé par vos équipes sans bagage technique."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Ça concerne quelles entreprises ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Toute PME avec salariés en Sarthe et dans les Pays de la Loire : artisans du BTP, commerces, professions libérales, santé, immobilier, restauration, transport… Si vous avez des tâches répétitives, nous pouvons les automatiser."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Qu'est-ce que l'AI Act change pour ma PME ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "L'AI Act est le règlement européen sur l'IA. Depuis le 2 février 2025, l'entreprise doit prendre des mesures pour que les personnes qui utilisent l'IA la maîtrisent suffisamment. Depuis le 2 août 2026, il faut indiquer qu'on parle à une IA. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien ça coûte ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Et si le résultat ne me convient pas ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Où sont traités mes documents ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources. Information générale, pas un conseil juridique."
-      }
-    }
-  ]
-};
+// La vidéo montre l'ancien parcours en 4 phases : passer à true quand sa version APOCES sera en ligne.
+const afficherVideo = false;
 ---
 
 <Layout
-  title="IA et automatisation pour PME en Sarthe | Alliance Digitale"
-  description="PME de la Sarthe : vos documents rangés et interrogeables, vos devis relancés, vos équipes formées à l'IA. Diagnostic offert de 30 min."
-  jsonLd={faqLd}
+  title="IA pour PME au Mans et en Sarthe | Alliance Digitale"
+  description="PME du Mans et de la Sarthe : documents au propre, assistant IA, devis relancés, équipes formées. Diagnostic offert de 30 min, offres sur devis."
+  jsonLd={faqPageLd(FAQ_PME)}
   theme="clair"
 >
   <Header />
@@ -116,17 +50,18 @@ const faqLd = {
     <div class="bg-cream px-4 sm:px-6 lg:px-8 pt-32 pb-4">
       <div class="max-w-7xl mx-auto"><div class="max-w-3xl">
         <p class="font-display text-sm font-semibold uppercase tracking-widest text-ink-blue mb-4">PME · avec une équipe</p>
-        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">Les outils IA pour les PME de la Sarthe</h1>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">L'IA pour les PME du Mans et de la Sarthe, étape par étape</h1>
         <p class="text-lg sm:text-xl text-ink-soft leading-relaxed">Vos documents rangés et interrogeables, vos devis relancés, vos équipes formées, un point chaque mois. On commence par un diagnostic sur un cas réel de votre entreprise.</p>
       </div></div>
     </div>
 
     <!-- ============================================================ -->
-    <!-- 1 · PARCOURS C1→C4, vidéo, encart, chips -->
+    <!-- 1 · MÉTHODE APOCES, vidéo, encart, chips -->
     <!-- ============================================================ -->
     <div id="parcours" class="bg-cream scroll-mt-28 py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
-        <p class="text-ink-blue text-xs font-bold uppercase tracking-widest mb-4" data-reveal>Le parcours — 4 phases balisées, 4 livrables concrets</p>
+        <p class="text-ink-blue text-xs font-bold uppercase tracking-widest mb-4" data-reveal>4 étapes, 4 livrables concrets</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-8" data-reveal>La méthode APOCES : un accompagnement IA en 4 étapes</h2>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-0" data-reveal>
           {parcoursSteps.map((step, i) => (
             <div class={i < parcoursSteps.length - 1 ? 'relative md:mr-6' : 'relative'}>
@@ -137,7 +72,7 @@ const faqLd = {
               )}
               <div class="h-full rounded-xl border border-line bg-white shadow-sm p-5 hover:border-ink-blue/40 transition-colors">
                 <div class="font-display text-sm font-bold text-ink-blue tracking-widest">{step.num}</div>
-                <p class="font-display text-lg font-bold text-ink mt-1.5 mb-2 leading-snug">{step.titre}</p>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2 leading-snug">{step.titre}</h3>
                 <p class="text-sm text-ink-soft leading-relaxed mb-3">{step.texte}</p>
                 <span class="block text-xs text-ink-blue bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5">
                   <strong class="text-ink font-semibold">Livrable :</strong> {step.livrable}
@@ -148,7 +83,8 @@ const faqLd = {
         </div>
 
         <!-- Vidéo + encart « Par où commencer ? » -->
-        <div class="grid lg:grid-cols-5 gap-4 mt-6" data-reveal>
+        <div class:list={['grid gap-4 mt-6', afficherVideo && 'lg:grid-cols-5']} data-reveal>
+          {afficherVideo && (
           <div class="lg:col-span-3">
             <div
               id="video-parcours"
@@ -185,12 +121,13 @@ const faqLd = {
               </div>
             </div>
           </div>
-          <div class="lg:col-span-2 rounded-2xl border border-line bg-white shadow-sm p-6">
+          )}
+          <div class:list={['rounded-2xl border border-line bg-white shadow-sm p-6', afficherVideo && 'lg:col-span-2']}>
             <p class="font-display text-lg font-bold text-ink mb-3">Par où commencer ?</p>
             <ul class="space-y-2.5 text-sm text-ink-soft leading-relaxed">
-              <li><strong class="text-ink">C1 sans engagement</strong> : l'audit express démarre sur le cas d'usage que vous choisissez.</li>
+              <li><strong class="text-ink">Un diagnostic offert de 30 min</strong>, en visio ou par téléphone, sans engagement.</li>
               <li><strong class="text-ink">Vous validez la valeur</strong> de l'IA sur un cas réel avant de décider de la suite.</li>
-              <li><strong class="text-ink">Chaque phase se facture seule</strong> — aucun forfait imposé.</li>
+              <li><strong class="text-ink">Chaque étape se facture seule</strong> : aucun forfait imposé.</li>
             </ul>
             <a href="/contact/" class="btn-primary mt-5 text-sm px-5 py-2.5">Réserver mon diagnostic offert</a>
           </div>
@@ -324,77 +261,11 @@ const faqLd = {
         <div class="text-center mb-12" data-reveal>
           <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-3">Questions fréquentes</p>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
-            Vous hésitez encore ?
+            Questions des dirigeants sur l'IA en PME
           </h2>
         </div>
 
-        <div class="space-y-4">
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer" open>
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              C'est quoi exactement l'accompagnement Alliance Digitale ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Un parcours balisé en 4 phases pour votre PME : diagnostic express (C1), montée en compétence et analyse (C2), déploiement sur mesure type second cerveau (C3), puis pérennisation (C4). Chaque phase produit un livrable concret et se décide indépendamment des suivantes.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Combien de temps dure un diagnostic ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Le diagnostic offert dure 30 min, en visio ou par téléphone. L'audit express C1 démarre ensuite sur un cas d'usage que vous choisissez et se conclut par un prototype fonctionnel et un rapport d'opportunités — sans engagement sur la suite.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Faut-il des compétences en IA en interne ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Non, aucune. Les formations repartent de zéro et sont appliquées à votre métier. Chaque livrable est pensé pour être utilisé par vos équipes sans bagage technique.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Ça concerne quelles entreprises ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Toute PME avec salariés en Sarthe et dans les Pays de la Loire : artisans du BTP, commerces, professions libérales, santé, immobilier, restauration, transport… Si vous avez des tâches répétitives, nous pouvons les automatiser.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Qu'est-ce que l'AI Act change pour ma PME ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">L'AI Act est le règlement européen sur l'IA. Depuis le 2 février 2025, l'entreprise doit prendre des mesures pour que les personnes qui utilisent l'IA la maîtrisent suffisamment. Depuis le 2 août 2026, il faut indiquer qu'on parle à une IA. Les usages à haut risque, comme le tri de CV ou l'évaluation des salariés, sont concernés à partir du 2 décembre 2027. Nous vous aidons à faire le point sur vos usages.</p>
-            <p class="mt-2 text-sm text-ink-soft">Information générale, pas un conseil juridique.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Combien ça coûte ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Le diagnostic de 30 min est offert. Les offres sont ensuite sur devis, selon votre situation. Le challenge 5 jours et l'outil de sécurité documentaire sont gratuits.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Et si le résultat ne me convient pas ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Chaque phase se décide et se facture séparément. Après le diagnostic, vous repartez avec des pistes, sans engagement. Après l'audit express (C1), vous gardez le prototype et le rapport, et vous choisissez ou non la suite.</p>
-          </details>
-
-          <details class="group rounded-2xl border border-line bg-white shadow-sm p-6 cursor-pointer">
-            <summary class="flex items-center justify-between text-ink font-semibold text-lg list-none">
-              Où sont traités mes documents ?
-              <svg class="w-5 h-5 text-ink-blue transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-4 text-ink-soft leading-relaxed">Vos données restent sous votre contrôle, selon l'architecture retenue (sur vos serveurs, ou chez un hébergeur européen sous contrat). L'assistant ne consulte que les documents autorisés et cite ses sources.</p>
-            <p class="mt-2 text-sm text-ink-soft">Information générale, pas un conseil juridique.</p>
-          </details>
-        </div>
+        <FaqPage faq={FAQ_PME} theme="clair" />
 
         <div class="mt-20 text-center" data-reveal>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-6">

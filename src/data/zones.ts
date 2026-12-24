@@ -44,23 +44,18 @@ export const ZONES: Zone[] = [
     departementNom: 'Sarthe',
     tier: 1,
     distanceLeMans: 'préfecture de la Sarthe',
-    modeIntervention: 'Présentiel dans vos locaux ou dans nos espaces de formation, ou à distance selon vos préférences.',
+    modeIntervention: 'Dans vos locaux, avec vos équipes et vos outils, ou à distance selon vos préférences.',
     zoneActivite: 'zones d\'activité de Ruaudin, Novaxis et du technopôle du Mans',
-    accroche: `Le Mans concentre le principal bassin économique de la Sarthe. Autour du centre-ville et des zones d'activité de Ruaudin, Novaxis et du technopôle, plusieurs milliers de PME emploient entre 3 et 49 salariés — le cœur de cible d'Alliance Digitale. C'est notre ville de rattachement : les échanges en présentiel s'organisent sans contrainte de déplacement, et la majorité de nos accompagnements en cours se déroulent ici.`,
+    accroche: `Le Mans concentre le principal bassin économique de la Sarthe. Autour du centre-ville et des zones d'activité de Ruaudin, Novaxis et du technopôle, commerces, garages, bureaux d'études et restaurants forment un tissu de PME très varié. Alliance Digitale est basée en Sarthe : l'audit d'une demi-journée, la mise en place et la formation se font dans vos locaux, avec vos équipes.`,
     pitchSecteur: `Le tissu manceau est dominé par le commerce et la réparation automobile, suivi des activités scientifiques et techniques puis de l'hébergement-restauration. Cette diversité sectorielle est un atout : elle permet d'adapter précisément les cas pratiques de formation au métier de chaque entreprise plutôt que de proposer un contenu générique. Pour un commerce ou un garage, l'automatisation porte souvent sur les devis, les relances et la prise de rendez-vous ; pour un bureau d'études ou un cabinet technique, sur la rédaction, l'analyse de documents et la veille.`,
-    etudeCasSlug: 'comptes-rendus-pme-industrielle',
     faq: [
       {
-        question: "Intervenez-vous directement dans les locaux des entreprises manceaux ?",
-        reponse: "Oui, c'est notre mode d'intervention principal au Mans : audit et formation se font sur site, dans vos locaux, avec vos outils et vos équipes.",
+        question: "Intervenez-vous dans les locaux des entreprises du Mans ?",
+        reponse: "Oui. L'audit d'une demi-journée, la mise en place et la formation se font dans vos locaux, avec vos équipes et sur vos outils. Le diagnostic de 30 min, lui, se fait en visio ou par téléphone. Alliance Digitale est basée en Sarthe et accompagne les PME, artisans et indépendants du Mans. Nous préférons travailler sur vos vrais dossiers plutôt que sur des exemples : un devis, une procédure, une question que votre équipe pose chaque jour.",
       },
       {
         question: "Vos formations sont-elles adaptées aux commerces et garages du Mans, très présents localement ?",
-        reponse: "Oui. Le secteur commerce et réparation automobile est le premier employeur PME de la ville : nos ateliers pratiques s'appuient sur des cas concrets — prise de rendez-vous automatisée, relances devis, gestion des stocks — directement transposables à ce type d'activité.",
-      },
-      {
-        question: "Combien de temps faut-il pour mettre en place un premier automatisme ?",
-        reponse: "Un premier workflow simple (relance email, notification, saisie automatisée) se conçoit en une demi-journée à une journée d'atelier, directement opérationnel à l'issue de la session.",
+        reponse: "Oui. Nos ateliers pratiques s'appuient sur des cas concrets, directement transposables à ce type d'activité : prise de rendez-vous automatisée, relances de devis, gestion des stocks.",
       },
     ],
     published: true,

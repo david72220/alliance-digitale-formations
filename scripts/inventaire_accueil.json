@@ -30,10 +30,13 @@
         "Diagnostic rapide",
         "Déploiement sur mesure",
         "Pérennisation",
-        "Prototype fonctionnel + rapport d'opportunités",
-        "Équipes formées + cartographie des processus",
-        "Plan d'évolution + veille mensuelle",
-        "Chaque phase se décide et se facture seule",
+        "La méthode APOCES : un accompagnement IA en 4 étapes",
+        "Rapport de pistes classées",
+        "Prototype sur un vrai dossier",
+        "Outil en service + équipes formées",
+        "Point mensuel avec vos équipes",
+        "Chaque étape se décide et se facture seule",
+        "Sans lien avec l'association alliancedigitale.org",
         "Commencez sans rien payer",
         "Sécurité des documents",
         "Challenge IA 5 jours",
@@ -43,8 +46,8 @@
       ],
       "ajouts": ["690 €", "990 € + 39 €/mois", "1 490 € + 79 €/mois", "290 €", "9,90 €/mois"],
       "meta": {
-        "title": "Alliance Digitale : IA et automatisation pour PME en Sarthe",
-        "description_contient": "Sans lien avec alliancedigitale.org"
+        "title": "Alliance Digitale : IA pour PME et artisans, Le Mans, Sarthe",
+        "description_contient": "entreprise de David Ollivier"
       }
     },
     "contact/index.html": {

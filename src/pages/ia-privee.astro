@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LienCote from '../components/LienCote.astro';
+import FaqPage from '../components/FaqPage.astro';
+import { FAQ_IA_PRIVEE, faqPageLd } from '../data/faq-pages';
+import { AREA_SERVED } from '../data/zone-intervention';
 
 const pageUrl = new URL('/ia-privee/', Astro.site).toString();
 const jsonLd = [
@@ -13,7 +16,7 @@ const jsonLd = [
     "description": "Mise au propre des documents puis déploiement d'un assistant IA qui cite ses sources et respecte les droits d'accès. Diagnostic offert de 30 min.",
     "url": pageUrl,
     "provider": { "@id": `${new URL('/', Astro.site).toString().replace(/\/$/, '')}/#organization` },
-    "areaServed": { "@type": "AdministrativeArea", "name": "Sarthe" },
+    "areaServed": AREA_SERVED,
   },
   {
     "@context": "https://schema.org",
@@ -24,6 +27,7 @@ const jsonLd = [
       { "@type": "ListItem", "position": 3, "name": "IA privée", "item": pageUrl },
     ],
   },
+  faqPageLd(FAQ_IA_PRIVEE),
 ];
 
 const icons: Record<string, string> = {
@@ -135,8 +139,8 @@ const livrables = [
 ---
 
 <Layout
-  title="IA privée pour PME en Sarthe | Alliance Digitale"
-  description="Mettez vos documents au propre, puis déployez un assistant IA qui cite ses sources et respecte les droits d'accès. Diagnostic offert de 30 min."
+  title="IA privée pour PME en Sarthe : vos documents, vos règles"
+  description="IA privée pour PME du Mans et de la Sarthe : documents au propre, assistant qui cite ses sources, droits d'accès. Diagnostic offert de 30 min."
   jsonLd={jsonLd}
 >
   <Header />
@@ -145,16 +149,15 @@ const livrables = [
     <section class="pt-36 pb-10 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto text-center">
         <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight" data-reveal>
-          Une IA qui répond depuis vos documents, sous votre contrôle
+          IA privée : un assistant qui répond depuis vos documents
         </h1>
         <p class="text-lg text-white/70 max-w-2xl mx-auto" data-reveal>
-          Vos salariés utilisent peut-être déjà des IA grand public. Nous préparons d'abord vos documents, puis nous déployons un assistant qui répond depuis eux, sources citées.
+          Vos salariés utilisent peut-être déjà des IA grand public pour des devis ou des contrats. Nous préparons d'abord vos documents, puis nous déployons un assistant qui répond depuis eux, sources citées et droits d'accès respectés. Pour les PME du Mans et de la Sarthe. Vos données restent sous votre contrôle, selon l'architecture retenue. Sur devis, après un diagnostic offert de 30 min.
         </p>
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="iap-titre-anim">
-      <h2 id="iap-titre-anim" class="sr-only">Présentation animée en 4 scènes</h2>
+    <section class="px-4 sm:px-6 lg:px-8 pb-16" aria-label="Présentation en 4 scènes">
       <div class="max-w-6xl mx-auto">
         <div class="iap" id="iap" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Présentation en 4 scènes">
           <div class="iap-stage" aria-live="polite">
@@ -162,7 +165,7 @@ const livrables = [
               <article class={`iap-scene${i === 0 ? ' is-active' : ''}`} data-scene={i} aria-labelledby={`iap-t-${i}`}>
                 <div class="iap-head">
                   <p class="iap-badge"><span class="iap-num">{i + 1}</span> {s.badge}</p>
-                  <h3 id={`iap-t-${i}`} class="iap-title font-serif">{s.title}</h3>
+                  <h2 id={`iap-t-${i}`} class="iap-title font-serif">{s.title}</h2>
                   <p class="iap-sub">{s.sub}</p>
                 </div>
                 <div class="iap-body">
@@ -214,7 +217,7 @@ const livrables = [
       </div>
     </section>
 
-    <section class="bg-alliance-dark-2 px-4 sm:px-6 lg:px-8 py-16">
+    <section id="mission" class="bg-alliance-dark-2 scroll-mt-28 px-4 sm:px-6 lg:px-8 py-16">
       <div class="max-w-4xl mx-auto">
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-8" data-reveal>La mission, en 4 étapes</h2>
         <ol class="grid gap-4 mb-12">
@@ -242,6 +245,13 @@ const livrables = [
           <a href="/contact/" class="btn-primary inline-flex items-center justify-center min-h-[44px]">Réserver mon diagnostic de 30 min →</a>
           <p class="text-white/70">Après la mise en place, le <a href="/offres/#suivi" class="text-alliance-blue underline underline-offset-4 hover:text-white">suivi mensuel</a> garde vos outils à jour.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="titre-faq" class="px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-4xl mx-auto">
+        <h2 id="titre-faq" class="font-serif text-3xl sm:text-4xl font-bold text-white mb-8" data-reveal>Questions sur l'IA privée</h2>
+        <FaqPage faq={FAQ_IA_PRIVEE} />
       </div>
     </section>
   </main>
