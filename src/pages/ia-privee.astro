@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LienCote from '../components/LienCote.astro';
 
 const pageUrl = new URL('/ia-privee/', Astro.site).toString();
 const jsonLd = [
@@ -229,7 +230,7 @@ const livrables = [
         <ul class="grid gap-3 mb-10 sm:grid-cols-2">
           {livrables.map((l) => (
             <li class="flex gap-3 text-white/80" data-reveal>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3b97d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#669AE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
               <span>{l}</span>
             </li>
           ))}
@@ -245,12 +246,14 @@ const livrables = [
     </section>
   </main>
 
+  <LienCote cotes={['pme']} />
+
   <Footer />
 </Layout>
 
 <style>
   .iap { border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem; background: linear-gradient(180deg,#070d18 0%,#0B1120 60%,#0e2540 100%); padding: 1.25rem; color: #fff; outline-offset: 4px; }
-  .iap:focus-visible { outline: 2px solid #3b97d3; }
+  .iap:focus-visible { outline: 2px solid #669AE3; }
   .iap-scene { padding: .5rem; display: flex; flex-direction: column; gap: 1.25rem; }
   .iap-scene + .iap-scene { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1rem; padding-top: 1.5rem; }
   .iap-badge { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6bb6e6; margin-bottom: .5rem; }
@@ -262,22 +265,22 @@ const livrables = [
   .iap-step { display: flex; gap: .75rem; padding: .75rem .9rem; border-radius: .75rem; border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); transition: border-color .4s, background .4s, color .4s; }
   .iap-step strong { display: block; color: #fff; }
   .iap-step-d { display: block; font-size: .92rem; }
-  .iap-step-n { flex: none; display: inline-flex; width: 1.7rem; height: 1.7rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #3b97d3; color: #6bb6e6; font-weight: 700; font-size: .85rem; transition: background .4s, color .4s; }
+  .iap-step-n { flex: none; display: inline-flex; width: 1.7rem; height: 1.7rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #669AE3; color: #6bb6e6; font-weight: 700; font-size: .85rem; transition: background .4s, color .4s; }
   .iap-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; position: relative; align-content: start; }
-  .iap-node { position: relative; display: flex; gap: .65rem; align-items: flex-start; padding: .7rem .8rem; border-radius: .75rem; background: rgba(7,13,24,.78); border: 1px solid rgba(59,151,211,.45); transition: opacity .5s, transform .5s; }
+  .iap-node { position: relative; display: flex; gap: .65rem; align-items: flex-start; padding: .7rem .8rem; border-radius: .75rem; background: rgba(7,13,24,.78); border: 1px solid rgba(102,154,227,.45); transition: opacity .5s, transform .5s; }
   .iap-node svg { flex: none; color: #6bb6e6; margin-top: 2px; }
   .iap-node strong { display: block; font-size: .95rem; }
   .iap-node-s { display: block; font-size: .85rem; color: rgba(255,255,255,.7); }
-  .iap-node:not(:last-child)::after { content: ""; position: absolute; left: 1.4rem; bottom: -.75rem; width: 2px; height: .75rem; background: linear-gradient(#3b97d3, rgba(59,151,211,.2)); }
+  .iap-node:not(:last-child)::after { content: ""; position: absolute; left: 1.4rem; bottom: -.75rem; width: 2px; height: .75rem; background: linear-gradient(#669AE3, rgba(102,154,227,.2)); }
   .iap-final { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; text-align: center; color: #fff; padding: .75rem; border-top: 1px solid rgba(255,255,255,.12); margin: 0; transition: opacity .6s; }
   .iap-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: 1rem; }
   .iap-nav > [hidden] { display: none; }
   .iap-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
-  .iap-btn:hover { background: rgba(59,151,211,.3); }
+  .iap-btn:hover { background: rgba(102,154,227,.3); }
   .iap-btn:focus-visible, .iap-dot:focus-visible { outline: 2px solid #6bb6e6; outline-offset: 2px; }
   .iap-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
   .iap-dot { min-height: 44px; min-width: 44px; padding: 0 .9rem; display: inline-flex; align-items: center; gap: .45rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: rgba(255,255,255,.8); font-size: .85rem; cursor: pointer; }
-  .iap-dot.is-active { background: #3b97d3; border-color: #3b97d3; color: #04101c; font-weight: 700; }
+  .iap-dot.is-active { background: #669AE3; border-color: #669AE3; color: #04101c; font-weight: 700; }
   .iap-ic-play { display: none; }
   .iap-play[data-paused="true"] .iap-ic-play { display: block; }
   .iap-play[data-paused="true"] .iap-ic-pause { display: none; }
@@ -291,8 +294,8 @@ const livrables = [
   .iap.iap-js.iap-anim .iap-final { opacity: 0; }
   .iap.iap-js.iap-anim .iap-final.is-on { opacity: 1; }
   .iap.iap-js.iap-anim .iap-step-n { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.75); }
-  .iap.iap-js.iap-anim .iap-step.is-on { border-color: #3b97d3; background: rgba(59,151,211,.14); color: #fff; }
-  .iap.iap-js.iap-anim .iap-step.is-on .iap-step-n { background: #3b97d3; color: #04101c; }
+  .iap.iap-js.iap-anim .iap-step.is-on { border-color: #669AE3; background: rgba(102,154,227,.14); color: #fff; }
+  .iap.iap-js.iap-anim .iap-step.is-on .iap-step-n { background: #669AE3; color: #04101c; }
 
   @media (min-width: 1024px) {
     .iap { padding: 2rem; }

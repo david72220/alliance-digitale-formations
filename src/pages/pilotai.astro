@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LienCote from '../components/LienCote.astro';
 
-const CAL_URL = import.meta.env.CAL_URL ?? 'https://cal.eu/alliance-digitale/decouverte-30-min';
+// Cal.eu retiré le 20/12/2026 (décision de David) : les boutons de rendez-vous mènent au formulaire « On vous rappelle ».
+const CONTACT_URL = '/contact/';
 
 const offres = [
   {
@@ -35,7 +37,7 @@ const offres = [
       'Recherche et filtres avancés',
     ],
     cta: 'Choisir Base',
-    href: CAL_URL,
+    href: CONTACT_URL,
     highlight: false,
   },
   {
@@ -53,7 +55,7 @@ const offres = [
       'Externes sans compte (email, invitation, partage)',
     ],
     cta: 'Choisir Base+',
-    href: CAL_URL,
+    href: CONTACT_URL,
     highlight: true,
   },
 ];
@@ -115,7 +117,7 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Mes données sortent-elles de France ?', acceptedAnswer: { '@type': 'Answer', text: 'Non. L\'IA tourne par défaut sur nos serveurs situés en France : vos contenus ne partent pas vers un service américain. Les données sont hébergées en Europe et vous pouvez les exporter ou les faire effacer à tout moment (RGPD natif).' } },
+    { '@type': 'Question', name: 'Où sont traitées les données de PilotAI ?', acceptedAnswer: { '@type': 'Answer', text: 'L\'IA de PilotAI tourne par défaut chez un hébergeur situé en France, et les données sont hébergées en Europe. Vos données restent sous votre contrôle, selon l\'architecture retenue : vous pouvez demander leur export ou leur effacement.' } },
     { '@type': 'Question', name: 'En quoi PilotAI est différent d\'Asana ou Monday ?', acceptedAnswer: { '@type': 'Answer', text: 'Trois différences : l\'IA est incluse sans compteur et reste chez nous, vos réunions deviennent des comptes rendus avec des actions à valider, et vous pilotez l\'outil par la voix. Les concurrents demandent souvent un supplément mensuel pour un assistant moins intégré.' } },
     { '@type': 'Question', name: 'L\'IA décide-t-elle toute seule ?', acceptedAnswer: { '@type': 'Answer', text: 'Non. L\'IA prépare : transcription, compte rendu, actions proposées. Chaque action est validée par un humain avant d\'exister dans le projet. Le contrôle reste à votre équipe.' } },
     { '@type': 'Question', name: 'Y a-t-il un engagement ?', acceptedAnswer: { '@type': 'Answer', text: 'L\'essai de 14 jours est gratuit et sans installation. Ensuite, les offres sont mensuelles : Base à 20 € et Base+ à 25 € par utilisateur et par mois, module Commercial à +59 € par utilisateur et par mois. Chaque offre payante inclut une mise en place accompagnée, facturée une seule fois au départ (180 € ou 490 € selon l\'offre).' } },
@@ -152,7 +154,7 @@ const faqLd = {
             <span class="text-white/60">/utilisateur/mois · essai gratuit de 14 jours</span>
           </div>
           <div class="mt-8 flex flex-col sm:flex-row gap-4" data-hero-anim>
-            <a href={CAL_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold text-center">Voir PilotAI en démo</a>
+            <a href={CONTACT_URL} class="btn-primary px-8 py-3 rounded-lg font-semibold text-center">Voir PilotAI en démo</a>
             <a href="#offres" class="px-8 py-3 rounded-lg font-semibold border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition text-center">Voir les offres</a>
           </div>
         </div>
@@ -227,7 +229,7 @@ const faqLd = {
             <h3 class="font-semibold text-white text-lg">Et vous pilotez par la voix</h3>
             <p class="mt-2 text-sm text-white/70">« Crée une tâche : relancer le devis Dupont vendredi. » — l'assistant le fait, partout où vous êtes.</p>
           </div>
-          <a href={CAL_URL} class="btn-primary px-6 py-3 rounded-lg font-semibold mt-4 md:mt-0 inline-block shrink-0">Réserver une démo</a>
+          <a href={CONTACT_URL} class="btn-primary px-6 py-3 rounded-lg font-semibold mt-4 md:mt-0 inline-block shrink-0">Réserver une démo</a>
         </div>
       </div>
     </section>
@@ -375,10 +377,12 @@ const faqLd = {
       <div class="rounded-3xl border border-alliance-blue/30 bg-gradient-to-br from-alliance-dark-2 to-alliance-dark p-8 md:p-12 text-center" data-reveal>
         <h2 class="font-display text-2xl md:text-3xl font-bold text-white">Prêt à essayer PilotAI ?</h2>
         <p class="mt-3 text-white/70 max-w-xl mx-auto">Une démo de 30 minutes : on configure votre espace et vous démarrez le jour même.</p>
-        <a href={CAL_URL} class="btn-primary mt-6 inline-block px-8 py-3 rounded-lg font-semibold">Réserver ma démo</a>
+        <a href={CONTACT_URL} class="btn-primary mt-6 inline-block px-8 py-3 rounded-lg font-semibold">Réserver ma démo</a>
       </div>
     </section>
   </main>
+
+  <LienCote cotes={['pme']} />
 
   <Footer />
 </Layout>

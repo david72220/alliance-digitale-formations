@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import imgVictoire from '../../assets/accueil/V-victoire.webp';
+
+const gratuits = [
+  { href: '/securite-ia/', titre: 'Sécurité des documents', texte: 'Avant de confier un document à une IA, vérifiez le risque en 2\u00a0minutes.' },
+  { href: '/challenge/', titre: 'Challenge IA 5 jours', texte: "Cinq jours pour prendre l'IA en main, à votre rythme." },
+  { href: '/ressources/', titre: 'Micro-cours', texte: 'IA, automatisation et cybersécurité, avec exercice et corrigé.' },
+];
+---
+
+<section class="finale" id="commencer" data-fond="nuit" aria-labelledby="titre-finale">
+  <div class="image" aria-hidden="true">
+    <Picture src={imgVictoire} alt="" widths={[768, 1280, 1600]} sizes="100vw" formats={['avif', 'webp']} quality={70} loading="lazy" decoding="async" />
+  </div>
+  <div class="contenu">
+    <p class="kicker" data-revele="monte">Pour commencer</p>
+    <h2 id="titre-finale" data-mots>Commencez sans rien payer</h2>
+    <p class="intro" data-revele="monte" style="--d:2">Trois outils gratuits pour prendre l'IA en main, puis un diagnostic offert pour parler de votre cas.</p>
+    <ul class="gratuits">
+      {gratuits.map((g, i) => (
+        <li data-allume style={`--d:${i + 1}`}>
+          <a class="gratuit" href={g.href}><i class="puce" aria-hidden="true"></i><span><b>{g.titre}</b><span class="desc">{g.texte}</span></span></a>
+        </li>
+      ))}
+    </ul>
+    <div class="boutons" data-revele="monte" style="--d:3">
+      <a class="bouton rouge" href="/contact/">Diagnostic offert de 30&nbsp;min</a>
+      <a class="bouton fantome" href="/offres/">Voir toutes les offres</a>
+    </div>
+    <p class="mention">Images générées par IA, y compris celles de David Ollivier. Julien et la consultante sont des personnages fictifs. Information générale, pas un conseil juridique.</p>
+  </div>
+</section>
+
+<style>
+  .finale { position: relative; min-height: 100vh; display: grid; align-items: center; padding: 9rem 5vw 7rem; overflow: hidden; isolation: isolate; }
+  .image { position: absolute; inset: 0; z-index: -2; }
+  .image :global(picture) { display: block; height: 100%; }
+  .image :global(img), .finale::after {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 85%, transparent 100%);
+  }
+  .image :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .finale::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(2, 10, 20, .95) 0%, rgba(2, 10, 20, .86) 44%, rgba(2, 10, 20, .15) 72%); }
+  .contenu { max-width: 37rem; margin-left: auto; }
+  h2 { margin: .7rem 0 1rem; font: 700 clamp(2.2rem, 4vw, 3.4rem)/1.05 'Space Grotesk', Inter, sans-serif; letter-spacing: -.01em; }
+  .intro { margin: 0; color: #CFE0F5; font-size: 1.08rem; line-height: 1.6; }
+  .gratuits { list-style: none; margin: 2rem 0 2.2rem; padding: 0; display: grid; gap: .8rem; }
+  .gratuit { position: relative; display: flex; gap: .9rem; padding: 1.05rem 1.2rem; border-radius: 14px; text-decoration: none; color: var(--a-fond); background-color: rgba(2, 10, 20, .7); border: 1px solid rgba(102, 154, 227, .25); transition: background-color .25s, transform .25s; }
+  .gratuit::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--a-claire); pointer-events: none; }
+  .gratuit:hover { background-color: rgba(15, 67, 140, .5); transform: translateX(4px); }
+  .gratuit .puce { margin-top: .55rem; }
+  .gratuit b { font: 700 1.1rem 'Space Grotesk', Inter, sans-serif; color: var(--a-fond); }
+  .desc { display: block; margin-top: .15rem; font-size: .93rem; line-height: 1.5; color: #CFE0F5; }
+  .boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .mention { margin: 1.6rem 0 0; font-size: .82rem; line-height: 1.5; color: #A9BDD6; }
+  @media (max-width: 900px) {
+    .finale { padding: 7rem 5vw 5rem; }
+    .finale::after { background: linear-gradient(180deg, rgba(2, 10, 20, .72) 0%, rgba(2, 10, 20, .9) 40%, rgba(2, 10, 20, .94) 100%); }
+    .contenu { margin: 0; }
+  }
+  @media (max-width: 600px) { .boutons :global(.bouton) { flex: 1 1 100%; } }
+</style>

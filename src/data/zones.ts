@@ -43,7 +43,7 @@ export const ZONES: Zone[] = [
     departement: '72',
     departementNom: 'Sarthe',
     tier: 1,
-    distanceLeMans: 'siège Alliance Digitale',
+    distanceLeMans: 'préfecture de la Sarthe',
     modeIntervention: 'Présentiel dans vos locaux ou dans nos espaces de formation, ou à distance selon vos préférences.',
     zoneActivite: 'zones d\'activité de Ruaudin, Novaxis et du technopôle du Mans',
     accroche: `Le Mans concentre le principal bassin économique de la Sarthe. Autour du centre-ville et des zones d'activité de Ruaudin, Novaxis et du technopôle, plusieurs milliers de PME emploient entre 3 et 49 salariés — le cœur de cible d'Alliance Digitale. C'est notre ville de rattachement : les échanges en présentiel s'organisent sans contrainte de déplacement, et la majorité de nos accompagnements en cours se déroulent ici.`,

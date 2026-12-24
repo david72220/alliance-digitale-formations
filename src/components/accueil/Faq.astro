@@ -1,0 +1,36 @@
+---
+import { FAQ_ACCUEIL } from '../../data/faq-accueil';
+---
+
+<section class="bloc" id="faq" data-fond="clair" aria-labelledby="titre-faq">
+  <div class="titre-bloc">
+    <h2 id="titre-faq" data-mots>Questions fréquentes</h2>
+  </div>
+  <div class="faq" data-revele="monte">
+    {FAQ_ACCUEIL.map((q) => (
+      <details>
+        <summary>{q.question}<span class="signe" aria-hidden="true"></span></summary>
+        <p class="rep">{q.reponse}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 52rem; margin: 0 auto; border-top: 1px solid var(--trait); }
+  details { border-bottom: 1px solid var(--trait); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; gap: 1.2rem; align-items: center; justify-content: space-between; padding: 1.35rem .2rem;
+    font: 600 clamp(1.05rem, 1.5vw, 1.22rem)/1.35 'Space Grotesk', Inter, sans-serif; color: var(--fg);
+  }
+  summary::-webkit-details-marker { display: none; }
+  .signe { position: relative; flex: 0 0 2rem; height: 2rem; border-radius: 50%; border: 1.5px solid var(--a-claire); transition: transform .35s var(--a-sortie), background-color .25s; }
+  .signe::before, .signe::after { content: ''; position: absolute; left: 50%; top: 50%; width: .8rem; height: 2px; margin: -1px 0 0 -.4rem; background: var(--kick); }
+  .signe::after { transform: rotate(90deg); }
+  details[open] .signe { transform: rotate(45deg); background-color: rgba(102, 154, 227, .2); }
+  summary:hover .signe { background-color: rgba(102, 154, 227, .2); }
+  .rep { margin: 0; padding: 0 3.4rem 1.5rem .2rem; line-height: 1.65; color: var(--fg-doux); }
+  :global(.anime) details[open] .rep { animation: monte .45s var(--a-sortie); }
+  @keyframes monte { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) { .rep { padding-right: .2rem; } }
+</style>

@@ -8,7 +8,7 @@
   <button
     id="ad-chat-toggle"
     class="w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105"
-    style="background:linear-gradient(135deg,#3B97D3 0%,#22D3EE 100%);box-shadow:0 4px 20px rgba(59,151,211,0.4);"
+    style="background:linear-gradient(135deg,#669AE3 0%,#22D3EE 100%);box-shadow:0 4px 20px rgba(102,154,227,0.4);"
     aria-label="Ouvrir le chat"
   >
     <svg id="ad-chat-icon-open" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -21,11 +21,11 @@
 
   <!-- Fenêtre -->
   <div id="ad-chat-window" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-    style="background:#0B1120;border:1px solid rgba(59,151,211,0.2);max-height:520px;">
+    style="background:#0B1120;border:1px solid rgba(102,154,227,0.2);max-height:520px;">
     
     <!-- Header -->
-    <div class="px-4 py-3 flex items-center gap-3" style="background:rgba(59,151,211,0.1);border-bottom:1px solid rgba(59,151,211,0.15);">
-      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#3B97D3 0%,#22D3EE 100%);">
+    <div class="px-4 py-3 flex items-center gap-3" style="background:rgba(102,154,227,0.1);border-bottom:1px solid rgba(102,154,227,0.15);">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#669AE3 0%,#22D3EE 100%);">
         <span class="text-white font-bold text-sm">AD</span>
       </div>
       <div class="flex-1">
@@ -40,26 +40,26 @@
     <!-- Messages -->
     <div id="ad-chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="max-height:320px;">
       <div class="flex justify-start">
-        <div class="rounded-2xl rounded-tl-sm px-4 py-2 max-w-[85%] text-sm" style="background:rgba(59,151,211,0.1);color:#E2E8F0;">
+        <div class="rounded-2xl rounded-tl-sm px-4 py-2 max-w-[85%] text-sm" style="background:rgba(102,154,227,0.1);color:#E2E8F0;">
           👋 Bonjour ! Je suis l'assistant IA d'Alliance Digitale, pas un humain. Je peux vous aider à vous repérer dans nos offres : IA privée, relances de devis, suivi mensuel.
         </div>
       </div>
     </div>
 
     <!-- Input -->
-    <div class="px-4 py-3 border-t" style="border-color:rgba(59,151,211,0.15);">
+    <div class="px-4 py-3 border-t" style="border-color:rgba(102,154,227,0.15);">
       <div class="flex gap-2">
         <input
           id="ad-chat-input"
           type="text"
           placeholder="Votre message..."
           class="flex-1 rounded-lg px-3 py-2 text-sm bg-white/5 text-white placeholder-white/30 border focus:outline-none"
-          style="border-color:rgba(59,151,211,0.2);"
+          style="border-color:rgba(102,154,227,0.2);"
         />
         <button
           id="ad-chat-send"
           class="rounded-lg px-3 py-2 text-sm font-medium text-white transition hover:opacity-90"
-          style="background:linear-gradient(135deg,#3B97D3 0%,#22D3EE 100%);"
+          style="background:linear-gradient(135deg,#669AE3 0%,#22D3EE 100%);"
         >
           →
         </button>
@@ -138,11 +138,11 @@
     const bubble = document.createElement('div');
     bubble.className = 'rounded-2xl px-4 py-2 max-w-[85%] text-sm';
     if (isUser) {
-      bubble.style.background = 'linear-gradient(135deg,#3B97D3 0%,#22D3EE 100%)';
+      bubble.style.background = 'linear-gradient(135deg,#669AE3 0%,#22D3EE 100%)';
       bubble.style.color = '#fff';
       bubble.classList.add('rounded-tr-sm');
     } else {
-      bubble.style.background = 'rgba(59,151,211,0.1)';
+      bubble.style.background = 'rgba(102,154,227,0.1)';
       bubble.style.color = '#E2E8F0';
       bubble.classList.add('rounded-tl-sm');
     }
@@ -157,7 +157,7 @@
     const wrapper = document.createElement('div');
     wrapper.id = 'ad-typing';
     wrapper.className = 'flex justify-start';
-    wrapper.innerHTML = '<div class="rounded-2xl rounded-tl-sm px-4 py-3 text-sm" style="background:rgba(59,151,211,0.1);color:#E2E8F0;"><span class="animate-pulse">●●●</span></div>';
+    wrapper.innerHTML = '<div class="rounded-2xl rounded-tl-sm px-4 py-3 text-sm" style="background:rgba(102,154,227,0.1);color:#E2E8F0;"><span class="animate-pulse">●●●</span></div>';
     messages.appendChild(wrapper);
     messages.scrollTop = messages.scrollHeight;
   }

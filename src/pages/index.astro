@@ -1,200 +1,38 @@
 ---
-import { Image, Picture } from 'astro:assets';
-import photoDavid from '../assets/david-ollivier.jpg';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Recit from '../components/accueil/Recit.astro';
-import imagePme from '../assets/pme/PME-1-depart.jpg';
-import imageTpe from '../assets/tpe/TPE-1.jpg';
-
-// Deux portes : la PME avec une équipe, l'artisan ou l'indépendant
-const choix = [
-  {
-    href: '/pme/',
-    image: imagePme,
-    alt: 'Illustration : un dirigeant de PME encore à son bureau à 19 h, la tête dans la main devant des piles de devis, l\'open space éteint derrière la vitre',
-    etiquette: 'PME · avec une équipe',
-    titre: 'Je dirige une PME',
-    texte: 'Vos documents rangés et interrogeables, vos devis relancés, vos équipes formées, un point chaque mois.',
-    outils: ['IA privée', 'Relances de devis', 'Suivi mensuel', 'PilotAI'],
-    cta: 'Voir les outils PME',
-  },
-  {
-    href: '/tpe/',
-    image: imageTpe,
-    alt: 'Illustration : un indépendant seul à son bureau le soir, dans une pièce aux murs de pierre, devant ses classeurs',
-    etiquette: 'TPE · seul ou presque',
-    titre: 'Je suis artisan ou indépendant',
-    texte: 'Un site qui trouve des clients, un standard qui répond quand vous êtes sur le chantier, vos anciens clients relancés.',
-    outils: ['Site vitrine', 'Standardiste IA', 'Second Souffle', 'Compte Perso'],
-    cta: 'Voir la version TPE',
-  },
-];
-
-// Ce que l'automatisation reprend : exemples tirés des offres existantes, sans chiffre
-const automatisations = [
-  { titre: 'Les relances de devis', texte: 'Un message adapté part au bon moment vers les devis restés sans réponse. Vous validez, il s\'envoie.', icone: 'M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75' },
-  { titre: 'Les questions répétées', texte: 'Un assistant privé répond à partir de vos propres documents et cite ses sources.', icone: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z' },
-  { titre: 'Le tri des documents', texte: 'Factures, contrats, mails : rangés, nommés et retrouvés sans fouiller.', icone: 'M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z' },
-  { titre: 'Les réunions et le suivi', texte: 'Ce qui se dit en réunion devient une liste d\'actions à valider, suivie dans PilotAI.', icone: 'M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z' },
-];
-
-// Méthode FDE : les 4 phases du parcours, chacune avec son livrable
-const phases = [
-  { num: 'C1', titre: 'Diagnostic rapide', texte: 'Audit express sur le cas d\'usage que vous choisissez, dans votre entreprise.', livrable: 'Prototype fonctionnel + rapport d\'opportunités' },
-  { num: 'C2', titre: 'Compétences et analyse', texte: 'Formation de vos équipes et analyse de vos processus.', livrable: 'Équipes formées + cartographie des processus' },
-  { num: 'C3', titre: 'Déploiement sur mesure', texte: 'Second cerveau sécurisé sur vos documents, accès selon vos habilitations.', livrable: 'Second cerveau opérationnel' },
-  { num: 'C4', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.', livrable: 'Plan d\'évolution + veille mensuelle' },
-];
-
-const gratuits = [
-  { href: '/securite-ia/', titre: 'Sécurité des documents', texte: 'Avant de confier un document à une IA, vérifiez le risque en 2 minutes.' },
-  { href: '/challenge/', titre: 'Challenge IA 5 jours', texte: 'Cinq jours pour prendre l\'IA en main, à votre rythme.' },
-  { href: '/ressources/', titre: 'Micro-cours', texte: 'IA, automatisation et cybersécurité, avec exercice et corrigé.' },
-];
+import Fenetres from '../components/accueil/Fenetres.astro';
+import Automatisation from '../components/accueil/Automatisation.astro';
+import Methode from '../components/accueil/Methode.astro';
+import Finale from '../components/accueil/Finale.astro';
+import Faq from '../components/accueil/Faq.astro';
+import Revelations from '../components/accueil/Revelations.astro';
+import { faqJsonLd } from '../data/faq-accueil';
 ---
 
 <Layout
   title="Alliance Digitale : IA et automatisation pour PME en Sarthe"
   description="Alliance Digitale, entreprise de David Ollivier en Sarthe : IA et automatisation pour PME, artisans et indépendants. Sans lien avec alliancedigitale.org."
   theme="clair"
+  jsonLd={faqJsonLd}
 >
   <Header />
 
-  <main class="flex-1">
+  {/* 6 sections au plus dans <main> (scripts/check_offres.mjs) : les bandes de passage sont des <div>. */}
+  <main class="accueil flex-1">
     <Recit />
-
-    <section aria-labelledby="titre-choix" class="bg-cream px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-      <div class="w-full max-w-6xl mx-auto">
-        <div class="max-w-3xl">
-          <p class="font-display text-sm font-semibold uppercase tracking-widest text-ink-blue mb-4">L'IA au service des dirigeants de la Sarthe</p>
-          <h2 id="titre-choix" class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-6">Les outils selon la taille de votre entreprise</h2>
-          <p class="text-lg sm:text-xl text-ink-soft leading-relaxed mb-10">Devis, factures, relances, mails : les besoins ne sont pas les mêmes avec une équipe ou seul. Vous êtes…</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {choix.map((c, i) => (
-            <a href={c.href} style={`--d:${i === 0 ? 0.55 : 0.68}s`} class="cascade-carte group flex flex-col rounded-2xl overflow-hidden border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ink-blue/40">
-              <div class="overflow-hidden">
-                <Picture
-                  src={c.image}
-                  alt={c.alt}
-                  widths={[480, 768, 1024]}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  formats={['avif', 'webp']}
-                  quality={72}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={i === 0 ? 'high' : undefined}
-                  decoding="async"
-                  class="cascade-photo w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div class="flex flex-col flex-1 p-6 lg:p-8">
-                <p class="font-display text-xs font-bold uppercase tracking-widest text-ink-blue mb-2">{c.etiquette}</p>
-                <h2 class="font-serif text-2xl lg:text-3xl font-bold text-ink mb-3">{c.titre}</h2>
-                <p class="text-ink-soft leading-relaxed mb-5">{c.texte}</p>
-                <ul class="flex flex-wrap gap-2 mb-6" aria-label="Outils proposés">
-                  {c.outils.map((o) => <li class="rounded-full border border-line bg-cream px-3 py-1 text-xs font-medium text-ink">{o}</li>)}
-                </ul>
-                <span class="mt-auto inline-flex items-center gap-2 font-semibold text-ink-blue group-hover:text-ink transition-colors">
-                  {c.cta}
-                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-        <p class="cascade-texte mt-6 text-sm text-ink-soft" style="--d:0.8s">Illustrations : personnages fictifs, imaginés pour montrer une journée type.</p>
-      </div>
-    </section>
-
-    <section data-cv aria-labelledby="titre-auto" class="bg-sand py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-3xl mb-10" data-reveal>
-          <p class="text-ad-red text-sm font-bold uppercase tracking-widest mb-2">Automatisation</p>
-          <h2 id="titre-auto" class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Ce que l'IA peut reprendre dès demain</h2>
-          <p class="text-lg text-ink-soft leading-relaxed">Pas de robot ni de promesse magique : des tâches précises, répétitives, qui vous prennent du temps chaque semaine. Vous gardez la main sur chaque envoi.</p>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal>
-          {automatisations.map((a) => (
-            <div class="rounded-2xl border border-line bg-white shadow-sm p-6">
-              <span class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-ink-blue mb-4" aria-hidden="true">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d={a.icone}/></svg>
-              </span>
-              <h3 class="font-display text-lg font-bold text-ink mb-2">{a.titre}</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">{a.texte}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section data-cv aria-labelledby="titre-fde" class="bg-cream py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-12 items-center mb-12" data-reveal>
-          <Image
-            src={photoDavid}
-            alt="David Ollivier, fondateur d'Alliance Digitale"
-            width={220}
-            height={220}
-            loading="lazy"
-            decoding="async"
-            class="rounded-2xl object-cover w-40 h-40 lg:w-52 lg:h-52 border border-line shadow-sm"
-          />
-          <div class="max-w-3xl">
-            <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Ma méthode : ingénieur déployé chez vous (FDE)</p>
-            <h2 id="titre-fde" class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Logiciels IA et automatisations sur mesure, construits avec vous sur vos vrais dossiers.</h2>
-            <p class="text-lg text-ink-soft leading-relaxed">Un FDE (<span lang="en">Forward Deployed Engineer</span>) part du terrain : vos documents, vos habitudes, vos outils. Je conçois et j'exploite moi-même les logiciels et les automatisations que je recommande. — David Ollivier, fondateur, Le Mans</p>
-          </div>
-        </div>
-
-        <ol class="grid md:grid-cols-4 gap-4" data-reveal>
-          {phases.map((p, i) => (
-            <li class="relative h-full rounded-2xl border border-line bg-white shadow-sm p-5">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="font-display text-sm font-bold text-white bg-ink-blue rounded-full w-10 h-10 flex items-center justify-center">{p.num}</span>
-                {i < phases.length - 1 && <span class="hidden md:block flex-1 h-px bg-line" aria-hidden="true"></span>}
-              </div>
-              <h3 class="font-display text-lg font-bold text-ink mb-2 leading-snug">{p.titre}</h3>
-              <p class="text-sm text-ink-soft leading-relaxed mb-3">{p.texte}</p>
-              <p class="text-xs text-ink-blue bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5"><strong class="text-ink font-semibold">Livrable :</strong> {p.livrable}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-6 text-ink-soft" data-reveal>Chaque phase se décide et se facture seule : vous validez la valeur sur un cas réel avant d'aller plus loin. <a href="/accompagnement/" class="font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Le détail du parcours</a></p>
-      </div>
-    </section>
-
-    <section data-cv aria-labelledby="titre-gratuit" class="bg-sand py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <p class="text-ink-blue text-sm font-bold uppercase tracking-widest mb-2">Pour tous, gratuit</p>
-        <h2 id="titre-gratuit" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-8">Commencez sans rien payer</h2>
-        <div class="grid sm:grid-cols-3 gap-5">
-          {gratuits.map((g) => (
-            <a href={g.href} class="group block rounded-2xl border border-line bg-white shadow-sm p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-              <h3 class="font-display text-lg font-bold text-ink mb-2 group-hover:text-ink-blue transition-colors">{g.titre}</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">{g.texte}</p>
-            </a>
-          ))}
-        </div>
-        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href="/contact/" class="btn-primary text-base px-8 py-4">Réserver mon diagnostic offert de 30 min</a>
-          <a href="/offres/" class="text-base font-medium text-ink-blue underline underline-offset-4 hover:text-ink transition-colors">Voir toutes les offres</a>
-        </div>
-      </div>
-    </section>
+    <Fenetres />
+    <div class="passage vers-clair" aria-hidden="true"></div>
+    <Automatisation />
+    <Methode />
+    <div class="passage vers-nuit" aria-hidden="true"></div>
+    <Finale />
+    <div class="passage vers-clair" aria-hidden="true"></div>
+    <Faq />
   </main>
 
   <Footer />
-
-  <style>
-    section[data-cv] {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 700px;
-    }
-  </style>
-  <style is:global>
-    @view-transition { navigation: auto; }
-  </style>
+  <Revelations />
 </Layout>

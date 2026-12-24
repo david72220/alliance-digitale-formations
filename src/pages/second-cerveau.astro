@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style is:global>
   :root{
-    --turq:#3b97d3; --wire:#1e5a86; --nodebg:rgba(7,13,24,.78);
+    --turq:#669AE3; --wire:#1e5a86; --nodebg:rgba(7,13,24,.78);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -34,12 +34,12 @@
   .pgram{position:absolute;pointer-events:none}
   .p1{
     width:420px;height:560px;left:-190px;top:230px;
-    background:linear-gradient(135deg,rgba(59,151,211,.22),rgba(10,60,100,.05));
+    background:linear-gradient(135deg,rgba(102,154,227,.22),rgba(10,60,100,.05));
     transform:skewY(-16deg) skewX(-8deg);border-radius:40px;
   }
   .p2{
     width:360px;height:520px;right:-200px;top:-160px;
-    background:linear-gradient(315deg,rgba(59,151,211,.20),rgba(10,40,70,.04));
+    background:linear-gradient(315deg,rgba(102,154,227,.20),rgba(10,40,70,.04));
     transform:skewY(-14deg) skewX(10deg);border-radius:40px;
   }
   .p3{
@@ -80,7 +80,7 @@
   /* carte d'étape */
   .card{
     margin:16px 24px 0;display:flex;align-items:center;gap:12px;
-    border:1px solid rgba(59,151,211,.75);background:rgba(10,25,42,.6);
+    border:1px solid rgba(102,154,227,.75);background:rgba(10,25,42,.6);
     border-radius:14px;padding:12px 14px;min-height:74px;transition:opacity .2s ease;
   }
   .card.in{animation:cardIn .2s ease-out}
@@ -96,18 +96,18 @@
   /* barre de progression */
   .prog{display:flex;gap:6px;margin:14px 24px 0}
   .seg{
-    flex:1;height:7px;border-radius:4px;background:rgba(59,151,211,.3);
+    flex:1;height:7px;border-radius:4px;background:rgba(102,154,227,.3);
     transition:background .3s,box-shadow .3s;
   }
   .seg.past{background:var(--turq)}
-  .seg.cur{background:var(--turq);box-shadow:0 0 8px rgba(59,151,211,.55);animation:breathe 1.2s infinite}
+  .seg.cur{background:var(--turq);box-shadow:0 0 8px rgba(102,154,227,.55);animation:breathe 1.2s infinite}
   @keyframes breathe{0%,100%{opacity:1}50%{opacity:.7}}
   /* schéma */
   .schema{position:relative;margin-top:26px;height:500px;flex:none;transition:opacity .2s ease}
   #wires{position:absolute;inset:0;width:100%;height:100%}
   .wire{stroke:var(--wire);stroke-width:1.5;fill:none;transition:stroke .3s,filter .3s}
-  .wire.lit{stroke:var(--turq);filter:drop-shadow(0 0 3px rgba(59,151,211,.7))}
-  .pulse-dot{fill:var(--turq);filter:drop-shadow(0 0 5px rgba(59,151,211,.95))}
+  .wire.lit{stroke:var(--turq);filter:drop-shadow(0 0 3px rgba(102,154,227,.7))}
+  .pulse-dot{fill:var(--turq);filter:drop-shadow(0 0 5px rgba(102,154,227,.95))}
   /* nœuds */
   .node{
     position:absolute;width:150px;height:50px;border-radius:10px;
@@ -138,7 +138,7 @@
   .node.done{opacity:1;border-width:1.5px;border-color:var(--c,var(--turq))}
   .node.on{
     opacity:1;border-width:1.5px;border-color:var(--turq);
-    box-shadow:0 0 18px rgba(59,151,211,.45),0 0 6px rgba(59,151,211,.6);
+    box-shadow:0 0 18px rgba(102,154,227,.45),0 0 6px rgba(102,154,227,.6);
   }
   .node.on .ic{background:var(--c,var(--turq));color:#04121f}
   .node.prevu{border-style:dashed}
@@ -194,7 +194,7 @@
 (function(){
 "use strict";
 var NS="http://www.w3.org/2000/svg";
-var TQ="#3b97d3";
+var TQ="#669AE3";
 var COL={L:24,C:195,R:366},NWD=150,NH=50,PITCH=82,TOPY=8;
 var STATEC={ok:"#3ddc84",code:"#ffb347",prevu:"#8a84b0"};
 var STEP_MS=2600,FINAL_MS=1800,FADE_MS=200,PULSE_GAP=150,PULSE_MS=800;
@@ -237,8 +237,8 @@ var DATA=[
    {"id":"hermesmac","t":"Hermes Mac","s":"Sonnet, Haiku, GLM, Nemotron","col":"C","r":3,"ic":"bot","etat":"ok","couleur":"#66b3e8"},
    {"id":"local","t":"Ollama du Mac","s":"modèles locaux, données sensibles","col":"R","r":3,"ic":"chip","etat":"ok","couleur":"#66b3e8"},
    {"id":"sousag","t":"Sous-agents","s":"en parallèle, chacun sa part","col":"L","r":4,"ic":"users","etat":"ok","couleur":"#66b3e8"},
-   {"id":"tests","t":"Tests","s":"écrits avant le code","col":"C","r":4,"ic":"flask","etat":"ok","couleur":"#3B97D3"},
-   {"id":"verif","t":"Vérificateur","s":"Haiku, relit à l'aveugle","col":"R","r":4,"ic":"eye","etat":"ok","couleur":"#3B97D3"},
+   {"id":"tests","t":"Tests","s":"écrits avant le code","col":"C","r":4,"ic":"flask","etat":"ok","couleur":"#669AE3"},
+   {"id":"verif","t":"Vérificateur","s":"Haiku, relit à l'aveugle","col":"R","r":4,"ic":"eye","etat":"ok","couleur":"#669AE3"},
    {"id":"journal","t":"Journal","s":"chaîné par empreintes","col":"L","r":5,"ic":"link","etat":"ok"},
    {"id":"commit","t":"Commit","s":"seulement après vérification","col":"C","r":5,"ic":"commit","etat":"ok"},
    {"id":"boucle","t":"Boucle de reprise","s":"3 essais, puis on remonte","col":"R","r":5,"ic":"loop","etat":"ok"},
@@ -318,8 +318,8 @@ var DATA=[
    {"id":"stop","t":"STOP","s":"arrêt d'urgence depuis le Mac","col":"R","r":3,"ic":"stop","etat":"prevu","couleur":"#e05543"},
    {"id":"hermesvps","t":"Hermes VPS","s":"exécute avec ses sous-agents","col":"L","r":4,"ic":"bot","etat":"prevu","couleur":"#66b3e8"},
    {"id":"bac","t":"Bac à sable","s":"copie jetable, sans réseau","col":"C","r":4,"ic":"box","etat":"prevu","couleur":"#e05543"},
-   {"id":"sonnet","t":"Vérificateur","s":"Sonnet, par l'API","col":"R","r":4,"ic":"eye","etat":"prevu","couleur":"#3B97D3"},
-   {"id":"testsn","t":"Tests","s":"rejoués dans le bac à sable","col":"L","r":5,"ic":"flask","etat":"prevu","couleur":"#3B97D3"},
+   {"id":"sonnet","t":"Vérificateur","s":"Sonnet, par l'API","col":"R","r":4,"ic":"eye","etat":"prevu","couleur":"#669AE3"},
+   {"id":"testsn","t":"Tests","s":"rejoués dans le bac à sable","col":"L","r":5,"ic":"flask","etat":"prevu","couleur":"#669AE3"},
    {"id":"brnuit","t":"Branche de nuit","s":"commit local, jamais de push","col":"C","r":5,"ic":"commit","etat":"prevu"},
    {"id":"bilan","t":"Bilan 06 h","s":"avancées de la nuit","col":"R","r":5,"ic":"list","etat":"prevu"},
    {"id":"matin","t":"Revue du matin","s":"08 h : Telegram, cockpit, diff","col":"C","r":6,"ic":"sun","etat":"prevu","cle":true},

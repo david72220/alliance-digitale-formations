@@ -1,0 +1,19 @@
+---
+// Renvoi en bas des pages d'offre vers la page qui regroupe les outils de chaque taille d'entreprise.
+interface Props { cotes: ('pme' | 'tpe')[] }
+const { cotes } = Astro.props;
+const liens = {
+  pme: { href: '/pme/', texte: 'Vous dirigez une PME avec une équipe ?', ancre: 'Tous les outils pour les PME' },
+  tpe: { href: '/tpe/', texte: 'Vous êtes artisan ou indépendant ?', ancre: 'Les outils pour artisans et TPE, avec leurs prix' },
+};
+---
+
+<nav aria-label="Outils selon la taille de votre entreprise" class="px-4 sm:px-6 lg:px-8 py-10">
+  <ul class="max-w-4xl mx-auto flex flex-wrap justify-center gap-x-10 gap-y-3 text-center">
+    {cotes.map((c) => (
+      <li class="text-white/75">
+        {liens[c].texte} <a href={liens[c].href} class="text-alliance-blue underline underline-offset-4 hover:text-white transition-colors">{liens[c].ancre} →</a>
+      </li>
+    ))}
+  </ul>
+</nav>
