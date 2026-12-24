@@ -7,11 +7,12 @@ import imgVisiteurs from '../../assets/accueil/S3b-visiteurs.webp';
 
 // Timings en écrans de défilement, repris de la maquette validée (maquette-3-scenes). Les URLs des séquences sont construites en JS seulement.
 // fx : position de Julien dans la largeur du clip, gardée à l'écran quand la toile est en portrait (tablette).
-// tel : jeu du téléphone en portrait, déjà recadré autour de Julien (scripts/recit/reencoder-accueil-tel.sh) ; larges : clips montrés en plan large.
+// large : en portrait, clip montré en entier dans la largeur (scène 2 : la consultante est à gauche, Julien et David à droite).
+// tel : jeu du téléphone en portrait, déjà recadré (scripts/recit/reencoder-accueil-tel.sh) ; ns : nombre d'images des clips qui n'en ont pas n.
 // premiere : première image jouée (index), celle où Julien relève la tête ; les précédentes, immobiles, ne sont jamais demandées.
 const config = {
   base: '/recit/accueil/',
-  tel: { base: '/recit/accueil-tel/', n: 60, larges: ['s2a', 's2b'], premieres: { s1b: 11 } },
+  tel: { base: '/recit/accueil-tel/', n: 60, ns: { s2a: 67, s2b: 50 }, premieres: { s1b: 11 } },
   ecrans: 14,
   glisse: 1,
   espace: 0.22,
@@ -19,8 +20,8 @@ const config = {
   scenes: [
     { debut: 0, plans: [{ clip: 's1b', n: 120, premiere: 21, fx: 0.5, debut: 0, fin: 2.2 }] },
     { debut: 4, plans: [
-      { clip: 's2a', n: 120, fx: 0.375, debut: 4, depart: 4.5, fin: 6.6 },
-      { clip: 's2b', n: 120, fx: 0.375, debut: 6.6, fin: 8.6, fondu: 0.55 },
+      { clip: 's2a', n: 100, fx: 0.565, large: true, debut: 4, fin: 6.3 },
+      { clip: 's2b', n: 99, fx: 0.565, large: true, debut: 6.3, fin: 8.6, fondu: 0.35 },
     ] },
     { debut: 9.6, plans: [
       { clip: 's3a', n: 120, fx: 0.38, debut: 9.6, fin: 11.8 },
@@ -37,10 +38,10 @@ const problemes = [
 ];
 
 const etapes = [
-  { vis: '5.4,0;5.55,1;5.9,1;6.05,0', titre: 'Diagnostic rapide', texte: "Un cas d'usage réel de votre entreprise, pour vérifier ce que l'IA vous apporte." },
-  { vis: '6.0,0;6.15,1;6.45,1;6.6,0', titre: 'Montée en compétence & analyse', texte: 'Vos équipes formées, vos processus passés en revue.' },
-  { vis: '7.15,0;7.3,1;7.75,1;7.9,0', titre: 'Déploiement sur mesure', texte: 'Un assistant sur vos documents, avec des accès selon les droits de chacun.' },
-  { vis: '7.85,0;8.0,1;8.6,1', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.' },
+  { vis: '4.8,0;4.95,1;5.55,1;5.7,0', titre: 'Diagnostic rapide', texte: "Un cas d'usage réel de votre entreprise, pour vérifier ce que l'IA vous apporte." },
+  { vis: '5.65,0;5.8,1;6.4,1;6.55,0', titre: 'Montée en compétence & analyse', texte: 'Vos équipes formées, vos processus passés en revue.' },
+  { vis: '6.5,0;6.65,1;7.4,1;7.55,0', titre: 'Déploiement sur mesure', texte: 'Un assistant sur vos documents, avec des accès selon les droits de chacun.' },
+  { vis: '7.5,0;7.65,1;8.6,1', titre: 'Pérennisation', texte: 'Formation avancée, veille et améliorations continues.' },
 ];
 
 const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', formats: ['avif', 'webp'], quality: 72 };
@@ -79,15 +80,16 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
         <div class="recit-points" aria-hidden="true" data-vis="0.3,0;0.45,1" data-pas="0.4,1.0,1.65,2.3"><i></i><i></i><i></i><i></i></div>
       </div>
 
-      {/* Scène 2 : pas de texte pendant le remplissage du carton (4,6 → 5,45) ni pendant que le bureau se vide (6,6 → 7,15). */}
+      {/* Scène 2 : textes sur le mur blanc au-dessus du bureau (sous l'image en portrait) ; ils ne couvrent ni la consultante, ni le carton, ni la table ronde. */}
       <div class="recit-scene" data-scene="1">
-        <div class="recit-bandeau" aria-hidden="true" data-vis="3.2,1;4.45,1;4.6,0;5.35,0;5.5,1;6.45,1;6.6,0;7.1,0;7.25,1"></div>
+        <div class="recit-bandeau" aria-hidden="true"></div>
         <div class="recit-bloc">
           <figure class="recit-fixe">
-            <Picture src={imgMethode} alt="Illustration : Julien et la consultante trient les dossiers du bureau dans des cartons" {...pic} loading="lazy" decoding="async" />
+            <Picture src={imgMethode} alt="Image générée par IA : la consultante range les dossiers du bureau dans un carton, pendant que Julien et David Ollivier travaillent à la table ronde, devant un ordinateur portable" {...pic} loading="lazy" decoding="async" />
+            <figcaption class="recit-ia">Images générées par IA</figcaption>
           </figure>
           <div class="recit-textes">
-            <div class="recit-ligne recit-sans-num" data-vis="3.2,1;4.4,1;4.55,0">
+            <div class="recit-ligne recit-sans-num" data-vis="3.2,1;4.7,1;4.85,0">
               <p class="recit-kicker">Notre méthode</p>
               <h2>Un accompagnement en 4&nbsp;étapes</h2>
             </div>
@@ -102,7 +104,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
             </ol>
           </div>
         </div>
-        <div class="recit-points" aria-hidden="true" data-vis="5.4,0;5.55,1;6.45,1;6.6,0;7.15,0;7.3,1" data-pas="5.5,6.1,7.25,7.95"><i></i><i></i><i></i><i></i></div>
+        <div class="recit-points" aria-hidden="true" data-vis="4.8,0;4.95,1" data-pas="4.85,5.7,6.55,7.55"><i></i><i></i><i></i><i></i></div>
       </div>
 
       <div class="recit-scene" data-scene="2">
@@ -154,6 +156,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit-bloc + .recit-bloc { margin-top: 2.4rem; }
   .recit-fixe { margin: 0; }
   .recit-fixe :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+  .recit-ia { margin-top: .6rem; font: 500 .82rem/1.3 Inter, system-ui, sans-serif; color: var(--a-doux-nuit); }
   .recit-kicker { margin: 0 0 .4rem; font: 600 .76rem/1.3 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--a-claire); }
   .recit-grande { margin: 0; font: 700 clamp(2.5rem, 8vw, 4.6rem)/1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.02em; }
   .recit h2 { margin: 0 0 .5rem; font: 700 clamp(1.5rem, 4.6vw, 2.2rem)/1.12 'Space Grotesk', Inter, sans-serif; }
@@ -182,6 +185,13 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   .recit.actif .recit-scene { position: absolute; inset: 0; padding: 0; border: 0; pointer-events: none; will-change: transform; transform: translateY(200vh); }
   .recit.actif .recit-bloc { display: block; margin: 0; max-width: none; }
   .recit.actif .recit-fixe { display: none; }
+  /* Scène 2 : l'image fixe disparaît, sa mention « Images générées par IA » reste, en bas de l'écran. */
+  .recit.actif [data-scene="1"] .recit-fixe { display: block; }
+  .recit.actif [data-scene="1"] .recit-fixe :global(picture) { display: none; }
+  .recit.actif .recit-ia {
+    position: absolute; left: 6vw; bottom: 1.6vh; margin: 0; padding: .25rem .7rem; border-radius: 999px;
+    font-size: .8rem; color: var(--a-fond); background: rgba(2, 10, 20, .78);
+  }
   .recit.actif .recit-haut {
     position: absolute; top: calc(var(--entete, 6rem) + 2.5vh); left: 6vw; right: 6vw;
     display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem;
@@ -249,6 +259,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     .recit.actif .recit-bandeau-bas { height: 44svh; }
     .recit.actif .recit-ligne { left: 5vw; right: 5vw; bottom: calc(3svh + 4.6rem); gap: .2rem 1rem; }
     .recit.actif .recit-points { right: auto; left: 5vw; bottom: calc(3svh + 2.9rem); }
+    .recit.actif .recit-ia { left: calc(5vw + 4.4rem); bottom: calc(3svh + 2.55rem); }
     .recit.actif .recit-grande { font-size: clamp(2.3rem, 11vw, 3rem); }
     .recit.actif h2, .recit.actif .recit-etape h3 { font-size: clamp(1.35rem, 6.4vw, 1.7rem); }
     .recit.actif .recit-ligne p:not(.recit-kicker):not(.recit-grande) { font-size: 1rem; }
@@ -263,6 +274,29 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     .recit.actif .recit-surtitre { padding: .35rem .8rem; }
     .recit.actif .recit-consigne { padding: .25rem 1rem .25rem .3rem; font-size: .95rem; line-height: 1.15; }
   }
+
+  /* Scène 2 en paysage : fenêtre sur le mur, entre la bibliothèque et la fenêtre. --image = largeur de l'image 16:9 qui couvre l'écran,
+     --recul = son décalage vers la gauche (fx 0.565 dans la config) ; la fenêtre s'arrête avant le lien « Passer l'introduction ». */
+  @media (min-width: 768px) and (orientation: landscape) {
+    .recit.actif [data-scene="1"] .recit-bandeau { display: none; }
+    .recit.actif [data-scene="1"] .recit-ligne {
+      --image: max(100vw, 177.78svh);
+      --recul: min(.065 * var(--image), (var(--image) - 100vw) / 2);
+      --gauche: calc(50vw - .14 * var(--image) - var(--recul));
+      left: var(--gauche); top: calc(var(--entete, 6rem) + 2.5vh); bottom: auto;
+      width: min(.305 * var(--image), 96vw - 17rem - var(--gauche)); max-width: none; align-items: start; transform-origin: left top;
+    }
+    .recit.actif [data-scene="1"] .recit-ligne h2, .recit.actif [data-scene="1"] .recit-ligne h3 { font-size: clamp(1.3rem, 1.9vw, 2.1rem); }
+    .recit.actif [data-scene="1"] .recit-num { font-size: clamp(2.4rem, 4vw, 4rem); }
+    .recit.actif [data-scene="1"] .recit-points { right: max(6vw, 6.5rem); padding: .5rem .7rem; border-radius: 999px; background: rgba(2, 10, 20, .78); }
+  }
+  /* Petit téléphone, ou téléphone couché : fenêtre resserrée, le carton reste visible. */
+  @media (max-width: 767px) and (max-height: 700px), (max-height: 500px) and (orientation: landscape) {
+    .recit.actif [data-scene="1"] .recit-ligne { padding: .6rem .9rem .7rem; }
+    .recit.actif [data-scene="1"] .recit-ligne h2, .recit.actif [data-scene="1"] .recit-ligne h3 { font-size: 1.12rem; }
+    .recit.actif [data-scene="1"] .recit-ligne p:not(.recit-kicker):not(.recit-grande) { font-size: .92rem; line-height: 1.35; }
+    .recit.actif [data-scene="1"] .recit-num { font-size: 2rem; }
+  }
 </style>
 
 <script>
@@ -273,7 +307,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
   }
   interface Scene { debut: number; plans: Plan[]; chargee?: boolean }
   interface Config {
-    base: string; tel: { base: string; n: number; larges: string[]; premieres: Record<string, number> };
+    base: string; tel: { base: string; n: number; ns: Record<string, number>; premieres: Record<string, number> };
     ecrans: number; glisse: number; espace: number; fondu: number; scenes: Scene[];
   }
 
@@ -289,7 +323,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
     const tel = window.innerWidth < 768 && window.innerHeight >= window.innerWidth;
     if (tel) {
       cfg.base = cfg.tel.base;
-      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.n; p.premiere = cfg.tel.premieres[p.clip]; p.fx = 0.5; p.large = cfg.tel.larges.includes(p.clip); }
+      for (const s of cfg.scenes) for (const p of s.plans) { p.n = cfg.tel.ns[p.clip] ?? cfg.tel.n; p.premiere = cfg.tel.premieres[p.clip]; p.fx = 0.5; }
     }
     // Les séquences sont en AVIF : un navigateur qui ne le décode pas garde la version empilée.
     const essai = new Image();
@@ -429,8 +463,8 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       }
       return null;
     };
-    // Toile en portrait (tablette debout) : l'image garde Julien (fx) à l'écran au lieu d'être centrée.
-    // Plan large (téléphone, scène 2) : l'image entière en largeur, posée sur la même image agrandie et assombrie, bords fondus ;
+    // Toile en portrait (tablette debout) ou clip large : l'image garde fx à l'écran au lieu d'être centrée.
+    // Plan large (téléphone et tablette debout, scène 2) : l'image entière en largeur, posée sur la même image agrandie et assombrie, bords fondus ;
     // composé à part pour que le fondu entre deux plans reste un vrai fondu.
     const voile = 'rgba(2, 10, 20, .72)';
     const calque = document.createElement('canvas');
@@ -440,7 +474,7 @@ const pic = { widths: [480, 768, 1200], sizes: '(min-width: 768px) 46vw, 92vw', 
       const W = toile.width, H = toile.height;
       const r = Math.max(W / im.naturalWidth, H / im.naturalHeight);
       const w = im.naturalWidth * r, h = im.naturalHeight * r;
-      const x = W < H ? Math.min(0, Math.max(W - w, W / 2 - p.fx * w)) : (W - w) / 2;
+      const x = W < H || p.large ? Math.min(0, Math.max(W - w, W / 2 - p.fx * w)) : (W - w) / 2;
       if (!(p.large && W < H)) {
         ctx.globalAlpha = alpha;
         ctx.drawImage(im, x, (H - h) / 2 + dy, w, h);
