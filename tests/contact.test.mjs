@@ -70,9 +70,34 @@ test('corps invalide refusé en 400', async () => {
   }
 });
 
-test('corps de plus de 4 Ko refusé en 413', async () => {
-  const r = await traiterContact(requete({ ...VALIDE, bourrage: 'x'.repeat(5000) }), options(relaisFactice()));
+test('corps de plus de 10 Ko refusé en 413', async () => {
+  const r = await traiterContact(requete({ ...VALIDE, bourrage: 'x'.repeat(11000) }), options(relaisFactice()));
   assert.equal(r.status, 413);
+});
+
+test('taille « autre » acceptée et relayée', async () => {
+  const relais = relaisFactice();
+  const r = await traiterContact(requete({ ...VALIDE, taille: 'autre' }), options(relais));
+  assert.equal(r.status, 202);
+  assert.equal(JSON.parse(relais.appels[0].init.body).taille, 'autre');
+});
+
+test('message facultatif : absent ou vide accepté', async () => {
+  const { message: _absent, ...sans } = VALIDE;
+  for (const corps of [sans, { ...VALIDE, message: '' }, { ...VALIDE, message: '  \n ' }]) {
+    const relais = relaisFactice();
+    const r = await traiterContact(requete(corps), options(relais));
+    assert.equal(r.status, 202);
+    assert.equal(JSON.parse(relais.appels[0].init.body).message, '');
+  }
+});
+
+test('message de 1000 caractères accentués accepté sans JS (urlencoded)', async () => {
+  const relais = relaisFactice();
+  const corps = new URLSearchParams({ taille: 'autre', accompagnement: 'info', message: 'é'.repeat(1000), contact: '06 12 34 56 78' }).toString();
+  const r = await traiterContact(requete(corps, { type: 'application/x-www-form-urlencoded' }), options(relais));
+  assert.equal(r.status, 303);
+  assert.equal(JSON.parse(relais.appels[0].init.body).message.length, 1000);
 });
 
 test('pot de miel rempli : 400, sans relais', async () => {
