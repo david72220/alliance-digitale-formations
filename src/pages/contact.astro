@@ -23,8 +23,8 @@ const afficherCal = false;
 
     <form class="parcours" id="parcours" action="/api/contact/" method="post" aria-describedby="rgpd" novalidate>
       <div class="progression" aria-hidden="true">
-        <span class="compteur">1/4</span>
-        <span class="points"><i></i><i></i><i></i><i></i></span>
+        <span class="compteur">1/3</span>
+        <span class="points"><i></i><i></i><i></i></span>
       </div>
       <div class="scene">
         <fieldset class="etape">
@@ -48,18 +48,11 @@ const afficherCal = false;
           </div>
         </fieldset>
         <fieldset class="etape">
-          <legend><span class="question" tabindex="-1">Un mot sur votre besoin&nbsp;?</span></legend>
+          <legend><span class="question" tabindex="-1">Votre besoin, vos coordonnées</span></legend>
           <div class="champ">
-            <textarea id="message" name="message" rows="4" maxlength="1000"></textarea>
+            <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
             <label for="message" class="aide">Facultatif : votre activité, votre projet, le bon moment pour vous rappeler</label>
           </div>
-          <div class="navigation">
-            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
-            <button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button>
-          </div>
-        </fieldset>
-        <fieldset class="etape">
-          <legend><span class="question" tabindex="-1">Comment vous joindre&nbsp;?</span></legend>
           <div class="champ">
             <input id="contact" name="contact" type="text" required maxlength="120" autocomplete="email">
             <label for="contact" class="aide">Votre e-mail ou votre numéro de téléphone</label>
@@ -261,6 +254,7 @@ const afficherCal = false;
   .reponse input:focus-visible + span { outline: 3px solid var(--kick); outline-offset: 3px; }
   .reponse input:checked + span { background-color: var(--kick); color: var(--color-nuit, #020A14); }
   .champ { max-width: 34rem; margin: 0 auto; text-align: left; }
+  .champ + .champ { margin-top: 1.2rem; }
   .champ label { display: block; font-weight: 500; color: var(--fg-doux); margin-bottom: .55rem; }
   .champ input, .champ textarea { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
     border: 1px solid rgba(102, 154, 227, .6); border-radius: 12px; padding: 1rem 1.1rem; }
