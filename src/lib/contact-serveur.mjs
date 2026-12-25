@@ -107,7 +107,8 @@ export async function traiterContact(requete, { env = process.env, fetch: relaye
       body: JSON.stringify({ ...donnees, recu_le: new Date().toISOString(), environnement: env.VERCEL_ENV || 'local' }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!reponse.ok) {
+    // n8n répond 200 quand le workflow plante ; seul le 202 de « Répondre 202 » prouve que le mail est parti.
+    if (reponse.status !== 202) {
       console.error(`contact : relais refusé (${reponse.status})`);
       return json(502, { ok: false });
     }

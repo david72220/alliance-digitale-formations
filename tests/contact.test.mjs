@@ -18,7 +18,7 @@ function requete(corps, { methode = 'POST', origine = ORIGINE, type = 'applicati
   return new Request('https://www.alliance-digitale.fr/api/contact/', { method: methode, headers, body });
 }
 
-function relaisFactice(statut = 200) {
+function relaisFactice(statut = 202) {
   const appels = [];
   const fn = async (url, init) => { appels.push({ url, init }); return new Response('{}', { status: statut }); };
   return { fn, appels };
@@ -163,6 +163,11 @@ test('n8n en échec : 502, et aucune donnée personnelle dans les journaux', asy
   assert.ok(!tout.includes('jeanne.test'), 'e-mail dans les journaux');
   assert.ok(!tout.includes('Rappel le matin'), 'message dans les journaux');
   assert.ok(!tout.includes(ENV.N8N_CONTACT_TOKEN), 'jeton dans les journaux');
+});
+
+test('n8n répond 200 (erreur du workflow, mail non parti) : 502', async () => {
+  const r = await traiterContact(requete(VALIDE), options(relaisFactice(200)));
+  assert.equal(r.status, 502);
 });
 
 test('configuration absente : 503 sans relais', async () => {
