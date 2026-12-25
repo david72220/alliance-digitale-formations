@@ -1,7 +1,8 @@
 // Logique de la fonction Vercel api/contact : valide le parcours « on vous rappelle » et le relaie vers n8n.
 // Aucune donnée personnelle ni le jeton ne doivent apparaître dans les journaux.
 
-const TAILLE_MAX = 4096;
+// Sans JavaScript, un caractère accentué pèse 6 octets (%C3%A9) : 1000 caractères dépassent 4 Ko.
+const TAILLE_MAX = 10240;
 const MESSAGE_MAX = 1000;
 const DUREE_MIN_MS = 3000;
 const LIMITE = { envois: 5, fenetreMs: 10 * 60 * 1000, ipsMax: 1000 };
@@ -51,7 +52,7 @@ function valider(d) {
     const duree = Number(d.duree_ms);
     if (!Number.isFinite(duree) || duree < DUREE_MIN_MS) return { erreur: 'refus' };
   }
-  if (!['pme', 'tpe'].includes(d.taille)) return { erreur: 'taille' };
+  if (!['pme', 'tpe', 'autre'].includes(d.taille)) return { erreur: 'taille' };
   if (!['oui', 'info'].includes(d.accompagnement)) return { erreur: 'accompagnement' };
   const joignable = lireContact(d.contact);
   if (!joignable) return { erreur: 'contact' };

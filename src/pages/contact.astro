@@ -10,7 +10,7 @@ const afficherCal = false;
 
 <Layout
   title="Contact : on vous rappelle — Alliance Digitale Sarthe"
-  description="Trois questions et on vous rappelle : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME ou TPE en Sarthe."
+  description="Quelques questions et on vous rappelle : premiers cas d'usage IA et point sur vos usages de l'IA au regard de l'AI Act, pour votre PME ou TPE en Sarthe."
 >
   <Header />
 
@@ -18,20 +18,21 @@ const afficherCal = false;
     <div class="entete">
       <p class="kicker">Contact</p>
       <h1>On vous rappelle</h1>
-      <p class="intro">Trois questions, moins d'une minute. On fait ensuite le point sur vos enjeux IA, vos usages au regard de l'AI Act et les premières actions possibles.</p>
+      <p class="intro">Quelques questions, une minute environ. On fait ensuite le point sur vos enjeux IA, vos usages au regard de l'AI Act et les premières actions possibles.</p>
     </div>
 
     <form class="parcours" id="parcours" action="/api/contact/" method="post" aria-describedby="rgpd" novalidate>
       <div class="progression" aria-hidden="true">
-        <span class="compteur">1/3</span>
-        <span class="points"><i></i><i></i><i></i></span>
+        <span class="compteur">1/4</span>
+        <span class="points"><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="scene">
         <fieldset class="etape">
           <legend><span class="question" tabindex="-1">Vous dirigez…</span></legend>
-          <div class="reponses">
+          <div class="reponses trois">
             <label class="reponse"><input type="radio" name="taille" value="pme" required><span>Une PME, avec une équipe</span></label>
             <label class="reponse"><input type="radio" name="taille" value="tpe"><span>Une TPE, seul ou presque</span></label>
+            <label class="reponse"><input type="radio" name="taille" value="autre"><span>Autre</span></label>
           </div>
           <div class="navigation"><button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button></div>
         </fieldset>
@@ -40,6 +41,17 @@ const afficherCal = false;
           <div class="reponses">
             <label class="reponse"><input type="radio" name="accompagnement" value="oui" required><span>Oui, je veux être accompagné</span></label>
             <label class="reponse"><input type="radio" name="accompagnement" value="info"><span>Je veux d'abord en savoir plus</span></label>
+          </div>
+          <div class="navigation">
+            <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
+            <button type="button" class="nav-btn suivant" data-nav="suivant"><span aria-hidden="true">→</span><span class="sr">Suivant</span></button>
+          </div>
+        </fieldset>
+        <fieldset class="etape">
+          <legend><span class="question" tabindex="-1">Un mot sur votre besoin&nbsp;?</span></legend>
+          <div class="champ">
+            <textarea id="message" name="message" rows="4" maxlength="1000"></textarea>
+            <label for="message" class="aide">Facultatif : votre activité, votre projet, le bon moment pour vous rappeler</label>
           </div>
           <div class="navigation">
             <button type="button" class="nav-btn retour" data-nav="retour"><span aria-hidden="true">←</span><span class="sr">Retour</span></button>
@@ -239,9 +251,10 @@ const afficherCal = false;
   .question { display: block; font: 700 clamp(1.9rem, 4.6vw, 3.2rem)/1.08 'Space Grotesk', sans-serif; letter-spacing: -.015em; margin-bottom: 2.2rem; }
   .question:focus { outline: none; }
   .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .reponses.trois { grid-template-columns: repeat(3, 1fr); }
   .reponse { position: relative; display: block; cursor: pointer; }
   .reponse input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .reponse span { display: flex; align-items: center; justify-content: center; min-height: 5.2rem; padding: 1.1rem 1.4rem; border-radius: 16px;
+  .reponse span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 5.2rem; padding: 1.1rem 1.4rem; border-radius: 16px;
     font: 600 clamp(1.05rem, 1.6vw, 1.25rem)/1.3 'Space Grotesk', sans-serif;
     background-color: rgba(242, 248, 255, .04); border: 1px solid rgba(102, 154, 227, .55); transition: background-color .25s, transform .25s; }
   .reponse:hover span { background-color: rgba(102, 154, 227, .14); transform: translateY(-2px); }
@@ -249,9 +262,10 @@ const afficherCal = false;
   .reponse input:checked + span { background-color: var(--kick); color: var(--color-nuit, #020A14); }
   .champ { max-width: 34rem; margin: 0 auto; text-align: left; }
   .champ label { display: block; font-weight: 500; color: var(--fg-doux); margin-bottom: .55rem; }
-  .champ input { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
+  .champ input, .champ textarea { width: 100%; font: 400 1.15rem/1.4 Inter, sans-serif; color: var(--fg); background: rgba(242, 248, 255, .05);
     border: 1px solid rgba(102, 154, 227, .6); border-radius: 12px; padding: 1rem 1.1rem; }
-  .champ input:focus-visible { outline: 3px solid var(--kick); outline-offset: 2px; }
+  .champ textarea { display: block; resize: none; }
+  .champ input:focus-visible, .champ textarea:focus-visible { outline: 3px solid var(--kick); outline-offset: 2px; }
   .aide { margin-top: .6rem; font-size: .95rem; color: var(--fg-doux); }
   .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .navigation { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.8rem; }
@@ -289,7 +303,7 @@ const afficherCal = false;
   .note { margin-top: .8rem; font-size: .8rem; color: var(--fg-doux); }
 
   @media (max-width: 640px) {
-    .reponses, .coordonnees { grid-template-columns: 1fr; }
+    .reponses, .reponses.trois, .coordonnees { grid-template-columns: 1fr; }
     .contact { padding-top: 7.5rem; }
   }
 </style>
