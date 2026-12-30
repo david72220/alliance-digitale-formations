@@ -110,7 +110,7 @@ const courseJsonLd = {
 };
 ---
 
-<Layout title={`${title} — Alliance Digitale`} description={description} jsonLd={[breadcrumbJsonLd, courseJsonLd]}>
+<Layout title={`${title} | Alliance Digitale`.length <= 60 ? `${title} | Alliance Digitale` : title}description={description} jsonLd={[breadcrumbJsonLd, courseJsonLd]}>
 
   <Header />
 
