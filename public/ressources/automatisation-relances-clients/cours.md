@@ -60,7 +60,7 @@ Limitez-vous à 3 relances maximum pour un même sujet. Au-delà, passez à un c
 5. Inclure un moyen de contacter facilement l’entreprise.
 
 ::: attention Point de vigilance
-Respectez la Loi Sapin 2 et le RGPD : donnez toujours un moyen de se désinscrire, ne harcelez pas, et ne relancez pas un contact qui a explicitement refusé.
+Respectez le RGPD : donnez toujours un moyen de se désinscrire, ne harcelez pas, et ne relancez pas un contact qui a explicitement refusé.
 :::
 
 ## Exemple de séquence de relance de devis
