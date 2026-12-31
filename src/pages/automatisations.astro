@@ -6,13 +6,26 @@ import AutomationCatalog from '../components/AutomationCatalog.jsx';
 ---
 
 <Layout
-  title="Automatisations PME : 10 secteurs, 50+ tâches | Alliance Digitale"
-  description="Artisans BTP, santé, immobilier, commerces… Découvrez les tâches répétitives que vous pouvez automatiser dans votre PME. Calculez votre gain de temps par secteur."
+  title="Automatisation PME : relance de devis, saisie de données"
+  description="Relance de devis automatique, saisie de données : les tâches répétitives à automatiser dans votre PME, par secteur. Calculez votre gain de temps."
 >
   <Header />
 
   <main class="flex-1">
     <AutomationCatalog client:load />
+
+    <section class="bg-cream py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">Relance de devis automatique</h2>
+        <p class="text-ink-soft leading-relaxed mb-4">Un devis resté sans réponse se relance en quelques messages, envoyés au bon moment, sans y penser. Trois ressources pour démarrer :</p>
+        <ul class="list-disc pl-5 text-ink-soft leading-relaxed mb-4 space-y-1">
+          <li><a href="/ressources/relance-devis-automatique-3-messages/" class="font-semibold text-ink-blue hover:text-ink transition-colors">Relance de devis automatique : le modèle en 3 messages</a></li>
+          <li><a href="/ressources/automatisation-devis-reponses-clients/" class="font-semibold text-ink-blue hover:text-ink transition-colors">Automatiser les demandes de devis et les réponses clients</a></li>
+          <li><a href="/ressources/automatisation-relances-clients/" class="font-semibold text-ink-blue hover:text-ink transition-colors">Automatisation des relances clients sans être intrusif</a></li>
+        </ul>
+        <p class="text-ink-soft leading-relaxed">Autre tâche qui prend du temps : <a href="/ressources/automatisation-saisie-export-donnees/" class="font-semibold text-ink-blue hover:text-ink transition-colors">automatiser la saisie des données</a>.</p>
+      </div>
+    </section>
   </main>
 
   <Footer />
